@@ -42,6 +42,7 @@
 - [ ] Diagramme de cas d'utilisation
 - [ ] Diagramme de classes
 - [ ] Diagramme d'activité
+- [ ] Diagramme de séquence
 
 ---
 
