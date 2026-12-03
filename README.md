@@ -52,6 +52,13 @@
   - [Inventaire avec écart](modelisation/Diagramme_sequence_inventaire.png)
   - [Retour ou refus à la livraison](modelisation/Diagramme_sequence_retour.png)
 
+## 🎨 Maquettes
+
+- [x] [Maquettes des écrans](maquettes/) — 20 écrans, sur ordinateur (1440 px) et sur téléphone (390 px)
+  - Espace interne : [Connexion](maquettes/Connexion.png) · [Tableau de bord](maquettes/Tableau-de-bord.png) · [Commandes](maquettes/Commandes.png) · [Commande CMD-0014](maquettes/Commande-CMD-0014.png) · [Devis DEV-0008](maquettes/Devis-DEV-0008.png) · [Stock](maquettes/Stock.png) · [Production et casse](maquettes/Production-casse.png) · [Planification des livraisons](maquettes/Planification.png) · [Créances](maquettes/Creances.png) · [Catalogue et prix](maquettes/Catalogue-prix.png) · [Comptes et rôles](maquettes/Comptes-roles.png)
+  - Terrain, sur téléphone : [Tournée du jour](maquettes/Tournee.png) · [Confirmer la livraison CMD-0012](maquettes/Livraison-CMD-0012.png) · [Encaissements](maquettes/Encaissement.png) · [Inventaire](maquettes/Inventaire.png)
+  - Portail client, sur téléphone : [Créer mon compte](maquettes/Portail-Compte.png) · [Catalogue](maquettes/Portail-Catalogue.png) · [Ma commande](maquettes/Portail-Commande.png) · [Suivi de mes commandes](maquettes/Portail-Suivi.png) · [Mes factures](maquettes/Portail-Factures.png)
+
 ---
 
 ## 👩‍💻 Auteur
