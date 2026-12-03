@@ -39,10 +39,18 @@
 
 ## 📐 Modélisation
 
-- [ ] Diagramme de cas d'utilisation
-- [ ] Diagramme de classes
-- [ ] Diagramme d'activité
-- [ ] Diagramme de séquence
+- [x] [Diagramme de cas d'utilisation](modelisation/Diagramme_cas_utilisation.png)
+- [x] [Diagramme de classes](modelisation/Diagramme_classes.png)
+- [x] Diagramme d'activité
+  - [Processus principal, de la commande à l'encaissement](modelisation/Diagramme_activite_commande.png)
+  - [Production et gestion de la casse](modelisation/Diagramme_activite_production.png)
+  - [Traitement d'une créance](modelisation/Diagramme_activite_creance.png)
+- [x] Diagramme de séquence
+  - [Passer et valider une commande](modelisation/Diagramme_sequence_commande.png)
+  - [Sortie, livraison hors ligne et encaissement](modelisation/Diagramme_sequence_livraison.png)
+  - [Encaissement et rapprochement](modelisation/Diagramme_sequence_encaissement.png)
+  - [Inventaire avec écart](modelisation/Diagramme_sequence_inventaire.png)
+  - [Retour ou refus à la livraison](modelisation/Diagramme_sequence_retour.png)
 
 ---
 
