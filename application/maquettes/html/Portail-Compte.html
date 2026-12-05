@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Portail client — créer mon compte</title>
+<link rel="stylesheet" href="../../design/tokens.css">
+<link rel="stylesheet" href="../../design/aykan.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#2176b0}a:hover{color:#1a5c8c}
+.l3-nw{white-space:nowrap}
+.l3-petit{font:400 14px/20px var(--font-sans);color:#5b6b78}
+.l3p-tete{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#ffffff;border-bottom:1px solid #dce6ee}
+.l3p-marque{display:flex;flex-direction:column;gap:4px}
+.l3p-marque b{font:700 18px/22px var(--font-sans);letter-spacing:.08em;color:#152733}
+.l3p-marque i{width:32px;height:3px;border-radius:2px;background:var(--metal-or)}
+.l3p-titre{margin:0;font:700 22px/28px var(--font-sans);color:#152733}
+.l3p-liste{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.l3p-liste li{display:flex;gap:10px;font:400 14px/20px var(--font-sans);color:#152733}
+.l3p-liste li::before{content:"";flex:none;width:6px;height:6px;margin-top:7px;border-radius:50%;background:#2176b0}
+</style>
+</helmet>
+<div class="ak" style="min-height: 1890px; display: flex; flex-direction: column; background: #f7fafd">
+  <header class="l3p-tete">
+    <div class="l3p-marque"><b>AYKAN</b><i></i></div>
+    <a href="#" style="font: 600 14px/20px var(--font-sans)">J'ai déjà un compte</a>
+  </header>
+  <main style="flex: 1; width: 100%; max-width: 560px; margin: 0 auto; box-sizing: border-box; padding: 20px 16px 32px; display: flex; flex-direction: column; gap: 20px">
+    <div>
+      <h1 class="l3p-titre">Créer votre compte client</h1>
+      <p class="l3-petit" style="margin: 4px 0 0">Pour commander vos briques et pavés et suivre vos livraisons.</p>
+    </div>
+
+    <div class="ak-alerte ak-alerte--info" style="align-items: center">
+      <span class="ak-avatar" style="flex: none; background: #ffffff">MK</span>
+      <p class="ak-alerte__texte" style="margin: 0"><b>Marie Kouassi</b>, commerciale chez AYKAN, vous a envoyé ce lien personnel.</p>
+    </div>
+
+    <section class="ak-carte" style="padding: 16px 12px" aria-label="Étapes">
+      <ol class="ak-etapes" aria-label="Étapes avant votre première commande">
+        <li class="actuel" aria-current="step"><span class="ak-etapes__rond"></span>Votre compte</li>
+        <li><span class="ak-etapes__rond"></span>Validation par AYKAN</li>
+        <li><span class="ak-etapes__rond"></span>Première commande</li>
+      </ol>
+    </section>
+
+    <form class="ak-carte" style="margin: 0; padding: 20px 16px; display: flex; flex-direction: column; gap: 18px" aria-label="Vos informations">
+      <div class="ak-champ"><span class="ak-champ__libelle" id="c-type">Vous êtes</span><div class="ak-segment" role="group" aria-labelledby="c-type" style="display: flex"><button type="button" aria-pressed="true" style="flex: 1; height: 44px">Une société</button><button type="button" aria-pressed="false" style="flex: 1; height: 44px">Un particulier</button></div></div>
+      <div class="ak-champ"><label class="ak-champ__libelle" for="c-rs">Raison sociale<span class="ak-requis" aria-hidden="true">*</span></label><input class="ak-input" id="c-rs" value="SCI Les Palmiers" style="height: 48px"></div>
+      <div class="ak-champ"><label class="ak-champ__libelle" for="c-nom">Nom du contact<span class="ak-requis" aria-hidden="true">*</span></label><input class="ak-input" id="c-nom" value="Aminata Sangaré" style="height: 48px"></div>
+      <div class="ak-champ ak-champ--erreur"><label class="ak-champ__libelle" for="c-tel">Téléphone<span class="ak-requis" aria-hidden="true">*</span></label><input class="ak-input" id="c-tel" type="tel" inputmode="tel" aria-invalid="true" aria-describedby="c-tel-err" style="height: 48px"><span class="ak-champ__erreur" id="c-tel-err"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5"></path><path d="M12 16.5v.5"></path></svg>Indiquez un numéro&nbsp;: le chauffeur vous appelle avant chaque livraison.</span></div>
+      <div class="ak-champ"><label class="ak-champ__libelle" for="c-mail">Email <span style="font-weight: 400; color: #5b6b78">(facultatif)</span></label><input class="ak-input" id="c-mail" type="email" style="height: 48px"></div>
+      <div class="ak-champ"><label class="ak-champ__libelle" for="c-adr">Adresse de livraison principale<span class="ak-requis" aria-hidden="true">*</span></label><input class="ak-input" id="c-adr" value="Les Palmiers, Angré 8e tranche" style="height: 48px"><span class="ak-champ__aide">Vous pourrez en ajouter d'autres ensuite.</span></div>
+      <div class="ak-champ"><label class="ak-champ__libelle" for="c-mdp">Mot de passe<span class="ak-requis" aria-hidden="true">*</span></label><input class="ak-input" id="c-mdp" type="password" value="palmiers-angre" style="height: 48px"><span class="ak-champ__aide">8 caractères au moins.</span></div>
+    </form>
+
+    <section class="ak-carte" style="padding: 20px 16px; display: flex; flex-direction: column; gap: 14px" aria-labelledby="donnees">
+      <h2 id="donnees" style="margin: 0; font: 600 18px/24px var(--font-sans); color: #152733">Vos données personnelles</h2>
+      <ul class="l3p-liste">
+        <li><span><b>Ce que nous gardons&nbsp;:</b> votre nom, vos contacts et vos adresses de livraison. Rien d'autre.</span></li>
+        <li><span><b>Pourquoi&nbsp;:</b> préparer, livrer et facturer vos commandes.</span></li>
+        <li><span><b>Combien de temps&nbsp;:</b> 5 ans, puis elles sont anonymisées.</span></li>
+        <li><span><b>Vos droits&nbsp;:</b> les consulter, les corriger ou les faire supprimer, sur simple demande à votre commerciale.</span></li>
+        <li><span><b>Responsable&nbsp;:</b> le gérant d'AYKAN SARL-U, selon la loi ivoirienne n°&nbsp;2013-450.</span></li>
+      </ul>
+      <label class="ak-case" style="align-items: flex-start; padding-top: 4px; border-top: 1px solid #dce6ee"><input type="checkbox" checked="" style="margin-top: 14px"><span style="padding-top: 10px">J'ai lu ces informations et j'accepte leur utilisation pour mes commandes.</span></label>
+    </section>
+
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <a class="ak-btn ak-btn--primaire ak-btn--terrain" href="#">Créer mon compte</a>
+      <p class="l3-petit" style="margin: 0; text-align: center">Vous pourrez voir le catalogue tout de suite. La commande s'ouvre dès que Marie Kouassi a validé votre compte.</p>
+    </div>
+
+    <p class="l3-petit" style="margin: 0; padding-top: 16px; border-top: 1px solid #dce6ee; display: flex; gap: 8px"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true" style="margin-top: 2px"><rect x="5" y="10.5" width="14" height="10" rx="2"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path></svg><span>Ce lien vous est personnel&nbsp;: ne le transférez pas. Le portail d'AYKAN est privé et n'apparaît pas dans les moteurs de recherche.</span></p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1890}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

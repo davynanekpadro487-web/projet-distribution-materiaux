@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Inventaire</title>
+<link rel="stylesheet" href="../../design/tokens.css">
+<link rel="stylesheet" href="../../design/aykan.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#2176b0}a:hover{color:#1a5c8c}
+.l2-titre{margin:0;font:700 24px/32px var(--font-sans);color:#152733}
+.l2-sous{margin:4px 0 0;font:400 14px/20px var(--font-sans);color:#5b6b78}
+.l2-h2{margin:0;font:600 18px/24px var(--font-sans);color:#152733}
+.l2-petit{font:400 13px/18px var(--font-sans);color:#5b6b78}
+.l2-kpi{padding:16px 20px;display:flex;flex-direction:column;gap:4px}
+.l2-kpi b{font:700 28px/36px var(--font-sans);color:#152733}
+.l2-grille{display:grid;gap:16px}
+.l2-ligne{display:flex;align-items:center;justify-content:space-between;gap:12px}
+</style>
+</helmet>
+<div class="ak" style="width: 390px; min-height: 1180px; box-sizing: border-box; display: flex; flex-direction: column; background: #f7fafd">
+  <header style="padding: 16px 16px 12px; background: #ffffff; border-bottom: 1px solid #dce6ee; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+    <div><h1 style="margin: 0; font: 700 22px/28px var(--font-sans); color: #152733">Inventaire tournant</h1><p style="margin: 2px 0 0; font: 400 14px/20px var(--font-sans); color: #5b6b78">Jeudi 5 novembre · aire de stockage</p></div>
+    <div class="ak-reseau ak-reseau--ok" role="status" style="height: 28px; font-size: 13px"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Synchronisé</div>
+  </header>
+  <main style="flex: 1; padding: 12px 16px 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px"><div class="l2-ligne l2-petit"><span>Progression</span><span class="ak-num">2 comptés sur 5</span></div><div class="ak-jauge" role="img" aria-label="2 produits comptés sur 5"><div class="ak-jauge__barre"><div class="ak-jauge__piste"><span class="ak-jauge__dispo" style="width: 40%"></span></div></div></div></div>
+<section class="ak-carte" style="padding: 16px; display: flex; flex-direction: column; gap: 12px; border: 2px solid #2176b0">
+  <div><span class="ak-code" style="font-weight: 600">BR-PL</span> · Brique pleine<br><span class="l2-petit">Aire B · comptez toutes les palettes, réservées comprises</span></div>
+  <div class="l2-ligne"><span>Quantité théorique</span><b class="ak-num">2 300 pièces</b></div>
+  <p class="l2-petit" style="margin: -8px 0 0">1 850 disponibles + 450 réservées pour CMD-0013</p>
+  <div class="ak-champ"><label class="ak-champ__libelle" for="i-qte">Quantité comptée</label><div class="ak-saisie" style="height: 56px"><input class="ak-input ak-num" id="i-qte" value="2 260" style="height: 56px; font-size: 20px"><span class="ak-saisie__unite">pièces</span></div></div>
+  <div style="padding: 10px 12px; border-radius: 10px; background: #fbe4e4; color: #992f2f; display: flex; flex-direction: column; gap: 2px"><b class="ak-num">Écart : −40 pièces (−1,7 %)</b><span style="font-size: 13px">Au-delà de 1 %, le gérant est alerté.</span></div>
+  <div class="ak-champ"><label class="ak-champ__libelle" for="i-motif">Justification (obligatoire)</label><select class="ak-select" id="i-motif" style="height: 48px"><option>Casse non déclarée</option></select></div>
+  <div class="ak-champ"><label class="ak-champ__libelle" for="i-com">Commentaire</label><input class="ak-input" id="i-com" value="Palette abîmée au fond de l'aire B" style="height: 48px"></div>
+  <button class="ak-btn ak-btn--terrain ak-btn--primaire" type="button" style="width: 100%"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Valider le comptage</button>
+  <p class="l2-petit" style="margin: 0">À la validation : ajustement de −40 pièces au journal du stock, et l'écart est enregistré avec l'inventaire.</p>
+</section>
+<h2 class="l2-h2" style="font-size: 16px">Autres produits</h2>
+<div class="l2-ligne" style="padding: 10px 12px; border-radius: 10px; background: #ffffff; border: 1px solid #dce6ee"><span><span class="ak-code">BR-15</span> <span class="l2-petit">Brique creuse de 15</span></span><span class="l2-petit" style="color: #1c6b46"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg> 5 380 · sans écart</span></div>
+<div class="l2-ligne" style="padding: 10px 12px; border-radius: 10px; background: #ffffff; border: 1px solid #dce6ee"><span><span class="ak-code">BR-20</span> <span class="l2-petit">Brique creuse de 20</span></span><span class="l2-petit" style="color: #1c6b46"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg> 6 400 · sans écart</span></div>
+<div class="l2-ligne" style="padding: 10px 12px; border-radius: 10px; border: 1.5px dashed #7a8a97"><span><span class="ak-code">PV-AB</span> <span class="l2-petit">Pavé autobloquant</span></span><span class="l2-petit">À compter</span></div>
+<div class="l2-ligne" style="padding: 10px 12px; border-radius: 10px; border: 1.5px dashed #7a8a97"><span><span class="ak-code">PV-HX</span> <span class="l2-petit">Pavé hexagonal</span></span><span class="l2-petit">À compter</span></div>
+  </main>
+  <nav class="ak-barre-bas" aria-label="Navigation magasinier" style="position: sticky; bottom: 0"><a href="Stock.html"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"></path><path d="M3.5 7.5 12 12l8.5-4.5"></path><path d="M12 12v9"></path></svg>Stock</a><a href="Inventaire.html" aria-current="page"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16.5" rx="2"></rect><path d="M9 3h6v3H9z"></path><path d="m9 13.5 2 2 4-4"></path></svg>Inventaire</a><a href="Production-casse.html"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V10l5 3v-3l5 3v-3l5 3V4h3v16z"></path></svg>Production</a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

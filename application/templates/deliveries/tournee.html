@@ -1,0 +1,39 @@
+{% extends "base_terrain.html" %}
+{% block titre_page %}Tournée du jour<a href="{% url 'deliveries:encaissements' %}" data-a-garder hidden>Encaissements</a>
+{% endblock %}
+{% block contenu %}
+<div class="ak-carte ak-resume-tournee">
+  <div><b>{{ cartes|length }}</b><br><span class="ak-petit">livraison{{ cartes|length|pluralize }}</span></div>
+  <div><b>{{ nb_livrees }}</b><br><span class="ak-petit">livrée{{ nb_livrees|pluralize }}</span></div>
+  <div><b>{{ total_a_encaisser|milliers }}</b><br><span class="ak-petit">FCFA à encaisser</span></div>
+</div>
+{% for x in cartes %}{% with l=x.l c=x.l.commande %}
+{% if x.faite %}
+<article class="ak-livree" aria-label="Livraison terminée {{ c.numero }}">
+  <span class="ak-livree__rond"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+  <div class="u-minw-0"><p class="ak-petit u-m-0 u-c-texte u-fw-600">{{ c.client.nom_raison }} · {% if l.statut == "REFUSEE" %}refusée{% else %}livrée{% endif %} à {{ l.confirmee_le|time:"H:i" }}</p><p class="ak-petit u-m-0 u-c-succes">{% if c.mode_reglement == "DIFFERE" %}Paiement différé, rien à encaisser{% elif l.tour_intermediaire %}Paiement à la dernière livraison{% elif l.encaissements.all %}Encaissé{% else %}<a href="{% url 'deliveries:encaissements' %}?livraison={{ l.uuid_client }}">Encaissement à enregistrer</a>{% endif %}</p></div>
+</article>
+{% else %}
+<article class="ak-carte ak-carte-livraison{% if l.statut == 'EN_COURS' and courante and courante.l.pk == l.pk %} ak-carte-livraison--courante{% endif %}" aria-label="Livraison {{ c.numero }}" data-livraison="{{ l.uuid_client }}">
+  <div class="ak-ligne-entre"><span class="ak-code ak-sec">{{ c.numero }}</span>{% if l.statut == "EN_COURS" %}<span class="ak-badge ak-badge--livraison">En livraison</span>{% elif l.heure_prevue %}<span class="ak-petit u-fw-600">vers {{ l.heure_prevue|time:"H:i" }}</span>{% endif %}</div>
+  <p class="u-m-0 u-font-700-18-24-font-sans">{{ c.client.nom_raison }}</p>
+  <p class="ak-petit u-m-0 u-c-texte">{{ c.adresse_livraison|default:c.client.adresse_livraison }}</p>
+  {% if c.client.contact %}<p class="ak-petit u-m-0">{{ c.client.contact }}</p>{% endif %}
+  <div class="u-mt-e2 u-pt-e3 u-bt-1-solid-bordure u-d-flex u-fd-column u-gap-4">
+    <span class="ak-petit">{% if l.statut == "EN_COURS" %}Chargé{% else %}À charger{% endif %} : <b class="u-c-texte">{% for ll in l.lignes.all %}{{ ll.qte_chargee|milliers }}{% if ll.ligne_commande.produit.unite == "M2" %} m²{% endif %} {{ ll.ligne_commande.produit.designation|lower }}{% if not forloop.last %}, {% endif %}{% endfor %}</b> · {{ x.palettes }} palette{{ x.palettes|pluralize }}</span>
+    <span class="ak-petit">{% if c.mode_reglement == "DIFFERE" %}Paiement différé : rien à encaisser{% elif not x.dernier %}Livraison en plusieurs tours : le paiement se fait à la dernière{% else %}À encaisser : <b class="ak-num u-fs-18 u-c-texte">{{ x.a_encaisser|fcfa }}</b>{% if c.canal_paiement_prevu %} · {{ c.get_canal_paiement_prevu_display }}{% endif %}{% endif %}</span>
+  </div>
+  {% if l.statut == "EN_COURS" %}
+  {% if l.incident %}<p class="ak-petit u-m-e2-0-0 u-c-attente-texte"><b>Incident signalé à {{ l.incident_le|time:"H:i" }}</b> : {{ l.incident }}</p>{% endif %}
+  <p class="ak-reseau ak-reseau--hors-ligne u-mt-e3" data-attente hidden>Saisie gardée sur le téléphone, en attente d'envoi</p>
+  <a class="ak-btn ak-btn--primaire ak-btn--terrain u-mt-e3" href="{% url 'deliveries:confirmer' l.uuid_client %}" data-a-garder>Arrivé, confirmer la livraison</a>
+  {% else %}
+  <p class="ak-petit u-m-e2-0-0">La confirmation s'ouvre après la sortie au dépôt (chargement).</p>
+  {% endif %}
+  <a class="ak-btn ak-btn--discret u-as-flex-start u-mt-e1" href="{% url 'deliveries:incident' l.uuid_client %}" data-a-garder>Signaler un incident</a>
+</article>
+{% endif %}
+{% endwith %}{% empty %}
+<section class="ak-carte ak-vide"><p class="ak-vide__titre">Aucune livraison aujourd'hui</p><p class="ak-petit">Le commercial planifie les tournées ; elles apparaissent ici le jour venu.</p></section>
+{% endfor %}
+{% endblock %}

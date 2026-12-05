@@ -1,0 +1,69 @@
+{% extends "base_interne.html" %}
+{% block titre_page %}Stock{% endblock %}
+{% block contenu %}
+<div class="ak-tete-page">
+  <div>
+    <h1 class="display">Stock</h1>
+    <p class="ak-sous">{{ aujourdhui|date:"l j F Y"|capfirst }}</p>
+  </div>
+  {% if magasinier %}
+  <div class="ak-barre-actions">
+    <a class="ak-btn ak-btn--secondaire" href="{% url 'stock:inventaire' %}">Lancer un inventaire</a>
+    <a class="ak-btn ak-btn--primaire" href="{% url 'stock:production' %}">Enregistrer une production</a>
+  </div>
+  {% endif %}
+</div>
+
+{% for l in sous_seuil %}
+<div class="ak-alerte ak-alerte--attention" role="status">
+  <svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8 2.8 19.5h18.4z"></path><path d="M12 10v4"></path><path d="M12 16.9v.1"></path></svg>
+  <div class="ak-alerte__corps"><p class="ak-alerte__texte"><b>{{ l.produit.designation }} sous le seuil.</b> {{ l.etat.disponible|milliers }} {% if l.produit.unite == "M2" %}m²{% else %}pièces{% endif %} disponibles pour un seuil de {{ l.produit.seuil_min|milliers }}{% if l.etat.reserve %} ; {{ l.etat.reserve|milliers }} autres sont réservées pour {% for n, q in l.etat.reservations %}{{ n }}{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}. Prévoir une production de {{ l.produit.code }} (RG-19).</p></div>
+</div>
+{% endfor %}
+
+<div class="ak-grille-kpi">
+  <div class="ak-carte ak-kpi-petit"><span class="ak-petit">Produits sous le seuil</span><b>{{ sous_seuil|length }} / {{ lignes|length }}</b><span class="ak-petit">{% for l in sous_seuil %}{{ l.produit.designation }}{% if not forloop.last %}, {% endif %}{% empty %}aucun{% endfor %}</span></div>
+  <div class="ak-carte ak-kpi-petit"><span class="ak-petit">Réservé pour des commandes</span><b>{{ reserve_total|milliers }}</b><span class="ak-petit">pièces{% if commandes_reservantes %} · {% for n in commandes_reservantes %}{{ n }}{% if forloop.revcounter == 2 %} et {% elif not forloop.last %}, {% endif %}{% endfor %}{% endif %}</span></div>
+  <div class="ak-carte ak-kpi-petit"><span class="ak-petit">Casse de la semaine</span><b>{% if casse.taux is not None %}{{ casse.taux|floatformat:1 }} %{% else %}—{% endif %}</b><span class="ak-petit">{{ casse.casse|milliers }} pièces pour {{ casse.produites|milliers }} produites</span></div>
+  <div class="ak-carte ak-kpi-petit"><span class="ak-petit">Mouvements aujourd'hui</span><b>{{ mouvements|length }}</b><span class="ak-petit">{{ nb_productions }} production{{ nb_productions|pluralize }} · {{ nb_sorties }} sortie{{ nb_sorties|pluralize }}</span></div>
+</div>
+
+<section class="ak-carte u-d-flex u-fd-column u-gap-e4" aria-labelledby="titre-etat">
+  <div class="ak-ligne-entre"><h2 id="titre-etat" class="ak-carte__titre">État du stock</h2><div class="ak-petit ak-barre-actions u-gap-e4"><span><i class="ak-pastille ak-pastille--dispo"></i>Disponible</span><span><i class="ak-pastille ak-pastille--reserve"></i>Réservé</span><span><i class="ak-pastille ak-pastille--seuil"></i>Seuil</span></div></div>
+  <div class="ak-tableau-cadre ak-tableau-defile">
+    <table class="ak-tableau">
+      <caption class="ak-cache">État du stock par produit</caption>
+      <thead><tr><th scope="col">Produit</th><th scope="col" class="ak-droite">Disponible</th><th scope="col" class="ak-droite">Réservé</th><th scope="col" class="ak-droite">Seuil</th><th scope="col">Niveau</th><th scope="col">Dernier mouvement</th></tr></thead>
+      <tbody>
+        {% for l in lignes %}{% with p=l.produit e=l.etat %}
+        <tr>
+          <td><a class="ak-code" href="{% url 'stock:historique' p.code %}">{{ p.code }}</a><br><span class="ak-sec">{{ p.designation }}</span>{% if e.critique %} <span class="ak-badge ak-badge--annulee">Sous le seuil</span>{% endif %}</td>
+          <td class="ak-droite"><b class="ak-num">{{ e.disponible|milliers }}</b> {% if p.unite == "M2" %}m²{% else %}pièces{% endif %}<br><span class="ak-sec">{{ e.palettes|floatformat:"-1" }} palette{{ e.palettes|pluralize }}</span></td>
+          <td class="ak-droite ak-num">{% if e.reserve %}{{ e.reserve|milliers }} · {% for n, q in e.reservations %}{{ n }}{% if not forloop.last %}, {% endif %}{% endfor %}{% else %}—{% endif %}</td>
+          <td class="ak-droite ak-num">{{ p.seuil_min|milliers }}</td>
+          <td class="u-minw-160">{% include "stock/_jauge.html" %}</td>
+          <td class="ak-petit">{% if l.reservation %}Réservation {{ l.reservation.numero }} · {{ l.reservation.validee_le|date_courte }}{% elif l.dernier %}{% if l.dernier.casse %}Casse {{ l.dernier.casse.get_type_display|lower }}{% else %}{{ l.dernier.get_type_display }}{% endif %}{% if l.dernier.commande %} {{ l.dernier.commande.numero }}{% endif %} · {% if l.dernier.date|date:"Y-m-d" == aujourdhui|date:"Y-m-d" %}{{ l.dernier.date|time:"H:i" }}{% else %}{{ l.dernier.date|date_courte }}{% endif %} · {% if l.dernier.quantite > 0 %}+{% endif %}{{ l.dernier.quantite|milliers }}{% if p.unite == "M2" %} m²{% endif %}{% else %}—{% endif %}</td>
+        </tr>
+        {% endwith %}{% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="ak-petit u-m-0">Le disponible exclut les quantités réservées par les commandes validées (RG-01, RG-04). La palette n'est qu'un conditionnement (RG-02). Cliquez sur un code pour voir tout l'historique (F-19).</p>
+</section>
+
+<section class="ak-carte u-d-flex u-fd-column u-gap-e4" aria-labelledby="titre-jour">
+  <h2 id="titre-jour" class="ak-carte__titre">Mouvements du jour</h2>
+  <div class="ak-tableau-cadre ak-tableau-defile">
+    <table class="ak-tableau">
+      <thead><tr><th scope="col">Heure</th><th scope="col">Type</th><th scope="col">Produit</th><th scope="col" class="ak-droite">Quantité</th><th scope="col">Référence</th><th scope="col">Auteur</th></tr></thead>
+      <tbody>
+        {% for x in mouvements %}{% with m=x.m %}
+        <tr><td class="ak-num">{{ m.date|time:"H:i" }}</td><td>{% if m.type == "SORTIE" and m.commande %}Sortie au chargement{% else %}{{ m.get_type_display }}{% endif %}</td><td><span class="ak-code">{{ m.produit.code }}</span></td><td class="ak-droite ak-num">{% if m.quantite > 0 %}+{% endif %}{{ m.quantite|milliers }} {% if m.produit.unite == "M2" %}m²{% else %}pièces{% endif %}</td><td>{{ x.reference }}</td><td>{{ m.auteur.first_name|first }}. {{ m.auteur.last_name }}</td></tr>
+        {% endwith %}{% empty %}
+        <tr><td colspan="6">Aucun mouvement aujourd'hui.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

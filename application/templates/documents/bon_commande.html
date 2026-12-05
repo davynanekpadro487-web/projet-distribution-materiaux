@@ -1,0 +1,18 @@
+{% extends "documents/_base.html" %}
+{% block titre %}Bon de commande {{ commande.numero }}{% endblock %}
+{% block entete_droite %}<h1>Bon de commande <span class="code">{{ commande.numero }}</span></h1><p class="petit">Reçue le {{ commande.date|date:"d/m/Y à H:i" }} · {{ commande.get_canal_display }}</p><span class="statut">{{ commande.get_statut_display }}</span>{% endblock %}
+{% block corps %}
+<div class="blocs">
+  <div><h2>Client</h2><b>{{ commande.client.nom_raison }}</b><br>{{ commande.client.contact }}</div>
+  <div><h2>Réception</h2>{{ commande.get_mode_reception_display }}{% if commande.adresse_livraison %}<br>{{ commande.adresse_livraison }}{% endif %}{% if commande.date_souhaitee %}<br>Souhaitée le {{ commande.date_souhaitee|date:"l j F"|lower }}{% if commande.precision_souhaitee %}, {{ commande.precision_souhaitee }}{% endif %}{% endif %}</div>
+  <div><h2>Paiement</h2>{% if commande.mode_reglement == "DIFFERE" %}Différé à {{ commande.client.delai_paiement_jours }} jours{% elif commande.mode_reception == "RETRAIT" %}Au retrait, au bureau{% if commande.canal_paiement_prevu %}, {{ commande.get_canal_paiement_prevu_display|lower }}{% endif %}{% else %}À la livraison{% if commande.canal_paiement_prevu %}, {{ commande.get_canal_paiement_prevu_display|lower }}{% endif %}{% endif %}</div>
+</div>
+<table>
+  <thead><tr><th>Produit</th><th class="droite">Quantité</th><th class="droite">Palettes</th><th class="droite">Catalogue</th><th class="droite">Palier</th><th class="droite">Remise</th><th class="droite">Prix appliqué</th><th class="droite">Montant (FCFA)</th></tr></thead>
+  <tbody>
+    {% for x in lignes %}<tr><td><span class="code">{{ x.l.produit.code }}</span> · {{ x.l.produit.designation }}</td><td class="droite num">{{ x.l.quantite|milliers }}{% if x.l.produit.unite == "M2" %} m²{% endif %}</td><td class="droite num">{{ x.palettes }}</td><td class="droite num">{{ x.l.prix_unitaire|milliers }}</td><td class="droite num">{% if x.l.prix_palier < x.l.prix_unitaire %}{{ x.l.prix_palier|milliers }}{% else %}—{% endif %}</td><td class="droite num">{% if x.l.remise %}{{ x.l.remise|floatformat:"-2" }} %{% else %}—{% endif %}</td><td class="droite num">{{ x.l.prix_applique|milliers }}</td><td class="droite num">{{ x.l.montant|milliers }}</td></tr>{% endfor %}
+    <tr class="total"><td colspan="7">Total</td><td class="droite num">{{ commande.total|fcfa }}</td></tr>
+  </tbody>
+</table>
+<p class="note">Prix calculés dans l'ordre : catalogue, palier de quantité, remise du client (RG-21). La commande réserve le stock à sa validation (RG-03).{% if commande.validee_le %} Validée le {{ commande.validee_le|date:"d/m/Y à H:i" }}{% if commande.validee_par %} par {{ commande.validee_par.nom_affiche }}{% endif %}.{% endif %}</p>
+{% endblock %}

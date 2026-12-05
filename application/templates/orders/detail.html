@@ -1,0 +1,180 @@
+{% extends "base_interne.html" %}
+{% block titre_page %}{{ commande.numero }}{% endblock %}
+{% block contenu %}
+<nav aria-label="Fil d'Ariane"><p class="ak-fil"><a href="{% url 'orders:liste' %}">Commandes</a> / <span class="ak-code">{{ commande.numero }}</span></p></nav>
+<div class="ak-tete-page">
+  <div>
+    <div class="ak-titre-statut"><h1 class="display ak-code">{{ commande.numero }}</h1><span class="ak-badge ak-badge--{{ commande.statut|classe_statut }}">{{ commande.get_statut_display }}</span></div>
+    <p class="ak-sous">{{ client.nom_raison }} · reçue {% if commande.canal == "PORTAIL" %}sur le portail{% elif commande.canal == "BUREAU" %}au bureau{% else %}par {{ commande.get_canal_display }}{% endif %} le {{ commande.date|date:"l j F" }} à {{ commande.date|time:"H:i" }}{% if commande.saisie_par %} · saisie par {{ commande.saisie_par.nom_affiche }}{% endif %}</p>
+  </div>
+  {% if commercial %}
+  <div class="ak-barre-actions">
+    {% if commande.statut == "EN_ATTENTE" %}
+    <details class="ak-details-action"><summary class="ak-btn ak-btn--discret">Refuser la commande</summary>
+      <form method="post" action="{% url 'orders:refuser' commande.numero %}" class="ak-carte ak-formulaire u-pos-absolute u-z-5 u-w-340 u-p-e4 u-ombre-ombre-2">{% csrf_token %}
+        {% include "_champ.html" with champ=form_motif.motif %}
+        <button class="ak-btn ak-btn--danger" type="submit">Refuser la commande</button>
+      </form>
+    </details>
+    <a class="ak-btn ak-btn--secondaire" href="{% url 'orders:modifier' commande.numero %}">Modifier</a>
+    {% elif commande.statut == "VALIDEE" %}
+    <details class="ak-details-action"><summary class="ak-btn ak-btn--secondaire">Annuler la commande</summary>
+      <form method="post" action="{% url 'orders:annuler' commande.numero %}" class="ak-carte ak-formulaire u-pos-absolute u-z-5 u-w-340 u-p-e4 u-ombre-ombre-2">{% csrf_token %}
+        {% include "_champ.html" with champ=form_motif.motif %}
+        <p class="ak-petit u-m-0">L'annulation libère le stock réservé (RG-03, RG-11).</p>
+        <button class="ak-btn ak-btn--danger" type="submit">Annuler la commande</button>
+      </form>
+    </details>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+
+{% if commande.statut == "ANNULEE" %}
+<div class="ak-alerte ak-alerte--danger" role="status"><div class="ak-alerte__corps"><p class="ak-alerte__titre">Commande annulée</p><p class="ak-alerte__texte">{{ commande.motif_refus|default:"Sans motif" }}</p></div></div>
+{% else %}
+<section class="ak-carte" aria-label="Avancement">
+  <ol class="ak-etapes" aria-label="Avancement de la commande {{ commande.numero }}">
+    {% for e in etapes %}<li class="{{ e.etat }}"{% if e.etat == "actuel" %} aria-current="step"{% endif %}><span class="ak-etapes__rond"></span>{{ e.libelle }}<span class="ak-etapes__date">{% if e.note %}{{ e.note }}{% elif e.date %}{{ e.date|date:"d/m H:i" }}{% endif %}</span></li>{% endfor %}
+  </ol>
+</section>
+{% endif %}
+
+<div class="ak-deux-colonnes">
+  <div class="ak-principal">
+    <section class="ak-carte u-p-24-0-0" aria-labelledby="titre-lignes">
+      <div class="ak-carte__tete u-p-0-24"><h2 id="titre-lignes" class="ak-carte__titre">Lignes de commande</h2><span class="ak-petit">Remise client : {{ client.remise|floatformat:"-2" }} %</span></div>
+      <div class="ak-tableau-defile">
+        <table class="ak-tableau">
+          <thead><tr><th scope="col">Produit</th><th scope="col" class="ak-droite">Quantité</th><th scope="col" class="ak-droite">Prix unitaire (FCFA)</th><th scope="col" class="ak-droite">Montant (FCFA)</th></tr></thead>
+          <tbody>
+            {% for x in lignes %}{% with l=x.l %}
+            <tr>
+              <td><span class="ak-code">{{ l.produit.code }}</span><br><span class="ak-sec">{{ l.produit.designation }}</span></td>
+              <td class="ak-droite"><b>{{ l.quantite|milliers }} {% if l.produit.unite == "M2" %}m²{% else %}pièces{% endif %}</b><br><span class="ak-sec">{{ x.palettes|floatformat:"-1" }} palette{{ x.palettes|pluralize }} de {{ l.produit.qte_par_palette|milliers }}{% if l.produit.unite == "M2" %} m²{% endif %}</span></td>
+              <td class="ak-droite">{{ l.prix_applique|milliers }}<br><span class="ak-sec">{% if x.remise %}remise {{ l.remise|floatformat:"-2" }} % sur {{ l.prix_palier|milliers }}{% if x.palier %}, palier <s>{{ l.prix_unitaire|milliers }}</s>{% endif %}{% elif x.palier %}palier dès {{ l.produit.paliers.first.qte_min|milliers }} <s>{{ l.prix_unitaire|milliers }}</s>{% else %}catalogue{% endif %}</span></td>
+              <td class="ak-droite"><b>{{ l.montant|milliers }}</b></td>
+            </tr>
+            {% endwith %}{% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="ak-total-ligne"><span>Total</span><span class="ak-num">{{ commande.total|fcfa }}</span></div>
+    </section>
+    <section class="ak-carte" aria-labelledby="titre-livraison">
+      <h2 id="titre-livraison" class="ak-carte__titre u-mb-e4">Livraison et paiement</h2>
+      <dl class="ak-dl">
+        <dt>Mode de réception</dt><dd>{{ commande.get_mode_reception_display }}</dd>
+        <dt>Date souhaitée</dt><dd>{% if commande.date_souhaitee %}{{ commande.date_souhaitee|date:"l j F"|capfirst }}{% if commande.precision_souhaitee %}, {{ commande.precision_souhaitee }}{% endif %}{% else %}—{% endif %}</dd>
+        <dt>Adresse</dt><dd>{{ commande.adresse_livraison|default:"—" }}</dd>
+        <dt>Contact sur place</dt><dd>{{ client.contact|default:"—" }}</dd>
+        <dt>Paiement</dt><dd>{% if commande.mode_reglement == "DIFFERE" %}Différé, échéance {{ client.delai_paiement_jours }} jours{% elif commande.mode_reception == "RETRAIT" %}Au retrait, au bureau{% if commande.canal_paiement_prevu %}, {{ commande.get_canal_paiement_prevu_display|lower }}{% endif %}{% else %}À la livraison{% if commande.canal_paiement_prevu %}, {{ commande.get_canal_paiement_prevu_display|lower }}{% endif %}{% endif %}</dd>
+        {% if commande.validee_le %}<dt>Validée</dt><dd>le {{ commande.validee_le|date:"d/m à H:i" }}{% if commande.validee_par %} par {{ commande.validee_par.nom_affiche }}{% endif %}</dd>{% endif %}
+        {% for l in livraisons %}<dt>{% if l.remise_au_depot %}Remise au dépôt{% else %}Livraison{% endif %}</dt><dd>{{ l.date|date:"l j F"|capfirst }}{% if l.heure_prevue %} vers {{ l.heure_prevue|time:"H:i" }}{% endif %}{% if not l.remise_au_depot %} · <span class="ak-code ak-code--leger">{{ l.camion.immatriculation }}</span> · {{ l.chauffeur.nom }}{% endif %} · {{ l.get_statut_display|lower }}{% if l.tour_intermediaire %} (tour intermédiaire){% endif %}{% if l.incident %} · incident à {{ l.incident_le|time:"H:i" }} : {{ l.incident }}{% endif %}{% if l.confirmee_le %}, le {{ l.confirmee_le|date:"d/m à H:i" }}{% if l.nom_receptionnaire %}, réceptionnée par {{ l.nom_receptionnaire }}{% endif %}{% endif %}{% if l.signature %} · <a href="{% url 'deliveries:preuve' l.uuid_client 'signature' %}">signature</a>{% endif %}{% if l.preuve %} · <a href="{% url 'deliveries:preuve' l.uuid_client 'photo' %}">photo</a>{% endif %} · <a href="{% url 'deliveries:bon' l.uuid_client %}">bon de livraison (PDF)</a></dd>{% endfor %}
+        <dt>Documents</dt><dd><a href="{% url 'orders:bon' commande.numero %}">Bon de commande (PDF)</a>{% if facture %} · <a href="{% url 'payments:facture_pdf' facture.numero %}">facture (PDF)</a>{% endif %}</dd>
+        {% if facture %}<dt>Facture</dt><dd><a class="ak-code" href="{% url 'payments:facture' facture.numero %}">{{ facture.numero }}</a> · {{ facture.montant|fcfa }} · {{ facture.get_statut_display|lower }}{% if facture.echeance %}, échéance {{ facture.echeance|date:"d/m" }}{% endif %}</dd>{% endif %}
+      </dl>
+      {% if paiement_bureau %}
+      <form class="ak-formulaire u-m-e4-0-0" method="post" action="{% url 'payments:paiement_au_bureau' commande.numero %}" novalidate aria-labelledby="titre-paiement-bureau">
+        {% csrf_token %}
+        <h3 id="titre-paiement-bureau" class="ak-section-titre">Paiement au bureau</h3>
+        <p class="ak-petit u-m-0">Retrait au dépôt : le client règle au bureau (Q70).</p>
+        <div class="ak-grille-champs u-cols-1fr-1fr">{% include "_champ.html" with champ=form_paiement.montant unite="FCFA" %}{% include "_champ.html" with champ=form_paiement.canal %}</div>
+        {% include "_champ.html" with champ=form_paiement.reference %}
+        <div class="ak-pied-formulaire"><button class="ak-btn ak-btn--primaire" type="submit">Enregistrer le paiement</button></div>
+      </form>
+      {% endif %}
+      {% if commercial and facture and commande.statut == "LIVREE" or commercial and facture and commande.statut == "LIVREE_PARTIELLEMENT" %}
+      <form method="post" action="{% url 'orders:cloturer' commande.numero %}" class="u-m-e4-0-0">{% csrf_token %}<button class="ak-btn ak-btn--secondaire" type="submit">Clôturer la commande</button></form>
+      {% endif %}
+    </section>
+  </div>
+
+  <div class="ak-cote">
+    {% if controle_stock is not None %}
+    <section class="ak-carte" aria-labelledby="titre-controles">
+      <h2 id="titre-controles" class="ak-carte__titre">Contrôles avant validation</h2>
+      <p class="ak-carte__sous u-mb-e2">Recalculés à chaque affichage.</p>
+      {% with stock_ok=True %}
+      <div class="ak-controle">
+        <div class="u-flex-1 u-d-flex u-fd-column u-gap-e3">
+          <p class="ak-controle__titre">Stock disponible (RG-04)</p>
+          {% for c in controle_stock %}
+          <div class="ak-jauge{% if not c.ok %} ak-jauge--critique{% endif %}" role="img" aria-label="{{ c.produit.code }} : {{ c.demande|milliers }} demandées sur {{ c.disponible|milliers }} disponibles">
+            <div class="ak-ligne-entre ak-petit"><span class="ak-code">{{ c.produit.code }}</span><span class="ak-num"><b>{{ c.demande|milliers }}{% if c.produit.unite == "M2" %} m²{% endif %}</b> sur {{ c.disponible|milliers }}</span></div>
+            <div class="ak-jauge__barre"><div class="ak-jauge__piste"><span class="ak-jauge__dispo u-larg-{{ c.pct|pct }}"></span></div></div>
+            {% if not c.ok %}<span class="ak-champ__erreur">Stock insuffisant : réduisez la quantité ou attendez la prochaine production.</span>{% endif %}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endwith %}
+      <div class="ak-controle {% if client.compte_valide %}ak-controle--ok{% else %}ak-controle--ko{% endif %}">
+        <span class="ak-controle__icone"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true">{% if client.compte_valide %}<path d="M5 12.5l4.5 4.5L19 7.5"></path>{% else %}<path d="M6 6l12 12M18 6 6 18"></path>{% endif %}</svg></span>
+        <div><p class="ak-controle__titre">{% if client.compte_valide %}Compte client validé{% else %}Compte client à valider (RG-18){% endif %}</p><p class="ak-petit">{% if commande.mode_reglement == "DIFFERE" %}{% if client.paiement_differe_autorise %}Société autorisée au paiement différé.{% else %}Paiement différé non autorisé pour ce client.{% endif %}{% elif commande.mode_reception == "RETRAIT" %}Paiement au retrait, au bureau.{% else %}Paiement à la livraison.{% endif %}</p></div>
+      </div>
+      {% if credit %}
+      <div class="ak-controle {% if credit.depasse and not commande.accord_credit_accorde %}ak-controle--ko{% else %}ak-controle--ok{% endif %}">
+        <span class="ak-controle__icone"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true">{% if credit.depasse and not commande.accord_credit_accorde %}<path d="M12 8v5"></path><path d="M12 16v.01"></path>{% else %}<path d="M5 12.5l4.5 4.5L19 7.5"></path>{% endif %}</svg></span>
+        <div class="u-flex-1 u-d-flex u-fd-column u-gap-e2">
+          {% if credit.depasse %}<p class="ak-controle__titre">Plafond de crédit dépassé{% if commande.accord_credit_accorde %}, accord donné{% endif %}</p><p class="ak-petit">L'encours passerait à <b>{{ credit.apres|fcfa }}</b>, soit <b>{{ credit.depassement|milliers }}</b> au-delà du plafond.</p>{% else %}<p class="ak-controle__titre">Plafond de crédit respecté</p>{% endif %}
+          <div class="ak-jauge" role="img" aria-label="Encours actuel {{ credit.encours|milliers }}, cette commande {{ commande.total|milliers }}, plafond {{ credit.plafond|milliers }}">
+            <div class="ak-jauge__barre"><div class="ak-jauge__piste"><span class="ak-jauge__encours u-larg-{{ credit.pct_encours|pct }}"></span><span class="ak-jauge__commande u-larg-{{ credit.pct_commande|pct }}"></span></div><span class="ak-jauge__seuil u-gauche-{{ credit.pct_plafond|pct }}"></span></div>
+            <div class="ak-jauge__legende"><span><i class="ak-pastille ak-pastille--encours"></i>Encours <b>{{ credit.encours|milliers }}</b></span><span><i class="ak-pastille ak-pastille--commande"></i>Commande <b>{{ commande.total|milliers }}</b></span><span><i class="ak-pastille ak-pastille--seuil"></i>Plafond <b>{{ credit.plafond|milliers }}</b></span></div>
+          </div>
+          {% if credit.engage %}<p class="ak-petit u-m-0">Encours : {{ credit.creances|fcfa }} de créances et {{ credit.engage|fcfa }} de commandes différées validées, pas encore facturées (RG-15).</p>{% endif %}
+        </div>
+      </div>
+      {% endif %}
+
+      {% if accord_requis %}
+        {% if commande.accord_demande_le and not commande.accord_credit_le %}
+        <div class="ak-alerte ak-alerte--attention"><div class="ak-alerte__corps"><p class="ak-alerte__texte">Accord demandé au gérant le {{ commande.accord_demande_le|date:"d/m à H:i" }} (RG-15). Le stock reste libre jusqu'à sa réponse.</p></div></div>
+        {% elif commande.accord_credit_accorde is False %}
+        <div class="ak-alerte ak-alerte--danger"><div class="ak-alerte__corps"><p class="ak-alerte__titre">Le gérant a refusé le dépassement</p><p class="ak-alerte__texte">{{ commande.motif_accord }}</p></div></div>
+        {% else %}
+        <div class="ak-alerte ak-alerte--attention"><div class="ak-alerte__corps"><p class="ak-alerte__texte">La validation demande l'accord du gérant (RG-15). Le stock reste libre jusqu'à sa réponse.</p></div></div>
+        {% endif %}
+      {% elif commande.accord_credit_accorde %}
+      <div class="ak-alerte ak-alerte--succes"><div class="ak-alerte__corps"><p class="ak-alerte__texte">Dépassement accordé par {{ commande.accord_credit_par.nom_affiche }} le {{ commande.accord_credit_le|date:"d/m à H:i" }}{% if commande.motif_accord %} : {{ commande.motif_accord }}{% endif %}.</p></div></div>
+      {% endif %}
+
+      {% if commercial %}
+      <div class="ak-barre-actions u-mt-e4">
+        {% if accord_requis %}
+          {% if not commande.accord_demande_le or commande.accord_credit_le %}{% if commande.accord_credit_accorde is not False %}
+          <form method="post" action="{% url 'orders:demander_accord' commande.numero %}" class="u-m-0">{% csrf_token %}<button class="ak-btn ak-btn--primaire" type="submit">Demander l'accord du gérant</button></form>
+          {% endif %}{% endif %}
+          <form method="post" action="{% url 'orders:livraison_et_valider' commande.numero %}" class="u-m-0">{% csrf_token %}<button class="ak-btn ak-btn--discret" type="submit">Ou passer en paiement à la livraison et valider</button></form>
+        {% else %}
+          <form method="post" action="{% url 'orders:valider' commande.numero %}" class="u-m-0">{% csrf_token %}<button class="ak-btn ak-btn--primaire ak-btn--or" type="submit">Valider la commande</button></form>
+        {% endif %}
+      </div>
+      {% elif gerant and commande.accord_demande_le and not commande.accord_credit_le %}
+      {% include "orders/_decision.html" with c=commande %}
+      {% endif %}
+    </section>
+    {% endif %}
+
+    <section class="ak-carte" aria-labelledby="titre-client-carte">
+      <div class="ak-carte__tete"><h2 id="titre-client-carte" class="ak-carte__titre">Client</h2>{% if commercial %}<a href="{% url 'clients:fiche' client.pk %}">Fiche client</a>{% endif %}</div>
+      <p class="u-m-0 u-fw-600">{{ client.nom_raison }}</p>
+      <p class="ak-petit u-m-2-0-e3">{{ client.get_type_display }} · client depuis {{ client.cree_le|date:"F Y" }} · {{ nb_commandes_client }} commande{{ nb_commandes_client|pluralize }} dans l'application</p>
+      {% if client.paiement_differe_autorise %}
+      <div class="ak-grille-champs u-gap-e3">
+        <div><span class="ak-petit">Plafond</span><br><b class="ak-num">{{ client.plafond_credit|fcfa }}</b></div>
+        <div><span class="ak-petit">Encours actuel</span><br><b class="ak-num">{{ encours_client|fcfa }}</b></div>
+      </div>
+      {% endif %}
+    </section>
+
+    <section class="ak-carte" aria-labelledby="titre-historique">
+      <h2 id="titre-historique" class="ak-carte__titre u-mb-e3">Historique</h2>
+      <ul class="ak-chronologie">
+        {% for h in historique %}<li><span class="ak-num">{% if h.date|date:"Y-m-d" == commande.date|date:"Y-m-d" %}{{ h.date|time:"H:i" }}{% else %}{{ h.date|date:"d/m" }}{% endif %}</span><span>{{ h.get_action_display }}{% if h.utilisateur %} · {{ h.utilisateur.nom_affiche }}{% endif %}{% if h.detail %}<br><span class="ak-sec">{{ h.detail|truncatechars:120 }}</span>{% endif %}</span></li>{% endfor %}
+        <li><span class="ak-num">{{ commande.date|time:"H:i" }}</span><span>Reçue {% if commande.canal == "PORTAIL" %}sur le portail{% elif commande.canal == "BUREAU" %}au bureau{% else %}par {{ commande.get_canal_display }}{% endif %}</span></li>
+      </ul>
+    </section>
+  </div>
+</div>
+{% endblock %}

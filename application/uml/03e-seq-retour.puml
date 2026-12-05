@@ -1,0 +1,26 @@
+@startuml seq-retour
+!include style.puml
+title Séquence - Retour ou refus à la livraison
+autonumber
+actor Chauffeur as Ch
+boundary "IHM" as UI
+control "ServiceLivraison" as SL
+entity "Stock" as ST
+entity "Casse" as CA
+database "BD" as DB
+
+Ch -> UI : enregistrer un retour/refus (qté conformes, qté endommagées, motif)
+UI -> SL : enregistrerRetour(...)
+opt quantités conformes retournées
+  SL -> ST : retour(qté conformes)
+  note right of ST : MouvementStock type = RETOUR
+end
+opt quantités endommagées
+  SL -> CA : déclarer casse (type = TRANSPORT)
+  note right of CA : écart de livraison,\npas de sortie de stock
+end
+SL -> DB : livraison.statut = Partielle / Échouée ; commande mise à jour
+SL -> DB : journaliser(action)
+SL --> UI : retour enregistré
+UI --> Ch : résultat
+@enduml

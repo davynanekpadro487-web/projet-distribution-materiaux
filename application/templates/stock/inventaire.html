@@ -1,0 +1,45 @@
+{% extends "base_terrain.html" %}
+{% load static %}
+{% block titre_page %}Inventaire tournant{% endblock %}
+{% block titre_terrain %}Inventaire tournant{% endblock %}
+{% block sous_titre_terrain %}{{ aujourdhui|date:"l j F"|capfirst }} · aire de stockage{% endblock %}
+{% block contenu %}
+<div>
+  <div class="ak-ligne-entre ak-petit"><span>Progression</span><span class="ak-num">{{ nb_comptes }} compté{{ nb_comptes|pluralize }} sur {{ nb_produits }}</span></div>
+  <div class="ak-jauge" role="img" aria-label="{{ nb_comptes }} produits comptés sur {{ nb_produits }}"><div class="ak-jauge__barre"><div class="ak-jauge__piste"><span class="ak-jauge__dispo u-larg-{{ pct|pct }}"></span></div></div></div>
+</div>
+{% if courant %}{% with p=courant.produit form=courant.form %}
+<section class="ak-carte u-p-e4 u-d-flex u-fd-column u-gap-e3" aria-labelledby="titre-comptage">
+  <div><h2 id="titre-comptage" class="ak-section-titre"><span class="ak-code">{{ p.code }}</span> · {{ p.designation }}</h2><span class="ak-petit">Comptez toutes les palettes, réservées comprises.</span></div>
+  <div class="ak-ligne-entre"><span>Quantité théorique</span><b class="ak-num">{{ courant.theorique|milliers }} {% if p.unite == "M2" %}m²{% else %}pièces{% endif %}</b></div>
+  <p class="ak-petit u-m-0">{{ courant.etat.disponible|milliers }} disponibles{% if courant.etat.reserve %} + {{ courant.etat.reserve|milliers }} réservées pour {% for n, q in courant.etat.reservations %}{{ n }}{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}</p>
+  <form class="ak-formulaire" method="post" novalidate>
+    {% csrf_token %}<input type="hidden" name="produit" value="{{ p.code }}">
+    {% include "_erreurs_formulaire.html" %}
+    {% if p.unite == "M2" %}{% include "_champ.html" with champ=form.qte_comptee unite="m²" %}{% else %}{% include "_champ.html" with champ=form.qte_comptee unite="pièces" %}{% endif %}
+    {% with compte=form.qte_comptee.value %}{% if compte != None and compte != "" %}
+    <div class="ak-ecart" id="ecart" data-theorique="{{ courant.theorique }}" aria-live="polite"><b class="ak-num">Écart calculé à la validation</b><span class="ak-petit u-c-inherit">Au-delà de {{ seuil|floatformat:"-2" }} %, le gérant est alerté (RG-08).</span></div>
+    {% else %}
+    <div class="ak-ecart ak-ecart--nul" id="ecart" data-theorique="{{ courant.theorique }}" aria-live="polite"><b class="ak-num">Saisissez la quantité comptée</b><span class="ak-petit u-c-inherit">Au-delà de {{ seuil|floatformat:"-2" }} %, le gérant est alerté (RG-08).</span></div>
+    {% endif %}{% endwith %}
+    {% include "_champ.html" with champ=form.justification %}
+    {% include "_champ.html" with champ=form.commentaire %}
+    <button class="ak-btn ak-btn--primaire ak-btn--terrain" type="submit">Valider le comptage</button>
+    <p class="ak-petit u-m-0">À la validation, un écart devient un ajustement de stock justifié (RG-07) et reste enregistré avec l'inventaire.</p>
+  </form>
+</section>
+{% endwith %}{% else %}
+<section class="ak-carte ak-vide"><p class="ak-vide__titre">Tous les produits sont comptés aujourd'hui</p><p class="ak-petit">Les écarts validés sont dans l'historique de chaque produit.</p></section>
+{% endif %}
+<h2 class="ak-section-titre u-mt-e2">Autres produits</h2>
+<ul class="ak-liste-simple">
+  {% for e in etats %}{% if not courant or e.produit.pk != courant.produit.pk %}
+  <li><span><span class="ak-code">{{ e.produit.code }}</span> <span class="ak-petit">{{ e.produit.designation }}</span></span>
+    {% if e.inventaire and e.inventaire.valide %}<span class="ak-petit">{{ e.inventaire.qte_comptee|milliers }} · {% if e.inventaire.ecart %}écart {{ e.inventaire.ecart|milliers }}{% else %}sans écart{% endif %}</span>
+    {% else %}<a href="?produit={{ e.produit.code }}">{% if e.inventaire %}À valider{% else %}À compter{% endif %}</a>{% endif %}</li>
+  {% endif %}{% endfor %}
+</ul>
+{% endblock %}
+{% block scripts %}{{ block.super }}
+<script src="{% static 'aykan/js/inventaire.js' %}" defer></script>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base_interne.html" %}
+{% block titre_page %}Nouveau client{% endblock %}
+{% block contenu %}
+<div class="ak-tete-page">
+  <div>
+    <p class="ak-petit u-m-0"><a href="{% url 'clients:liste' %}">Clients</a></p>
+    <h1 class="display">Nouveau client</h1>
+    <p class="ak-sous">Pour un client qui commande au bureau, par WhatsApp ou par email. Pour qu'il commande lui-même sur le portail, envoyez-lui plutôt un <a href="{% url 'clients:invitations' %}">lien d'invitation</a>.</p>
+  </div>
+</div>
+<section class="ak-carte u-maxw-720">
+  <form class="ak-formulaire" method="post" novalidate>
+    {% csrf_token %}
+    {% include "_erreurs_formulaire.html" %}
+    {% include "_champ.html" with champ=form.nom_raison %}
+    {% include "_champ.html" with champ=form.type %}
+    {% include "_champ.html" with champ=form.contact %}
+    {% include "_champ.html" with champ=form.adresse_livraison %}
+    <div class="ak-pied-formulaire">
+      <a class="ak-btn ak-btn--discret" href="{% url 'clients:liste' %}">Annuler</a>
+      <button class="ak-btn ak-btn--primaire" type="submit">Créer le client</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

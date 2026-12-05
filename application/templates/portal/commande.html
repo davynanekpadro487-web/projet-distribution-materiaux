@@ -1,0 +1,42 @@
+{% extends "base_portail.html" %}
+{% block titre_page %}Ma commande{% endblock %}
+{% block contenu %}
+<p class="ak-petit u-m-0"><a href="{% url 'portal:catalogue' %}">Continuer mes achats</a></p>
+<div><h1>Ma commande</h1><p class="ak-petit u-m-e1-0-0">Vérifiez puis envoyez. Rien n'est payé en ligne.</p></div>
+{% include "portal/_attente.html" %}
+{% if not resume.nb %}
+<section class="ak-carte ak-vide"><p class="ak-vide__titre">Votre commande est vide</p><p class="ak-petit">Ajoutez des produits depuis le catalogue.</p><a class="ak-btn ak-btn--primaire u-as-flex-start" href="{% url 'portal:catalogue' %}">Voir le catalogue</a></section>
+{% else %}
+<form class="ak-formulaire" method="post" novalidate>
+  {% csrf_token %}
+  {% include "_erreurs_formulaire.html" %}
+  <section class="ak-carte u-p-e4" aria-labelledby="titre-produits">
+    <div class="ak-ligne-entre"><h2 id="titre-produits" class="ak-section-titre">Produits</h2><a href="{% url 'portal:catalogue' %}">Modifier</a></div>
+    <ul class="ak-liste-simple">
+      {% for l in resume.lignes %}
+      <li class="u-fd-column u-ai-stretch u-gap-2">
+        <div class="ak-ligne-entre"><b>{{ l.produit.designation }}</b><b class="ak-num">{{ l.montant|milliers }}</b></div>
+        <span class="ak-petit">{{ l.quantite|milliers }} {% if l.produit.unite == "M2" %}m²{% else %}pièces{% endif %} × {{ l.prix.prix_applique|fcfa }}{% if l.prix.prix_palier < l.prix.prix_unitaire %} (prix par quantité){% endif %}{% if l.prix.remise %} (remise {{ l.prix.remise|floatformat:"-2" }} %){% endif %} · {{ l.palettes }} palette{{ l.palettes|pluralize }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    <div class="ak-ligne-entre u-pt-e3 u-bt-2-solid-texte"><b>Total</b><b class="ak-num">{{ resume.total|fcfa }}</b></div>
+  </section>
+  <section class="ak-carte ak-formulaire u-p-e4" aria-labelledby="titre-reception">
+    <h2 id="titre-reception" class="ak-section-titre">Réception</h2>
+    {% include "_champ.html" with champ=form.mode_reception %}
+    {% include "_champ.html" with champ=form.adresse_livraison %}
+    {% include "_champ.html" with champ=form.date_souhaitee %}
+    {% include "_champ.html" with champ=form.moment %}
+    <p class="ak-petit u-m-0">AYKAN confirme la date en planifiant la livraison.</p>
+  </section>
+  <section class="ak-carte ak-formulaire u-p-e4" aria-labelledby="titre-paiement">
+    <h2 id="titre-paiement" class="ak-section-titre">Paiement</h2>
+    {% include "_champ.html" with champ=form.mode_reglement %}
+    <p class="ak-petit u-m-0">À la livraison : espèces, Wave ou Orange Money, remis au chauffeur.{% if client.paiement_differe_autorise %} Différé à {{ client.delai_paiement_jours }} jours : votre société y a droit ; la commande est vérifiée avec votre plafond de crédit avant validation.{% endif %}</p>
+  </section>
+  <button class="ak-btn ak-btn--primaire ak-btn--terrain ak-btn--or" type="submit"{% if not client.compte_valide %} disabled aria-disabled="true"{% endif %}>Envoyer ma commande</button>
+  <p class="ak-petit u-m-0">{{ commercial.nom_affiche|default:"Votre commercial" }} vérifie le stock et valide votre commande. Vous suivez chaque étape dans « Suivi ».</p>
+</form>
+{% endif %}
+{% endblock %}

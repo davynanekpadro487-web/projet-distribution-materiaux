@@ -1,0 +1,32 @@
+{% extends "base_interne.html" %}
+{% block titre_page %}Recherche{% endblock %}
+{% block contenu %}
+<div class="ak-coque__titre">
+  <h1 class="display">Recherche</h1>
+  <p class="ak-petit">{% if texte|length < 2 %}Tapez au moins deux caractères dans la recherche, en haut de l'écran.{% else %}{{ nb|milliers }} résultat{{ nb|pluralize }} pour « {{ texte }} »{% endif %}</p>
+</div>
+{% for groupe in groupes %}
+<section class="ak-tableau-cadre" aria-labelledby="groupe-{{ forloop.counter }}">
+  <h2 id="groupe-{{ forloop.counter }}" class="ak-section-titre u-p-e3-e4 u-bb-1-solid-bordure">{{ groupe.titre }} <span class="ak-sec ak-num">{{ groupe.resultats|length }}</span></h2>
+  <table class="ak-tableau">
+    <tbody>
+      {% for r in groupe.resultats %}
+      <tr>
+        <td class="u-w-140">{% if r.code %}<span class="ak-code">{{ r.code }}</span>{% endif %}</td>
+        <td>{% if r.url %}<a href="{{ r.url }}">{{ r.libelle }}</a>{% else %}{{ r.libelle }}{% endif %}</td>
+        <td class="ak-sec">{{ r.detail }}</td>
+        <td class="u-ta-right">{% if r.statut %}<span class="ak-badge ak-badge--{{ r.classe_statut }}">{{ r.statut }}</span>{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% empty %}
+{% if texte|length >= 2 %}
+<section class="ak-carte ak-vide">
+  <p class="ak-vide__titre">Aucun résultat pour « {{ texte }} »</p>
+  <p class="ak-petit">Essayez un numéro (CMD-0014), un code produit (BR-PL), un nom de client ou une plaque (AB-1234-CI).</p>
+</section>
+{% endif %}
+{% endfor %}
+{% endblock %}

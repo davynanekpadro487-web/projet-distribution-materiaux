@@ -1,0 +1,230 @@
+@startuml classes
+!include style.puml
+title Diagramme de classes - AYKAN Gestion
+skinparam classAttributeIconSize 0
+hide circle
+
+class Utilisateur {
+  - identifiant: String
+  - motDePasse: String
+  - actif: Booleen
+  - telephone: String
+  + seConnecter()
+}
+class Role {
+  - nom: String
+  - permissions: List<String>
+}
+class Client {
+  - nomRaison: String
+  - type: TypeClient
+  - contact: String
+  - adresseLivraison: String
+  - plafondCredit: Decimal
+  - remise: Decimal
+  - compteValide: Booleen
+  - paiementDiffereAutorise: Booleen
+  - delaiPaiementJours: Entier
+  + encours(): Decimal
+}
+class Fournisseur {
+  - nom: String
+  - contact: String
+  - adresse: String
+}
+class Produit {
+  - code: String
+  - designation: String
+  - categorie: Categorie
+  - dimensions: String
+  - unite: Unite
+  - qteParPalette: Entier
+  - prix: Decimal
+  - seuilMin: Entier
+  - actif: Booleen
+  + stockDisponible(): Entier
+}
+class PrixPalier {
+  - qteMin: Entier
+  - prix: Decimal
+}
+class MatierePremiere {
+  - designation: String
+  - unite: String
+  - seuilMin: Decimal
+  - stock: Decimal
+}
+class Commande {
+  - numero: String
+  - date: Date
+  - statut: StatutCommande
+  - modeReception: ModeReception
+  - modeReglement: ModeReglement
+  - total: Decimal
+  + valider()
+  + annuler()
+}
+class LigneCommande {
+  - quantite: Entier
+  - prixUnitaire: Decimal
+  - prixApplique: Decimal
+}
+class Devis {
+  - numero: String
+  - date: Date
+  - dateValidite: Date
+  - statut: StatutDevis
+  - total: Decimal
+  + transformerEnCommande()
+}
+class LigneDevis {
+  - quantite: Entier
+  - prix: Decimal
+}
+class Facture {
+  - numero: String
+  - montant: Decimal
+  - statut: StatutFacture
+  - date: Date
+}
+class Creance {
+  - montantDu: Decimal
+  - echeance: Date
+  - retard: Entier
+}
+class MouvementStock {
+  - type: TypeMouvement
+  - quantite: Entier
+  - date: Date
+  - motif: String
+}
+class Casse {
+  - type: TypeCasse
+  - quantite: Entier
+  - motif: String
+}
+class Inventaire {
+  - date: Date
+  - qteComptee: Entier
+  - qteTheorique: Entier
+  - ecart: Entier
+  - justification: String
+  + calculerEcart()
+}
+class Camion {
+  - immatriculation: String
+  - capacite: Entier
+  - disponible: Booleen
+}
+class Chauffeur {
+  - nom: String
+  - contact: String
+}
+class Livraison {
+  - uuidClient: UUID (unique)
+  - date: Date
+  - statut: StatutLivraison
+  - nomReceptionnaire: String
+  - signature: Image
+  - preuve: Image
+  + confirmer()
+  + enregistrerRetour()
+}
+class LigneLivraison {
+  - qteChargee: Entier
+  - qteLivree: Entier
+  - ecart: Entier
+  - motifEcart: String
+  + calculerEcart()
+}
+class Encaissement {
+  - uuidClient: UUID (unique)
+  - montant: Decimal
+  - canal: CanalPaiement
+  - reference: String
+  - confirme: Booleen
+  - date: Date
+  + confirmer()
+}
+class JournalAction {
+  - action: String
+  - objet: String
+  - date: DateTime
+  - detail: String
+}
+
+package "Enumerations" {
+  enum TypeClient {
+    PARTICULIER
+    SOCIETE
+  }
+  enum StatutCommande {
+    EN_ATTENTE
+    VALIDEE
+    EN_PREPARATION
+    EN_LIVRAISON
+    LIVREE
+    CLOTUREE
+    ANNULEE
+  }
+  enum TypeMouvement {
+    PRODUCTION
+    SORTIE
+    RETOUR
+    AJUSTEMENT
+  }
+  enum TypeCasse {
+    PRODUCTION
+    STOCKAGE
+    CHARGEMENT
+    TRANSPORT
+  }
+  enum StatutFacture {
+    PAYEE
+    PARTIELLE
+    IMPAYEE
+  }
+  enum ModeReglement {
+    A_LA_LIVRAISON
+    DIFFERE
+  }
+  enum CanalPaiement {
+    ESPECES
+    WAVE
+    ORANGE_MONEY
+  }
+}
+
+Utilisateur "*" --> "1" Role
+Client "1" --> "0..1" Utilisateur : compte
+Chauffeur "1" --> "0..1" Utilisateur : compte
+Chauffeur "*" --> "0..1" Camion
+Produit "1" *-- "*" PrixPalier
+Fournisseur "*" -- "*" MatierePremiere
+Client "1" --> "*" Commande
+Commande "1" *-- "*" LigneCommande
+LigneCommande "*" --> "1" Produit
+Client "1" --> "*" Devis
+Devis "1" *-- "*" LigneDevis
+LigneDevis "*" --> "1" Produit
+Devis "0..1" --> "0..1" Commande
+Commande "1" --> "1" Facture
+Facture "1" --> "0..*" Creance
+Creance "*" --> "1" Client
+Produit "1" --> "*" MouvementStock
+MouvementStock "*" --> "1" Utilisateur : auteur
+MouvementStock "*" --> "0..1" Commande
+Produit "1" --> "*" Casse
+Casse "*" --> "1" Utilisateur : auteur
+Casse "*" --> "0..1" Livraison
+Produit "1" --> "*" Inventaire
+Inventaire "*" --> "1" Utilisateur
+Commande "1" --> "*" Livraison
+Livraison "1" *-- "1..*" LigneLivraison
+LigneLivraison "*" --> "1" LigneCommande
+Livraison "*" --> "1" Camion
+Livraison "*" --> "1" Chauffeur
+Livraison "1" --> "*" Encaissement
+Encaissement "*" --> "1" Chauffeur
+JournalAction "*" --> "1" Utilisateur
+@enduml

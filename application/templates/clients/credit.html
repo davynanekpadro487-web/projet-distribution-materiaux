@@ -1,0 +1,36 @@
+{% extends "base_interne.html" %}
+{% block titre_page %}Clients et crédit{% endblock %}
+{% block contenu %}
+<div class="ak-tete-page">
+  <div>
+    <h1 class="display">Clients et crédit</h1>
+    <p class="ak-sous">Plafond, remise, délai de paiement et paiement différé, réservé aux sociétés (<span class="ak-nw">RG-15, RG-22</span>).</p>
+  </div>
+</div>
+<form class="ak-filtres" method="get" role="search" aria-label="Filtrer les clients">
+  <div class="ak-champ u-flex-2-1-260"><label class="ak-champ__libelle" for="f-q">Rechercher</label><input class="ak-input" id="f-q" type="search" name="q" value="{{ filtres.q }}" placeholder="Nom, contact, adresse"></div>
+  <div class="ak-champ"><label class="ak-champ__libelle" for="f-type">Type</label><select class="ak-select" id="f-type" name="type" data-soumettre><option value="">Tous</option>{% for v, l in types %}<option value="{{ v }}"{% if filtres.type == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+  <button class="ak-btn ak-btn--secondaire" type="submit">Filtrer</button>
+</form>
+<div class="ak-tableau-cadre ak-tableau-defile">
+  <table class="ak-tableau">
+    <caption class="ak-cache">Crédit des clients</caption>
+    <thead><tr><th scope="col">Client</th><th scope="col">Paiement</th><th scope="col" class="ak-droite">Plafond (FCFA)</th><th scope="col" class="ak-droite">Encours (FCFA)</th><th scope="col" class="ak-droite">Remise</th><th scope="col" class="ak-droite">Délai</th><th scope="col"><span class="ak-cache">Action</span></th></tr></thead>
+    <tbody>
+      {% for l in lignes %}{% with c=l.client %}
+      <tr>
+        <td><b>{{ c.nom_raison }}</b><br><span class="ak-sec">{{ c.get_type_display }}{% if c.utilisateur and not c.compte_valide %} · compte en attente{% endif %}</span></td>
+        <td>{% if c.paiement_differe_autorise %}Différé autorisé{% else %}<span class="ak-sec">À la livraison</span>{% endif %}</td>
+        <td class="ak-droite">{% if c.plafond_credit %}{{ c.plafond_credit|milliers }}{% else %}<span class="ak-sec">{% if c.type == "SOCIETE" %}à fixer{% else %}—{% endif %}</span>{% endif %}</td>
+        <td class="ak-droite">{% if l.encours %}<span{% if l.encours > c.plafond_credit %} class="u-c-danger-texte u-fw-600"{% endif %}>{{ l.encours|milliers }}</span>{% else %}<span class="ak-sec">0</span>{% endif %}</td>
+        <td class="ak-droite">{{ c.remise|floatformat:"-2" }} %</td>
+        <td class="ak-droite">{{ c.delai_paiement_jours }} jours</td>
+        <td><a href="{% url 'clients:credit_modifier' c.pk %}" aria-label="Modifier le crédit de {{ c.nom_raison }}">Modifier</a></td>
+      </tr>
+      {% endwith %}{% empty %}
+      <tr><td colspan="7">Aucun client ne correspond.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

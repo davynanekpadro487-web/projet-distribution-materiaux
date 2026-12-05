@@ -1,0 +1,33 @@
+{% extends "base_interne.html" %}
+{% block titre_page %}Accords de crédit{% endblock %}
+{% block contenu %}
+<div class="ak-coque__titre">
+  <h1 class="display">Accords de crédit</h1>
+  <p class="ak-petit">Commandes en paiement différé qui dépassent le plafond du client : vous seul pouvez accorder le dépassement (RG-15, RG-22).</p>
+</div>
+{% for d in demandes %}{% with c=d.c credit=d.credit %}
+<section class="ak-carte ak-carte--surveiller" aria-labelledby="demande-{{ c.pk }}">
+  <span class="ak-surveiller">À décider</span>
+  <div class="ak-ligne-entre u-wrap-wrap">
+    <h2 id="demande-{{ c.pk }}" class="ak-carte__titre"><a class="ak-code" href="{% url 'orders:detail' c.numero %}">{{ c.numero }}</a> · {{ c.client.nom_raison }}</h2>
+    <span class="ak-petit">demandé le {{ c.accord_demande_le|date:"d/m à H:i" }}{% if c.saisie_par %} par {{ c.saisie_par.nom_affiche }}{% endif %}</span>
+  </div>
+  <p class="u-m-e2-0">Commande de <b>{{ c.total|fcfa }}</b> : l'encours passerait à <b>{{ credit.apres|fcfa }}</b> pour un plafond de {{ credit.plafond|fcfa }}, soit <b>{{ credit.depassement|fcfa }}</b> au-delà.</p>
+  <div class="ak-jauge u-maxw-560" role="img" aria-label="Encours {{ credit.encours|milliers }}, commande {{ c.total|milliers }}, plafond {{ credit.plafond|milliers }}">
+    <div class="ak-jauge__barre"><div class="ak-jauge__piste"><span class="ak-jauge__encours u-larg-{{ credit.pct_encours|pct }}"></span><span class="ak-jauge__commande u-larg-{{ credit.pct_commande|pct }}"></span></div><span class="ak-jauge__seuil u-gauche-{{ credit.pct_plafond|pct }}"></span></div>
+    <div class="ak-jauge__legende"><span><i class="ak-pastille ak-pastille--encours"></i>Encours <b>{{ credit.encours|milliers }}</b></span><span><i class="ak-pastille ak-pastille--commande"></i>Commande <b>{{ c.total|milliers }}</b></span><span><i class="ak-pastille ak-pastille--seuil"></i>Plafond <b>{{ credit.plafond|milliers }}</b></span></div>
+  </div>
+  {% if credit.engage %}<p class="ak-petit u-m-e2-0-0">Encours : {{ credit.creances|fcfa }} de créances et {{ credit.engage|fcfa }} de commandes différées validées, pas encore facturées (RG-15).</p>{% endif %}
+  {% include "orders/_decision.html" with retour="accords" %}
+</section>
+{% endwith %}{% empty %}
+<section class="ak-carte ak-vide"><p class="ak-vide__titre">Aucune demande en attente</p><p class="ak-petit">Le commercial vous sollicite ici quand une commande différée dépasse le plafond du client.</p></section>
+{% endfor %}
+<section class="ak-tableau-cadre" aria-labelledby="titre-decisions">
+  <h2 id="titre-decisions" class="ak-section-titre u-p-e3-e4 u-bb-1-solid-bordure">Décisions récentes</h2>
+  <table class="ak-tableau"><tbody>
+    {% for c in decisions %}<tr><td><a class="ak-code" href="{% url 'orders:detail' c.numero %}">{{ c.numero }}</a></td><td>{{ c.client.nom_raison }}</td><td class="ak-droite">{{ c.total|milliers }}</td><td>{% if c.accord_credit_accorde %}<span class="ak-etat">Accordé</span>{% else %}<span class="ak-etat ak-etat--off">Refusé</span>{% endif %}</td><td class="ak-num">{{ c.accord_credit_le|date:"d/m H:i" }}</td><td class="ak-sec">{{ c.motif_accord }}</td></tr>
+    {% empty %}<tr><td>Aucune décision pour l'instant.</td></tr>{% endfor %}
+  </tbody></table>
+</section>
+{% endblock %}

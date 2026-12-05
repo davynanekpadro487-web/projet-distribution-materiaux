@@ -1,0 +1,42 @@
+<div class="ak-tableau-cadre ak-tableau-defile">
+  <table class="ak-tableau">
+    <caption class="ak-cache">Matières premières</caption>
+    <thead><tr><th scope="col">Matière</th><th scope="col">Unité</th><th scope="col" class="ak-droite">Stock</th><th scope="col" class="ak-droite">Seuil</th><th scope="col">Fournisseurs</th><th scope="col"><span class="ak-cache">Action</span></th></tr></thead>
+    <tbody>
+      {% for m in matieres %}
+      <tr{% if matiere_fiche and matiere_fiche.pk == m.pk %} class="ak-ligne-active"{% endif %}>
+        <td><b>{{ m.designation }}</b>{% if m.stock < m.seuil_min %} <span class="ak-badge ak-badge--annulee">Sous le seuil</span>{% endif %}</td>
+        <td>{{ m.unite }}</td>
+        <td class="ak-droite">{{ m.stock|floatformat:"-2" }}</td>
+        <td class="ak-droite">{{ m.seuil_min|floatformat:"-2" }}</td>
+        <td>{% for f in m.fournisseurs.all %}{{ f.nom }}{% if not forloop.last %}, {% endif %}{% empty %}<span class="ak-sec">—</span>{% endfor %}</td>
+        <td><a href="?vue=matieres&matiere={{ m.pk }}#fiche-matiere">Modifier</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6">
+        <p class="ak-vide__titre u-m-0">Aucune matière première enregistrée</p>
+        <p class="ak-petit u-m-2-0-0">Ajoutez le ciment, le sable, le gravier… avec leur unité et leur seuil d'alerte.</p>
+      </td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="ak-petit u-m-0">Le stock d'une matière bouge par les entrées et les consommations, saisies par le magasinier (<span class="ak-nw">F-20</span>).</p>
+{% if form_matiere %}
+<section class="ak-carte u-maxw-720" id="fiche-matiere" aria-labelledby="titre-matiere">
+  <h2 id="titre-matiere" class="ak-carte__titre">{% if matiere_fiche %}{{ matiere_fiche.designation }}{% else %}Nouvelle matière première{% endif %}</h2>
+  <form class="ak-formulaire u-mt-e4" method="post" action="{% if matiere_fiche %}{% url 'catalog:matiere_enregistrer' matiere_fiche.pk %}{% else %}{% url 'catalog:matiere_nouvelle' %}{% endif %}" novalidate>
+    {% csrf_token %}
+    {% include "_erreurs_formulaire.html" with form=form_matiere %}
+    <div class="ak-grille-champs">
+      {% include "_champ.html" with champ=form_matiere.designation %}
+      {% include "_champ.html" with champ=form_matiere.unite %}
+      {% include "_champ.html" with champ=form_matiere.seuil_min %}
+    </div>
+    <div class="ak-pied-formulaire">
+      <a class="ak-btn ak-btn--discret" href="?vue=matieres">Annuler</a>
+      <button class="ak-btn ak-btn--primaire" type="submit">Enregistrer la matière</button>
+    </div>
+  </form>
+</section>
+{% endif %}

@@ -1,0 +1,94 @@
+{% extends "base_interne.html" %}
+{% block titre_page %}Tableau de bord{% endblock %}
+{% block contenu %}
+{% with i=indicateurs %}
+<div class="ak-tete-page">
+  <div>
+    <h1 class="display">Tableau de bord</h1>
+    <p class="ak-sous">{{ aujourdhui|date:"l j F Y"|capfirst }}</p>
+  </div>
+  <nav class="ak-segment" aria-label="Période">{% for cle, libelle in periodes %}<a href="?periode={{ cle }}"{% if periode == cle %} aria-current="page"{% endif %}>{{ libelle }}</a>{% endfor %}</nav>
+</div>
+
+<div class="ak-grille-kpi u-cols-repeatauto-fit-minmax220-1fr u-gap-e6">
+  <div class="ak-carte ak-kpi">
+    <span class="ak-kpi__libelle">Ventes {% if periode == "jour" %}du jour{% elif periode == "semaine" %}de la semaine{% else %}du mois{% endif %}</span>
+    <span class="ak-kpi__valeur">{{ i.ventes|milliers }}<span class="ak-kpi__unite">FCFA</span></span>
+    {% if i.tendance_ventes is not None %}<span class="ak-tendance {% if i.tendance_ventes >= 0 %}ak-tendance--hausse{% else %}ak-tendance--baisse{% endif %}">{% if i.tendance_ventes >= 0 %}+{% endif %}{{ i.tendance_ventes }} %<span>vs {% if periode == "jour" %}hier{% elif periode == "semaine" %}semaine précédente{% else %}mois précédent{% endif %}</span></span>{% else %}<span class="ak-tendance"><span>facturé à la livraison</span></span>{% endif %}
+  </div>
+  <a class="ak-carte ak-kpi u-td-none u-c-inherit" href="{% url 'orders:liste' %}">
+    <span class="ak-kpi__libelle">Commandes en cours</span>
+    <span class="ak-kpi__valeur">{{ i.nb_en_cours }}</span>
+    <span class="ak-tendance u-c-attente-texte">{{ i.nb_a_valider }} à valider{% if i.nb_accords %}<span>· {{ i.nb_accords }} accord{{ i.nb_accords|pluralize }} requis</span>{% endif %}</span>
+  </a>
+  <a class="ak-carte ak-carte--surveiller ak-kpi u-td-none u-c-inherit" href="{% url 'payments:creances' %}">
+    <span class="ak-surveiller">À surveiller</span>
+    <span class="ak-kpi__libelle">Créances échues</span>
+    <span class="ak-kpi__valeur">{{ i.echu|milliers }}<span class="ak-kpi__unite">FCFA</span></span>
+    <span class="ak-tendance"><span>{{ i.nb_societes_echues }} société{{ i.nb_societes_echues|pluralize }} en retard</span></span>
+  </a>
+  <a class="ak-carte ak-kpi u-td-none u-c-inherit" href="{% url 'stock:etat' %}">
+    <span class="ak-kpi__libelle">Casse {% if periode == "jour" %}du jour{% elif periode == "semaine" %}de la semaine{% else %}du mois{% endif %}</span>
+    <span class="ak-kpi__valeur">{% if i.casse.taux is not None %}{{ i.casse.taux|floatformat:1 }}<span class="ak-kpi__unite">% · {{ i.casse.casse|milliers }} pièces</span>{% else %}{{ i.casse.casse|milliers }}<span class="ak-kpi__unite">pièces</span>{% endif %}</span>
+    {% if i.ecart_casse is not None %}<span class="ak-tendance {% if i.ecart_casse <= 0 %}ak-tendance--hausse{% else %}ak-tendance--baisse{% endif %}">{% if i.ecart_casse > 0 %}+{% endif %}{{ i.ecart_casse|floatformat:1 }} pt<span>vs période précédente</span></span>{% else %}<span class="ak-tendance"><span>{{ i.casse.produites|milliers }} pièces produites</span></span>{% endif %}
+  </a>
+</div>
+
+<section class="u-d-flex u-fd-column u-gap-e3" aria-labelledby="a-traiter">
+  <h2 id="a-traiter" class="titre u-m-0">À traiter <span class="ak-badge ak-badge--attente u-va-4">{{ alertes|length }}</span></h2>
+  {% for a in alertes %}
+  <div class="ak-alerte ak-alerte--{{ a.gravite }}" role="{% if a.gravite == 'danger' %}alert{% else %}status{% endif %}">
+    <svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true">{% if a.gravite == "danger" %}<circle cx="12" cy="12" r="9"></circle><path d="M9 9l6 6M15 9l-6 6"></path>{% else %}<path d="M12 3.8 2.8 19.5h18.4z"></path><path d="M12 10v4"></path><path d="M12 16.9v.1"></path>{% endif %}</svg>
+    <div class="ak-alerte__corps"><p class="ak-alerte__titre">{{ a.titre }}</p><p class="ak-alerte__texte">
+      {% if a.type == "ecart_encaissement" %}{{ a.objet.chauffeur.nom|default:"Le chauffeur" }} a déclaré {{ a.valeurs.declare|fcfa }} pour <span class="ak-code">{{ a.objet.livraison.commande.numero }}</span> ; {{ a.valeurs.remis|fcfa }} ont été remis le {{ a.objet.confirme_le|date:"d/m" }}.
+      {% elif a.type == "encaissement_non_confirme" %}{{ a.valeurs.declare|fcfa }} encaissés le {{ a.valeurs.date|date:"d/m" }} pour <span class="ak-code">{{ a.objet.livraison.commande.numero }}</span>, pas encore confirmés par le commercial (RG-16).
+      {% elif a.type == "livraison_non_encaissee" %}<span class="ak-code">{{ a.objet.commande.numero }}</span> livrée le {{ a.valeurs.date|date:"d/m" }} à {{ a.objet.commande.client.nom_raison }} : {{ a.valeurs.du|fcfa }} payables à la livraison, ni encaissés ni passés en créance.
+      {% elif a.type == "accord_credit" %}<span class="ak-code">{{ a.objet.numero }}</span> porte l'encours de {{ a.objet.client.nom_raison }} à {{ a.valeurs.encours|fcfa }}, plafond {{ a.valeurs.plafond|fcfa }}.
+      {% elif a.type == "creances_echues" %}{{ a.valeurs.montant|fcfa }} échus chez {{ a.valeurs.societes }} société{{ a.valeurs.societes|pluralize }} ; le plus ancien retard : {{ a.valeurs.retard }} jour{{ a.valeurs.retard|pluralize }} ({{ a.objet.client.nom_raison }}).
+      {% elif a.type == "ecart_inventaire" %}{{ a.objet.produit.designation }} : écart de {{ a.valeurs.ecart|milliers }} ({{ a.valeurs.pourcent|floatformat:1 }} %) à l'inventaire du {{ a.objet.date|date:"d/m" }} : {{ a.objet.justification|lower }}.
+      {% elif a.type == "stock_minimal" %}{{ a.objet.designation }} : {{ a.valeurs.disponible|milliers }} {% if a.objet.unite == "M2" %}m²{% else %}pièces{% endif %} disponibles, seuil {{ a.valeurs.seuil|milliers }}.
+      {% elif a.type == "matiere_minimale" %}{{ a.objet.designation }} : {{ a.valeurs.stock|floatformat:"-2" }} {{ a.objet.unite }} en stock, seuil {{ a.valeurs.seuil|floatformat:"-2" }}.
+      {% elif a.type == "casse_anormale" %}{{ a.valeurs.taux|floatformat:1 }} % de casse cette semaine contre {{ a.valeurs.precedent|floatformat:1 }} % la semaine précédente.{% endif %}
+    </p></div>
+    {% if a.type == "ecart_encaissement" %}<a class="ak-btn ak-btn--discret" href="{% url 'dashboard:ecart' a.objet.pk %}">Examiner</a>
+    {% elif a.type == "livraison_non_encaissee" %}<a class="ak-btn ak-btn--discret" href="{% url 'orders:detail' a.objet.commande.numero %}">Voir la commande</a>
+    {% elif a.type == "accord_credit" %}<a class="ak-btn ak-btn--discret" href="{% url 'orders:detail' a.objet.numero %}">Décider</a>
+    {% elif a.type == "creances_echues" %}<a class="ak-btn ak-btn--discret" href="{% url 'payments:creances' %}">Voir les créances</a>
+    {% elif a.type == "stock_minimal" %}<a class="ak-btn ak-btn--discret" href="{% url 'stock:etat' %}">Voir le stock</a>
+    {% elif a.type == "ecart_inventaire" %}<a class="ak-btn ak-btn--discret" href="{% url 'stock:historique' a.objet.produit.code %}">Voir l'historique</a>{% endif %}
+  </div>
+  {% empty %}
+  <div class="ak-alerte ak-alerte--succes" role="status"><div class="ak-alerte__corps"><p class="ak-alerte__texte">Rien à traiter pour l'instant.</p></div></div>
+  {% endfor %}
+</section>
+
+<div class="ak-deux-colonnes">
+  <div class="ak-principal u-gap-e6">
+    <section class="ak-carte u-p-24-0-8" aria-labelledby="titre-commandes">
+      <div class="ak-carte__tete u-p-0-24"><h2 id="titre-commandes" class="ak-carte__titre">Dernières commandes</h2><a href="{% url 'orders:liste' %}" class="u-font-600-14-20-font-sans">Toutes les commandes</a></div>
+      <div class="ak-tableau-defile"><table class="ak-tableau">
+        <thead><tr><th scope="col">N°</th><th scope="col">Client</th><th scope="col" class="ak-droite">Montant (FCFA)</th><th scope="col">Statut</th></tr></thead>
+        <tbody>{% for c in dernieres %}<tr><td><a class="ak-code" href="{% url 'orders:detail' c.numero %}">{{ c.numero }}</a></td><td>{{ c.client.nom_raison }}{% if c.client.type == "PARTICULIER" %} <span class="ak-sec">· particulier</span>{% endif %}</td><td class="ak-droite">{{ c.total|milliers }}</td><td><span class="ak-badge ak-badge--{{ c.statut|classe_statut }}">{{ c.get_statut_display }}</span></td></tr>{% endfor %}</tbody>
+      </table></div>
+    </section>
+    <section class="ak-carte u-p-24-0-8" aria-labelledby="titre-relances">
+      <div class="ak-carte__tete u-p-0-24"><h2 id="titre-relances" class="ak-carte__titre">Créances à relancer</h2><a href="{% url 'payments:creances' %}" class="u-font-600-14-20-font-sans">Toutes les créances</a></div>
+      <div class="ak-tableau-defile"><table class="ak-tableau">
+        <thead><tr><th scope="col">Société</th><th scope="col" class="ak-droite">Montant dû (FCFA)</th><th scope="col">Échéance</th><th scope="col">Retard</th></tr></thead>
+        <tbody>{% for c in relances %}<tr><td>{{ c.client.nom_raison }}</td><td class="ak-droite">{{ c.montant_du|milliers }}</td><td class="ak-num">{{ c.echeance|date:"d/m" }}</td><td><span class="ak-badge ak-badge--{% if c.retard >= 15 %}retard-fort{% else %}retard{% endif %}">{{ c.retard }} jour{{ c.retard|pluralize }}</span></td></tr>{% empty %}<tr><td colspan="4">Aucune créance en retard.</td></tr>{% endfor %}</tbody>
+      </table></div>
+    </section>
+  </div>
+  <section class="ak-carte ak-cote" aria-labelledby="titre-stock">
+    <div class="ak-carte__tete"><h2 id="titre-stock" class="ak-carte__titre">Stock disponible</h2><a href="{% url 'stock:etat' %}" class="u-font-600-14-20-font-sans">Détail</a></div>
+    {% for s in stock %}{% with p=s.produit e=s.etat %}
+    <div class="u-d-flex u-fd-column u-gap-4 u-mb-e4">
+      <div class="ak-ligne-entre ak-petit"><span class="u-c-texte">{{ p.designation }}</span><b class="ak-num {% if e.critique %}u-c-danger-texte{% else %}u-c-texte{% endif %}">{{ e.disponible|milliers }}{% if p.unite == "M2" %} m²{% endif %}{% if e.critique %} · sous le seuil{% endif %}</b></div>
+      {% include "stock/_jauge.html" %}
+    </div>
+    {% endwith %}{% endfor %}
+    <div class="ak-petit ak-barre-actions u-gap-e4"><span><i class="ak-pastille ak-pastille--dispo"></i>Disponible</span><span><i class="ak-pastille ak-pastille--reserve"></i>Réservé</span><span><i class="ak-pastille ak-pastille--seuil"></i>Seuil</span></div>
+  </section>
+</div>
+{% endwith %}
+{% endblock %}

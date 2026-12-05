@@ -1,0 +1,23 @@
+{% extends "base_interne.html" %}
+{% block titre_page %}Mot de passe provisoire{% endblock %}
+{% block contenu %}
+<div class="ak-tete-page">
+  <div>
+    <p class="ak-petit u-m-0">{% if retour_url %}<a href="{{ retour_url }}">{{ retour_libelle }}</a>{% else %}<a href="{% url 'accounts:comptes' %}">Comptes et rôles</a>{% endif %}</p>
+    <h1 class="display">{% if nouveau %}Compte créé{% else %}Mot de passe provisoire{% endif %}</h1>
+    <p class="ak-sous">{{ compte.nom_affiche }} · <span class="ak-code ak-code--leger">{{ compte.username }}</span>{% if compte.role %} · {{ compte.intitule_affiche }}{% endif %}</p>
+  </div>
+</div>
+<section class="ak-carte u-maxw-560 u-d-flex u-fd-column u-gap-e4" aria-labelledby="titre-secret">
+  <h2 id="titre-secret" class="ak-carte__titre">Mot de passe provisoire</h2>
+  <output class="ak-secret" id="secret">{{ mot_de_passe }}</output>
+  <div class="ak-alerte ak-alerte--attention">
+    <svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8 2.8 19.5h18.4z"></path><path d="M12 10v4"></path><path d="M12 16.9v.1"></path></svg>
+    <div class="ak-alerte__corps"><p class="ak-alerte__texte">Il ne sera plus affiché. Remettez-le en main propre ou dictez-le ; il devra être changé à la première connexion (<span class="ak-nw">F-06</span>).</p></div>
+  </div>
+  <div class="ak-pied-formulaire">
+    <button class="ak-btn ak-btn--secondaire" type="button" data-copier="secret">Copier</button>
+    {% if retour_url %}<a class="ak-btn ak-btn--primaire" href="{{ retour_url }}">Revenir à la fiche</a>{% else %}<a class="ak-btn ak-btn--primaire" href="{% url 'accounts:comptes' %}{% if compte.client %}?vue=clients{% endif %}">Revenir aux comptes</a>{% endif %}
+  </div>
+</section>
+{% endblock %}

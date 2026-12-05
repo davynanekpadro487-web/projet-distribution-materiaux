@@ -1,0 +1,49 @@
+{% extends "base_interne.html" %}
+{% block titre_page %}Commandes{% endblock %}
+{% block contenu %}
+<div class="ak-tete-page">
+  <div>
+    <h1 class="display">Commandes</h1>
+    <p class="ak-sous">{{ nb_en_cours }} en cours · {{ nb_a_valider }} à valider{% if nb_accord %}, dont {{ nb_accord }} en attente d'accord du gérant{% endif %}</p>
+  </div>
+  {% if commercial %}
+  <div class="ak-barre-actions">
+    <a class="ak-btn ak-btn--secondaire" href="{% url 'orders:devis' %}">Établir un devis</a>
+    <a class="ak-btn ak-btn--primaire" href="{% url 'orders:nouvelle' %}"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nouvelle commande</a>
+  </div>
+  {% endif %}
+</div>
+<form class="ak-barre-actions u-m-0" method="get" role="search" aria-label="Filtrer les commandes">
+  <nav class="ak-segment" aria-label="Filtrer par état">
+    {% for cle, libelle, nb in vues %}<a href="?vue={{ cle }}"{% if vue == cle %} aria-current="page"{% endif %}>{{ libelle }} <span class="ak-num">{{ nb }}</span></a>{% endfor %}
+  </nav>
+  <input type="hidden" name="vue" value="{{ vue }}">
+  <label class="ak-cache" for="f-canal">Canal</label>
+  <select class="ak-select u-w-190" id="f-canal" name="canal" data-soumettre><option value="">Tous les canaux</option>{% for v, l in canaux %}<option value="{{ v }}"{% if canal == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  <label class="ak-cache" for="f-paiement">Paiement</label>
+  <select class="ak-select u-w-200" id="f-paiement" name="paiement" data-soumettre><option value="">Tous les paiements</option>{% for v, l in paiements %}<option value="{{ v }}"{% if paiement == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  <noscript><button class="ak-btn ak-btn--secondaire" type="submit">Filtrer</button></noscript>
+</form>
+<div class="ak-tableau-cadre ak-tableau-defile">
+  <table class="ak-tableau">
+    <caption class="ak-cache">Commandes</caption>
+    <thead><tr><th scope="col" aria-sort="descending">Reçue le</th><th scope="col">N°</th><th scope="col">Client</th><th scope="col">Canal</th><th scope="col" class="ak-droite">Montant (FCFA)</th><th scope="col">Paiement</th><th scope="col">Statut</th></tr></thead>
+    <tbody>
+      {% for x in lignes %}{% with c=x.c %}
+      <tr>
+        <td class="ak-sec ak-num ak-nw">{{ c.date|date:"d/m H:i" }}</td>
+        <td><a class="ak-code" href="{% url 'orders:detail' c.numero %}">{{ c.numero }}</a></td>
+        <td>{{ c.client.nom_raison }}{% if c.client.type == "PARTICULIER" %} <span class="ak-sec">· particulier</span>{% endif %}{% if x.accord_requis %}<br><span class="ak-petit u-c-attente-texte">Plafond dépassé · {% if c.accord_demande_le and not c.accord_credit_le %}accord demandé{% elif c.accord_credit_accorde is False %}accord refusé{% else %}accord requis{% endif %}</span>{% elif c.accord_credit_accorde and c.statut == "EN_ATTENTE" %}<br><span class="ak-petit u-c-succes">Accord du gérant donné</span>{% endif %}</td>
+        <td>{{ c.get_canal_display }}</td>
+        <td class="ak-droite">{{ c.total|milliers }}</td>
+        <td>{{ c.get_mode_reglement_display }}</td>
+        <td><span class="ak-badge ak-badge--{{ c.statut|classe_statut }}">{{ c.get_statut_display }}</span></td>
+      </tr>
+      {% endwith %}{% empty %}
+      <tr><td colspan="7">Aucune commande pour ces filtres.{% if commercial %} <a href="{% url 'orders:nouvelle' %}">Saisir une commande</a>.{% endif %}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="ak-petit ak-barre-actions u-m-0 u-jc-space-between"><span>{{ nb_en_cours }} commande{{ nb_en_cours|pluralize }} en cours · <b class="ak-num">{{ total_en_cours|fcfa }}</b></span><span>Les commandes du portail arrivent ici automatiquement ; celles reçues par WhatsApp, email ou au bureau se saisissent avec « Nouvelle commande ».</span></p>
+{% endblock %}

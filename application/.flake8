@@ -1,0 +1,10 @@
+# flake8 ne lit pas pyproject.toml. Règles compatibles avec black (plan de développement §11).
+[flake8]
+max-line-length = 120
+extend-ignore = E203, E701, E704, W503
+exclude = .venv, .git, __pycache__, */migrations/*, outils, media, staticfiles, sauvegardes
+per-file-ignores =
+    # Tracés SVG des icônes Lucide, repris tels quels des maquettes : on ne les coupe pas.
+    apps/core/navigation.py: E501
+    config/settings/dev.py: F403, F405
+    config/settings/prod.py: F403, F405

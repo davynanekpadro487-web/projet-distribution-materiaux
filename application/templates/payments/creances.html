@@ -1,0 +1,79 @@
+{% extends "base_interne.html" %}
+{% block titre_page %}Créances{% endblock %}
+{% block contenu %}
+<div class="ak-tete-page">
+  <div>
+    <h1 class="display">Créances</h1>
+    <p class="ak-sous">{{ aujourdhui|date:"l j F Y"|capfirst }} · {{ nb_societes_echues }} société{{ nb_societes_echues|pluralize }} en retard de paiement</p>
+  </div>
+  <a class="ak-btn ak-btn--secondaire" href="{% url 'payments:creances_export' %}">Exporter la liste de relance</a>
+</div>
+<div class="ak-grille-kpi">
+  <div class="ak-carte ak-kpi-petit ak-carte--surveiller"><span class="ak-surveiller">À surveiller</span><span class="ak-petit">Échu</span><b>{{ echu|milliers }}</b><span class="ak-petit">FCFA · {{ nb_societes_echues }} société{{ nb_societes_echues|pluralize }}</span></div>
+  <div class="ak-carte ak-kpi-petit"><span class="ak-petit">À échoir</span><b>{{ a_echoir|milliers }}</b><span class="ak-petit">FCFA · {{ nb_societes_a_echoir }} société{{ nb_societes_a_echoir|pluralize }}{% if prochaine_echeance %}, dès le {{ prochaine_echeance|date:"d/m" }}{% endif %}</span></div>
+  <div class="ak-carte ak-kpi-petit"><span class="ak-petit">Encours total</span><b>{{ echu|add:a_echoir|milliers }}</b><span class="ak-petit">FCFA</span></div>
+  <div class="ak-carte ak-kpi-petit"><span class="ak-petit">Plus ancien retard</span><b>{% if plus_ancien %}{{ plus_ancien.retard }} jours{% else %}—{% endif %}</b><span class="ak-petit">{{ plus_ancien.c.client.nom_raison|default:"aucun" }}</span></div>
+</div>
+<section class="ak-carte u-p-24-0-0" aria-labelledby="titre-relance">
+  <h2 id="titre-relance" class="ak-carte__titre u-p-0-24-16">Liste de relance</h2>
+  <div class="ak-tableau-defile">
+    <table class="ak-tableau">
+      <thead><tr><th scope="col">Société et facture</th><th scope="col" class="ak-droite">Reste dû (FCFA)</th><th scope="col">Échéance</th><th scope="col">Retard</th><th scope="col">Relance</th></tr></thead>
+      <tbody>
+        {% for l in lignes %}{% with c=l.c %}
+        <tr{% if client and client.pk == c.client_id %} class="ak-ligne-active"{% endif %}>
+          <td><a href="?client={{ c.client_id }}"><b>{{ c.client.nom_raison }}</b></a><br><a class="ak-code ak-sec" href="{% url 'payments:facture' c.facture.numero %}">{{ c.facture.numero }}</a> <span class="ak-sec">· {{ c.facture.get_statut_display }}</span></td>
+          <td class="ak-droite"><b>{{ c.montant_du|milliers }}</b></td>
+          <td class="ak-num">{{ c.echeance|date:"d/m" }}</td>
+          <td>{% if l.retard %}<span class="ak-badge ak-badge--{% if l.fort %}retard-fort{% else %}retard{% endif %}">{{ l.retard }} jour{{ l.retard|pluralize }}</span>{% else %}<span class="ak-sec">dans {{ l.dans }} jour{{ l.dans|pluralize }}</span>{% endif %}</td>
+          <td class="ak-petit">{% if l.derniere %}{{ l.derniere.date|date:"d/m" }} · {{ l.derniere.get_canal_display|lower }}{% elif l.retard %}Aucune{% else %}—{% endif %}</td>
+        </tr>
+        {% endwith %}{% empty %}
+        <tr><td colspan="5">Aucune créance ouverte.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="ak-petit ak-pied-carte">Triée par retard. Badge orange : moins de 15 jours ; rouge : 15 jours et plus (RG-17). Une facture est émise à la livraison qui solde la commande, à {{ client.delai_paiement_jours|default:30 }} jours en paiement différé (RG-23).</p>
+</section>
+{% if client %}
+<div class="ak-deux-colonnes">
+  <section class="ak-carte ak-principal" aria-labelledby="titre-client">
+    <h2 id="titre-client" class="ak-carte__titre">{{ client.nom_raison }}</h2>
+    <p class="ak-carte__sous">{{ client.get_type_display }} · encours {{ encours_client|fcfa }}, plafond {{ client.plafond_credit|fcfa }}{% if client.contact %} · contact : {{ client.contact }}{% endif %}</p>
+    <ul class="ak-chronologie u-mt-e4">
+      {% for e in chronologie %}<li class="u-cols-52-1fr"><b class="ak-num">{{ e.date|date:"d/m" }}</b><span>{{ e.texte }}</span></li>{% empty %}<li><span></span><span class="ak-petit">Aucun événement.</span></li>{% endfor %}
+    </ul>
+  </section>
+  {% if commercial %}
+  <div class="ak-cote">
+    {% if form_p.fields.facture.queryset.exists %}
+    <section class="ak-carte" aria-labelledby="titre-paiement">
+      <h2 id="titre-paiement" class="ak-carte__titre">Enregistrer un paiement</h2>
+      <form class="ak-formulaire u-mt-e3" method="post" novalidate>{% csrf_token %}<input type="hidden" name="client" value="{{ client.pk }}"><input type="hidden" name="action" value="paiement">
+        {% include "_erreurs_formulaire.html" with form=form_p %}
+        {% include "_champ.html" with champ=form_p.facture %}
+        {% include "_champ.html" with champ=form_p.montant unite="FCFA" %}
+        <div class="ak-grille-champs u-cols-1fr-1fr">{% include "_champ.html" with champ=form_p.canal %}{% include "_champ.html" with champ=form_p.reference %}</div>
+        <p class="ak-petit u-m-0">Total ou partiel : la facture et l'encours se mettent à jour (F-44).</p>
+        <button class="ak-btn ak-btn--primaire" type="submit">Enregistrer le paiement</button>
+      </form>
+    </section>
+    {% endif %}
+    {% if form_r.fields.creance.queryset.exists %}
+    <section class="ak-carte" aria-labelledby="titre-relancer">
+      <h2 id="titre-relancer" class="ak-carte__titre">Noter une relance</h2>
+      <form class="ak-formulaire u-mt-e3" method="post" novalidate>{% csrf_token %}<input type="hidden" name="client" value="{{ client.pk }}"><input type="hidden" name="action" value="relance">
+        {% include "_erreurs_formulaire.html" with form=form_r %}
+        {% include "_champ.html" with champ=form_r.creance %}
+        {% include "_champ.html" with champ=form_r.canal %}
+        {% include "_champ.html" with champ=form_r.note %}
+        <button class="ak-btn ak-btn--secondaire" type="submit">Noter la relance</button>
+      </form>
+    </section>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base_interne.html" %}
+{% load static %}
+{% block titre_page %}{% if commande %}Modifier {{ commande.numero }}{% else %}Nouvelle commande{% endif %}{% endblock %}
+{% block contenu %}
+<div class="ak-tete-page">
+  <div>
+    <p class="ak-fil"><a href="{% url 'orders:liste' %}">Commandes</a>{% if commande %} / <a class="ak-code" href="{% url 'orders:detail' commande.numero %}">{{ commande.numero }}</a>{% endif %}</p>
+    <h1 class="display">{% if commande %}Modifier {{ commande.numero }}{% else %}Nouvelle commande{% endif %}</h1>
+    <p class="ak-sous">Commande reçue au bureau, par WhatsApp ou par email (F-22). Elle restera « En attente » jusqu'à sa validation.</p>
+  </div>
+</div>
+<form method="post" novalidate hx-post="{% url 'orders:apercu' %}" hx-trigger="change, keyup changed delay:400ms" hx-target="#apercu" hx-select="#apercu" hx-swap="outerHTML">
+  {% csrf_token %}
+  {% include "_erreurs_formulaire.html" %}
+  {% if formset.non_form_errors %}<div class="ak-alerte ak-alerte--danger" role="alert"><div class="ak-alerte__corps"><p class="ak-alerte__texte">{{ formset.non_form_errors|join:" " }}</p></div></div>{% endif %}
+  <div class="ak-deux-colonnes">
+    <div class="ak-principal">
+      <section class="ak-carte ak-formulaire" aria-labelledby="titre-client">
+        <h2 id="titre-client" class="ak-carte__titre">Client et réception</h2>
+        <div class="ak-grille-champs">
+          {% include "_champ.html" with champ=form.client %}
+          {% include "_champ.html" with champ=form.canal %}
+        </div>
+        {% include "_champ.html" with champ=form.mode_reception %}
+        {% include "_champ.html" with champ=form.adresse_livraison %}
+        <div class="ak-grille-champs">
+          {% include "_champ.html" with champ=form.date_souhaitee %}
+          {% include "_champ.html" with champ=form.precision_souhaitee %}
+        </div>
+      </section>
+      <section class="ak-carte ak-formulaire" aria-labelledby="titre-lignes">
+        <h2 id="titre-lignes" class="ak-carte__titre">Produits</h2>
+        {{ formset.management_form }}
+        <div id="lignes" class="ak-formulaire">
+          {% for f in formset %}
+          <div class="ak-ligne-saisie" data-ligne>
+            {% include "_champ.html" with champ=f.produit %}
+            {% include "_champ.html" with champ=f.quantite %}
+            {% if f.non_field_errors %}<span class="ak-champ__erreur u-gc-1-1">{{ f.non_field_errors|join:" " }}</span>{% endif %}
+          </div>
+          {% endfor %}
+        </div>
+        <template id="modele-ligne">
+          <div class="ak-ligne-saisie" data-ligne>
+            {% with f=formset.empty_form %}{% include "_champ.html" with champ=f.produit %}{% include "_champ.html" with champ=f.quantite %}{% endwith %}
+          </div>
+        </template>
+        <button class="ak-btn ak-btn--discret u-as-flex-start" type="button" data-ajouter-ligne><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Ajouter un produit</button>
+      </section>
+    </div>
+    <div class="ak-cote">
+      <section class="ak-carte ak-formulaire" aria-labelledby="titre-paiement">
+        <h2 id="titre-paiement" class="ak-carte__titre">Paiement</h2>
+        {% include "_champ.html" with champ=form.mode_reglement %}
+        {% include "_champ.html" with champ=form.canal_paiement_prevu %}
+      </section>
+      <section class="ak-carte" aria-labelledby="titre-apercu">
+        <h2 id="titre-apercu" class="ak-carte__titre u-mb-e3">Prix</h2>
+        {% include "orders/_apercu.html" %}
+      </section>
+      <div class="ak-pied-formulaire">
+        <a class="ak-btn ak-btn--discret" href="{% if commande %}{% url 'orders:detail' commande.numero %}{% else %}{% url 'orders:liste' %}{% endif %}">Annuler</a>
+        <button class="ak-btn ak-btn--primaire" type="submit">{% if commande %}Enregistrer les modifications{% else %}Enregistrer la commande{% endif %}</button>
+      </div>
+    </div>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}{{ block.super }}
+<script src="{% static 'aykan/js/lignes.js' %}" defer></script>
+{% endblock %}

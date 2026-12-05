@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Stock</title>
+<link rel="stylesheet" href="../../design/tokens.css">
+<link rel="stylesheet" href="../../design/aykan.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#2176b0}a:hover{color:#1a5c8c}
+.l2-titre{margin:0;font:700 24px/32px var(--font-sans);color:#152733}
+.l2-sous{margin:4px 0 0;font:400 14px/20px var(--font-sans);color:#5b6b78}
+.l2-h2{margin:0;font:600 18px/24px var(--font-sans);color:#152733}
+.l2-petit{font:400 13px/18px var(--font-sans);color:#5b6b78}
+.l2-kpi{padding:16px 20px;display:flex;flex-direction:column;gap:4px}
+.l2-kpi b{font:700 28px/36px var(--font-sans);color:#152733}
+.l2-grille{display:grid;gap:16px}
+.l2-ligne{display:flex;align-items:center;justify-content:space-between;gap:12px}
+</style>
+</helmet>
+<div class="ak" style="display: flex; flex-wrap: wrap; min-height: 1280px; background: #f7fafd">
+  <nav class="ak-lateral" aria-label="Navigation principale" style="flex: 1 1 248px; box-sizing: border-box"><div class="ak-marque"><span class="ak-marque__nom">AYKAN</span><span class="ak-marque__filet"></span><span class="ak-marque__sous">Espace dépôt</span></div><div><p class="ak-menu__titre">Dépôt</p><ul class="ak-menu"><li><a href="Stock.html" aria-current="page"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"></path><path d="M3.5 7.5 12 12l8.5-4.5"></path><path d="M12 12v9"></path></svg>Stock</a></li><li><a href="Production-casse.html"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V10l5 3v-3l5 3v-3l5 3V4h3v16z"></path></svg>Production et casse</a></li><li><a href="Inventaire.html"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16.5" rx="2"></rect><path d="M9 3h6v3H9z"></path><path d="m9 13.5 2 2 4-4"></path></svg>Inventaire</a></li><li><a href="#"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h5v16h-5"></path><path d="M10 8l-4 4 4 4"></path><path d="M6 12h9"></path></svg>Sorties</a></li></ul></div></nav>
+  <div style="flex: 999 1 900px; min-width: 0; display: flex; flex-direction: column">
+    <header class="ak-entete" style="flex-wrap: wrap; height: auto; min-height: 64px; padding: 12px 32px">
+      <div class="ak-recherche"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.3-4.3"></path></svg><input class="ak-input" aria-label="Rechercher" placeholder="Commande, client, produit, plaque…"><kbd class="ak-raccourci">Ctrl K</kbd></div>
+      <div class="ak-utilisateur"><span class="ak-avatar">PN</span><span>Paul N'Guessan<br><span style="color: #5b6b78">Magasinier</span></span></div>
+    </header>
+    <main style="padding: 24px 32px 40px; display: flex; flex-direction: column; gap: 24px">
+<div class="l2-ligne" style="flex-wrap: wrap">
+  <div><h1 class="l2-titre">Stock</h1><p class="l2-sous">Jeudi 5 novembre 2026 · mis à jour à 10:42</p></div>
+  <div style="display: flex; gap: 12px"><a class="ak-btn ak-btn--secondaire" href="Inventaire.html"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16.5" rx="2"></rect><path d="M9 3h6v3H9z"></path><path d="m9 13.5 2 2 4-4"></path></svg>Lancer un inventaire</a><a class="ak-btn ak-btn--primaire" href="Production-casse.html"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Enregistrer une production</a></div>
+</div>
+<div class="ak-alerte ak-alerte--attention" role="status"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.5 20h19z"></path><path d="M12 10v4"></path><path d="M12 17h.01"></path></svg><div><b>Brique pleine sous le seuil.</b> 1 850 pièces disponibles pour un seuil de 2 000 ; 450 autres sont réservées pour CMD-0013 (livraison aujourd'hui vers 13:30). Prévoir une production de BR-PL.</div></div>
+<div class="l2-grille" style="grid-template-columns: repeat(4, minmax(0, 1fr))">
+  <div class="ak-carte l2-kpi"><span class="l2-petit">Produits sous le seuil</span><b class="ak-num">1 / 5</b><span class="l2-petit">Brique pleine</span></div>
+  <div class="ak-carte l2-kpi"><span class="l2-petit">Réservé pour des commandes</span><b class="ak-num">1 250</b><span class="l2-petit">pièces · CMD-0010 et CMD-0013</span></div>
+  <div class="ak-carte l2-kpi"><span class="l2-petit">Casse de la semaine</span><b class="ak-num">0,9 %</b><span class="l2-petit">175 pièces · semaine précédente 1,3 %</span></div>
+  <div class="ak-carte l2-kpi"><span class="l2-petit">Mouvements aujourd'hui</span><b class="ak-num">3</b><span class="l2-petit">1 production · 2 sorties</span></div>
+</div>
+<section class="ak-carte" style="padding: 20px 24px; display: flex; flex-direction: column; gap: 16px">
+  <div class="l2-ligne"><h2 class="l2-h2">État du stock</h2><div style="display: flex; gap: 16px" class="l2-petit"><span><i class="ak-pastille ak-pastille--dispo"></i>Disponible</span><span><i class="ak-pastille ak-pastille--reserve"></i>Réservé</span><span><i class="ak-pastille ak-pastille--seuil"></i>Seuil</span></div></div>
+  <div class="ak-tableau-cadre"><table class="ak-tableau"><thead><tr><th>Produit</th><th class="ak-droite">Disponible</th><th class="ak-droite">Réservé</th><th class="ak-droite">Seuil</th><th>Niveau</th><th>Dernier mouvement</th></tr></thead><tbody><tr><td><span class="ak-code">BR-15</span><br><span class="l2-petit">Brique creuse de 15</span></td><td class="ak-droite"><b class="ak-num">5 380</b> pièces</td><td class="ak-droite ak-num">—</td><td class="ak-droite ak-num">5 000</td><td style="width: 300px"><div class="ak-jauge" role="img" aria-label="BR-15 : 5 380 pièces disponibles, seuil 5 000"><div class="ak-jauge__barre"><div class="ak-jauge__piste"><span class="ak-jauge__dispo" style="width: 53.8%"></span></div><span class="ak-jauge__seuil" style="left: 50%"></span></div></div></td><td class="l2-petit">Sortie CMD-0012 · 07:45 · −2 500</td></tr><tr><td><span class="ak-code">BR-20</span><br><span class="l2-petit">Brique creuse de 20</span></td><td class="ak-droite"><b class="ak-num">5 600</b> pièces</td><td class="ak-droite ak-num">800 · CMD-0010</td><td class="ak-droite ak-num">5 000</td><td style="width: 300px"><div class="ak-jauge" role="img" aria-label="BR-20 : 5 600 pièces disponibles, 800 réservées, seuil 5 000"><div class="ak-jauge__barre"><div class="ak-jauge__piste"><span class="ak-jauge__dispo" style="width: 56%"></span><span class="ak-jauge__reserve" style="width: 8%"></span></div><span class="ak-jauge__seuil" style="left: 50%"></span></div></div></td><td class="l2-petit">Réservation CMD-0010 · 31/10</td></tr><tr><td><span class="ak-code">BR-PL</span><br><span class="l2-petit">Brique pleine</span> <span class="ak-badge ak-badge--annulee">Sous le seuil</span></td><td class="ak-droite"><b class="ak-num">1 850</b> pièces</td><td class="ak-droite ak-num">450 · CMD-0013</td><td class="ak-droite ak-num">2 000</td><td style="width: 300px"><div class="ak-jauge ak-jauge--critique" role="img" aria-label="BR-PL : 1 850 pièces disponibles, 450 réservées, sous le seuil de 2 000"><div class="ak-jauge__barre"><div class="ak-jauge__piste"><span class="ak-jauge__dispo" style="width: 46.3%"></span><span class="ak-jauge__reserve" style="width: 11.2%"></span></div><span class="ak-jauge__seuil" style="left: 50%"></span></div></div></td><td class="l2-petit">Réservation CMD-0013 · 04/11</td></tr><tr><td><span class="ak-code">PV-AB</span><br><span class="l2-petit">Pavé autobloquant</span></td><td class="ak-droite"><b class="ak-num">820</b> m²</td><td class="ak-droite ak-num">—</td><td class="ak-droite ak-num">300</td><td style="width: 300px"><div class="ak-jauge" role="img" aria-label="PV-AB : 820 mètres carrés disponibles, seuil 300"><div class="ak-jauge__barre"><div class="ak-jauge__piste"><span class="ak-jauge__dispo" style="width: 80%"></span></div><span class="ak-jauge__seuil" style="left: 29.3%"></span></div></div></td><td class="l2-petit">Production · 03/11 · +150 m²</td></tr><tr><td><span class="ak-code">PV-HX</span><br><span class="l2-petit">Pavé hexagonal</span></td><td class="ak-droite"><b class="ak-num">260</b> m²</td><td class="ak-droite ak-num">—</td><td class="ak-droite ak-num">200</td><td style="width: 300px"><div class="ak-jauge" role="img" aria-label="PV-HX : 260 mètres carrés disponibles, seuil 200"><div class="ak-jauge__barre"><div class="ak-jauge__piste"><span class="ak-jauge__dispo" style="width: 65%"></span></div><span class="ak-jauge__seuil" style="left: 50%"></span></div></div></td><td class="l2-petit">Sortie CMD-0011 · 07:10 · −40 m²</td></tr></tbody></table></div>
+  <p class="l2-petit" style="margin: 0">Le disponible exclut les quantités réservées par les commandes validées (RG-04). La jauge se lit sur la capacité de l'aire de stockage du produit.</p>
+</section>
+<section class="ak-carte" style="padding: 20px 24px; display: flex; flex-direction: column; gap: 12px">
+  <h2 class="l2-h2">Mouvements du jour</h2>
+  <div class="ak-tableau-cadre"><table class="ak-tableau"><thead><tr><th>Heure</th><th>Type</th><th>Produit</th><th class="ak-droite">Quantité</th><th>Référence</th><th>Auteur</th></tr></thead><tbody>
+  <tr><td class="ak-num">07:45</td><td>Sortie au chargement</td><td><span class="ak-code">BR-15</span></td><td class="ak-droite ak-num">−2 500 pièces</td><td>CMD-0012 · camion <span class="ak-code">AB-1234-CI</span></td><td>P. N'Guessan</td></tr>
+  <tr><td class="ak-num">07:10</td><td>Sortie au chargement</td><td><span class="ak-code">PV-HX</span></td><td class="ak-droite ak-num">−40 m²</td><td>CMD-0011 · camion <span class="ak-code">AB-1234-CI</span></td><td>P. N'Guessan</td></tr>
+  <tr><td class="ak-num">06:30</td><td>Production</td><td><span class="ak-code">BR-15</span></td><td class="ak-droite ak-num">+1 170 pièces</td><td>1 200 produites, 30 cassées</td><td>P. N'Guessan</td></tr>
+  </tbody></table></div>
+</section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1280}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

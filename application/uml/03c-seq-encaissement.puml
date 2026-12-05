@@ -1,0 +1,26 @@
+@startuml seq-encaissement
+!include style.puml
+title Séquence - Encaissement et rapprochement
+autonumber
+actor Chauffeur as Ch
+actor Commercial as C
+boundary "IHM" as UI
+control "ServicePaiement" as SP
+database "BD" as DB
+entity "Alerte" as AL
+
+Ch -> UI : enregistrer l'encaissement (montant, canal, référence)
+UI -> SP : enregistrerEncaissement(...)
+SP -> DB : Encaissement (confirmé = faux)
+SP --> UI : encaissement enregistré
+== Rapprochement quotidien ==
+C -> UI : confirmer la remise des fonds
+UI -> SP : confirmerRemise(encaissements)
+alt écart détecté
+  SP -> AL : alerter le gérant (écart de caisse)
+else montants cohérents
+  SP -> DB : Encaissement.confirmé = vrai
+end
+SP -> DB : journaliser(action)
+SP --> UI : rapprochement terminé
+@enduml

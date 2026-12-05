@@ -1,0 +1,35 @@
+{% filter typo_fr %}
+<p class="ak-petit u-m-0-0-e3" aria-live="polite">
+  {{ page.paginator.count|milliers }} action{{ page.paginator.count|pluralize }}{% if filtre_actif %} · <a href="{% url 'core:journal' %}">Effacer les filtres</a>{% endif %}
+</p>
+<div class="ak-tableau-cadre">
+  <div class="ak-tableau-defile">
+    <table class="ak-tableau">
+      <caption class="ak-cache">Journal des actions</caption>
+      <thead><tr><th scope="col">Date</th><th scope="col">Utilisateur</th><th scope="col">Action</th><th scope="col">Objet</th><th scope="col">Détail</th></tr></thead>
+      <tbody>
+        {% for ligne in page %}
+        <tr>
+          <td class="ak-num u-ws-nowrap">{{ ligne.date|date:"d/m/Y H:i" }}</td>
+          <td>{% if ligne.utilisateur %}{{ ligne.utilisateur.nom_affiche }}{% else %}<span class="ak-sec">Anonyme</span>{% endif %}</td>
+          <td>{{ ligne.get_action_display }}</td>
+          <td><span class="ak-code">{{ ligne.objet }}</span></td>
+          <td class="ak-detail">{{ ligne.detail }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">{% if filtre_actif %}Aucune action ne correspond à ces filtres.{% else %}Aucune action enregistrée pour l'instant.{% endif %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if page.has_other_pages %}
+  <nav class="ak-pagination" aria-label="Pages du journal">
+    <span class="ak-petit">Page {{ page.number }} sur {{ page.paginator.num_pages }}</span>
+    <span class="ak-pile">
+      {% if page.has_previous %}<a class="ak-btn ak-btn--discret" href="{% querystring page=page.previous_page_number %}">Page précédente</a>{% endif %}
+      {% if page.has_next %}<a class="ak-btn ak-btn--discret" href="{% querystring page=page.next_page_number %}">Page suivante</a>{% endif %}
+    </span>
+  </nav>
+  {% endif %}
+</div>
+{% endfilter %}

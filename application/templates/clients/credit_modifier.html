@@ -1,0 +1,28 @@
+{% extends "base_interne.html" %}
+{% block titre_page %}Crédit de {{ client.nom_raison }}{% endblock %}
+{% block contenu %}
+<div class="ak-tete-page">
+  <div>
+    <p class="ak-petit u-m-0"><a href="{% url 'clients:credit' %}">Clients et crédit</a></p>
+    <h1 class="display">{{ client.nom_raison }}</h1>
+    <p class="ak-sous">{{ client.get_type_display }} · encours actuel {{ encours|fcfa }}</p>
+  </div>
+</div>
+<section class="ak-carte u-maxw-720">
+  <form class="ak-formulaire" method="post" novalidate>
+    {% csrf_token %}
+    {% include "_erreurs_formulaire.html" %}
+    <div class="ak-grille-champs">
+      {% include "_champ.html" with champ=form.plafond_credit unite="FCFA" %}
+      {% include "_champ.html" with champ=form.remise unite="%" %}
+      {% include "_champ.html" with champ=form.delai_paiement_jours unite="jours" %}
+    </div>
+    {% include "_champ.html" with champ=form.paiement_differe_autorise %}
+    {% if client.type != "SOCIETE" %}<p class="ak-petit u-m-0">Un particulier paie à la livraison : le paiement différé est réservé aux sociétés (<span class="ak-nw">RG-15</span>).</p>{% endif %}
+    <div class="ak-pied-formulaire">
+      <a class="ak-btn ak-btn--discret" href="{% url 'clients:credit' %}">Annuler</a>
+      <button class="ak-btn ak-btn--primaire" type="submit">Enregistrer le crédit</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

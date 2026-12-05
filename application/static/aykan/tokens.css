@@ -1,0 +1,64 @@
+/* AYKAN Gestion — generated from tokens.json */
+:root, [data-theme="light"] {
+  --ciel-50: #f0f7fc;
+  --ciel-100: #dceef9;
+  --ciel-300: #8ac4e8;
+  --ciel-500: #3792cb;
+  --ciel-600: #2176b0;
+  --ciel-700: #1a5c8c;
+  --blanc: #ffffff;
+  --fond: #f7fafd;
+  --bordure: #dce6ee;
+  --bordure-champ: #7a8a97;
+  --texte: #152733;
+  --texte-2: #5b6b78;
+  --texte-off: #9aa8b2;
+  --or-200: #f6e7a6;
+  --or-500: #c9a227;
+  --or-800: #8a6b16;
+  --attente-texte: #8a6406;
+  --attente-fond: #fbf1d8;
+  --validee-texte: var(--ciel-700);
+  --validee-fond: var(--ciel-100);
+  --preparation-texte: #3b468f;
+  --preparation-fond: #e7e9fa;
+  --livraison-texte: #0c6163;
+  --livraison-fond: #d7f0f0;
+  --succes: #1c6b46;
+  --succes-fond: #dcf2e8;
+  --danger: #b42c2c;
+  --danger-texte: #992f2f;
+  --danger-fond: #fbe4e4;
+  --rail: #e6eef4;
+  --ombre-1: 0 1px 2px rgba(21, 39, 51, 0.08);
+  --ombre-2: 0 4px 12px rgba(21, 39, 51, 0.10);
+  --ombre-3: 0 12px 32px rgba(21, 39, 51, 0.16);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-pill: 999px;
+  --metal-or: linear-gradient(135deg, #8a6b16 0%, #c9a227 18%, #f6e7a6 38%, #fff7d6 48%, #e3c04a 60%, #a9811b 80%, #d9b23e 100%);
+  --hauteur-champ: 40px;
+  --hauteur-terrain: 56px;
+  --cible-tactile: 44px;
+  --filet-or: 3px;
+  --conteneur-max: 1200px;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.display { font-family: var(--font-sans); font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.01em; }
+.titre { font-family: var(--font-sans); font-size: 24px; line-height: 32px; font-weight: 700; }
+.sous-titre { font-family: var(--font-sans); font-size: 20px; line-height: 28px; font-weight: 600; }
+.corps { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 400; }
+.corps-fort { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 600; }
+.petit { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+.etiquette { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.04em; }
+.kpi { font-family: var(--font-sans); font-size: 36px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }

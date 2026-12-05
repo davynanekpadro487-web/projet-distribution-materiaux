@@ -1,0 +1,14 @@
+{% csrf_token %}
+{% include "_erreurs_formulaire.html" %}
+{% include "_champ.html" with champ=form.nom_complet %}
+{% include "_champ.html" with champ=form.identifiant %}
+<fieldset aria-describedby="aide-roles">
+  <legend class="ak-champ__libelle">Rôle<span class="ak-requis" aria-hidden="true">*</span></legend>
+  {% for choix in form.roles_detailles %}
+  <label class="ak-choix"><input type="radio" name="role" value="{{ choix.nom }}"{% if choix.coche %} checked{% endif %} required><div><b>{{ choix.nom }}</b><span>{{ choix.aide }}</span></div></label>
+  {% endfor %}
+  {% if form.role.errors %}<span class="ak-champ__erreur">{{ form.role.errors|join:" " }}</span>{% endif %}
+</fieldset>
+<p class="ak-petit u-m-0" id="aide-roles">Un magasinier ne valide pas de commande et ne confirme pas d'encaissement (<span class="ak-nw">RG-09</span>).</p>
+{% include "_champ.html" with champ=form.telephone %}
+{% include "_champ.html" with champ=form.intitule %}

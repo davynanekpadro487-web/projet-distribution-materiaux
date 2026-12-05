@@ -1,0 +1,45 @@
+<div class="ak-tableau-cadre ak-tableau-defile">
+  <table class="ak-tableau">
+    <caption class="ak-cache">Fournisseurs</caption>
+    <thead><tr><th scope="col">Fournisseur</th><th scope="col">Contact</th><th scope="col">Adresse</th><th scope="col">Matières livrées</th><th scope="col"><span class="ak-cache">Action</span></th></tr></thead>
+    <tbody>
+      {% for f in fournisseurs %}
+      <tr{% if fournisseur_fiche and fournisseur_fiche.pk == f.pk %} class="ak-ligne-active"{% endif %}>
+        <td><b>{{ f.nom }}</b></td>
+        <td>{{ f.contact|default:"—" }}</td>
+        <td>{{ f.adresse|default:"—" }}</td>
+        <td>{% for m in f.matieres.all %}{{ m.designation }}{% if not forloop.last %}, {% endif %}{% empty %}<span class="ak-sec">—</span>{% endfor %}</td>
+        <td>{% if fournisseur_fiche and fournisseur_fiche.pk == f.pk %}<b class="u-c-ciel-700">En cours</b>{% else %}<a href="?vue=fournisseurs&fournisseur={{ f.pk }}#fiche-fournisseur" aria-label="Modifier {{ f.nom }}">Modifier</a>{% endif %}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">
+        <p class="ak-vide__titre u-m-0">Aucun fournisseur enregistré</p>
+        <p class="ak-petit u-m-2-0-0">Ajoutez les fournisseurs de ciment, de sable, de gravier… et les matières qu'ils livrent.</p>
+      </td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="ak-petit u-m-0">Chaque création ou modification est inscrite au journal (<span class="ak-nw">F-05</span>, <span class="ak-nw">F-12</span>).</p>
+{% if form_fournisseur %}
+<section class="ak-carte u-maxw-720" id="fiche-fournisseur" aria-labelledby="titre-fournisseur">
+  <h2 id="titre-fournisseur" class="ak-carte__titre">{% if fournisseur_fiche %}{{ fournisseur_fiche.nom }}{% else %}Nouveau fournisseur{% endif %}</h2>
+  <form class="ak-formulaire u-mt-e4" method="post" action="{% if fournisseur_fiche %}{% url 'catalog:fournisseur_enregistrer' fournisseur_fiche.pk %}{% else %}{% url 'catalog:fournisseur_nouveau' %}{% endif %}" novalidate>
+    {% csrf_token %}
+    {% include "_erreurs_formulaire.html" with form=form_fournisseur %}
+    <div class="ak-grille-champs">
+      {% include "_champ.html" with champ=form_fournisseur.nom %}
+      {% include "_champ.html" with champ=form_fournisseur.contact %}
+      {% include "_champ.html" with champ=form_fournisseur.adresse %}
+    </div>
+    <fieldset class="ak-champ u-m-0 u-p-0 u-b-0">
+      <legend class="ak-champ__libelle u-p-0 u-mb-2">{{ form_fournisseur.matieres.label }}</legend>
+      <div class="ak-pile u-gap-e1-e6">{% for option in form_fournisseur.matieres %}<label class="ak-case" for="{{ option.id_for_label }}">{{ option.tag }} {{ option.choice_label }}</label>{% empty %}<span class="ak-petit">Aucune matière première : créez-les d'abord dans l'onglet Matières premières.</span>{% endfor %}</div>
+    </fieldset>
+    <div class="ak-pied-formulaire">
+      <a class="ak-btn ak-btn--discret" href="?vue=fournisseurs">Annuler</a>
+      <button class="ak-btn ak-btn--primaire" type="submit">Enregistrer le fournisseur</button>
+    </div>
+  </form>
+</section>
+{% endif %}

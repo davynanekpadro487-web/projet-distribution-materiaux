@@ -1,0 +1,38 @@
+{% extends "page_simple.html" %}
+{% load static %}
+{% block titre_page %}Connexion{% endblock %}
+{% block carte %}
+<div>
+  <h1>Connexion</h1>
+  <p class="ak-petit u-m-e1-0-0">Espace de gestion d'AYKAN SARL-U</p>
+</div>
+{% if form.non_field_errors %}
+<div class="ak-alerte ak-alerte--danger" role="alert">
+  <svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9 9l6 6M15 9l-6 6"></path></svg>
+  <div class="ak-alerte__corps"><p class="ak-alerte__texte">{{ form.non_field_errors.0 }}</p></div>
+</div>
+{% endif %}
+<form method="post" action="{% url 'accounts:connexion' %}" novalidate>
+  {% csrf_token %}
+  {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+  <div class="ak-champ">
+    <label class="ak-champ__libelle" for="identifiant">Identifiant</label>
+    <input class="ak-input" id="identifiant" name="username" type="text" value="{{ form.username.value|default:'' }}" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="150" required{% if not form.username.value %} autofocus{% endif %}>
+  </div>
+  <div class="ak-champ">
+    <div class="ak-connexion__ligne">
+      <label class="ak-champ__libelle" for="motdepasse">Mot de passe</label>
+      <a href="{% url 'accounts:mot_de_passe_oublie' %}">Mot de passe oublié ?</a>
+    </div>
+    <div class="ak-connexion__secret">
+      <input class="ak-input" id="motdepasse" name="password" type="password" autocomplete="current-password" required{% if form.username.value %} autofocus{% endif %}>
+      <button type="button" class="ak-connexion__oeil" aria-label="Afficher le mot de passe" aria-pressed="false" data-afficher-secret="motdepasse">
+        <svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+      </button>
+    </div>
+  </div>
+  <button class="ak-btn ak-btn--primaire ak-connexion__envoi" type="submit">Se connecter</button>
+</form>
+<p class="ak-petit ak-connexion__pied">Vous êtes client ? Utilisez le lien personnel envoyé par votre commercial.</p>
+{% endblock %}
+{% block scripts %}<script src="{% static 'aykan/js/connexion.js' %}" defer></script>{% endblock %}

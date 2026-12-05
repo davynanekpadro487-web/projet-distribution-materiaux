@@ -1,0 +1,20 @@
+{% extends "documents/_base.html" %}
+{% block titre %}Rapport de {{ r.libelle }}{% endblock %}
+{% block entete_droite %}<h1>Rapport de {{ r.libelle }}</h1><p class="petit">Du {{ r.debut|date:"d/m/Y" }} au {{ r.fin|date:"d/m/Y" }}</p>{% endblock %}
+{% block corps %}
+<div class="blocs">
+  <div><h2>Ventes facturées</h2><b>{{ r.total|fcfa }}</b><br>{{ r.nb_factures }} facture{{ r.nb_factures|pluralize }}</div>
+  <div><h2>Encaissements confirmés</h2><b>{{ r.total_encaisse|fcfa }}</b></div>
+  <div><h2>Casse en stock</h2><b>{{ r.casse.casse|milliers }} pièces</b>{% if r.casse.taux is not None %}<br>{{ r.casse.taux|floatformat:1 }} % de la production{% endif %}</div>
+</div>
+<h2 class="sous-titre">Produits les plus vendus</h2>
+<table><thead><tr><th>Produit</th><th class="droite">Quantité livrée</th><th class="droite">Montant (FCFA)</th></tr></thead>
+  <tbody>{% for p in r.produits %}<tr><td><span class="code">{{ p.code }}</span> · {{ p.designation }}</td><td class="droite num">{{ p.quantite|milliers }} {{ p.unite }}{% if p.unite == "pièce" and p.quantite > 1 %}s{% endif %}</td><td class="droite num">{{ p.montant|milliers }}</td></tr>{% empty %}<tr><td colspan="3">Aucune vente facturée.</td></tr>{% endfor %}</tbody></table>
+<h2 class="sous-titre">Meilleurs clients</h2>
+<table><tbody>{% for c in r.clients %}<tr><td>{{ c.nom }}</td><td class="droite num">{{ c.factures }} facture{{ c.factures|pluralize }}</td><td class="droite num">{{ c.montant|milliers }}</td></tr>{% endfor %}</tbody></table>
+<h2 class="sous-titre">Évolution des ventes facturées</h2>
+<table><tbody>{% for e in r.evolution %}<tr><td class="col-30">{{ e.mois }}</td><td><div class="barre" style="width: {{ e.pct }}%"></div></td><td class="droite num col-30">{{ e.montant|milliers }}</td></tr>{% endfor %}</tbody></table>
+<h2 class="sous-titre">Encaissements par canal</h2>
+<table><tbody>{% for e in r.encaissements %}<tr><td>{{ e.canal }}</td><td class="droite num">{{ e.montant|milliers }}</td></tr>{% empty %}<tr><td>Aucun encaissement confirmé.</td></tr>{% endfor %}</tbody></table>
+<p class="note">Ventes = montants facturés à la livraison (RG-23). Les quantités sont celles réellement livrées.</p>
+{% endblock %}

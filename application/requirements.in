@@ -1,0 +1,20 @@
+# Dépendances directes d'AYKAN Gestion. Compiler avec : pip-compile requirements.in
+Django>=5.2,<5.3
+psycopg[binary]
+django-environ
+django-htmx
+djangorestframework
+weasyprint
+# Contrôle et réduction des photos de preuve (RG-12, audit A7) ; déjà installée avec WeasyPrint
+pillow
+whitenoise
+gunicorn
+pytest
+pytest-django
+pytest-cov
+factory-boy
+pip-tools
+# Qualité du code (plan §11) : formatage, tri des imports, vérification PEP8
+black
+isort
+flake8

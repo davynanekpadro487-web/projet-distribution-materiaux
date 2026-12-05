@@ -1,0 +1,41 @@
+{% extends "base_interne.html" %}
+{% block titre_page %}{{ compte.nom_affiche }}{% endblock %}
+{% block contenu %}
+<div class="ak-tete-page">
+  <div>
+    <p class="ak-petit u-m-0"><a href="{% url 'accounts:comptes' %}">Comptes et rôles</a></p>
+    <h1 class="display">{{ compte.nom_affiche }}</h1>
+    <p class="ak-sous"><span class="ak-code ak-code--leger">{{ compte.username }}</span> · {{ compte.intitule_affiche }} · dernière connexion : {{ compte.last_login|connexion_relative }}</p>
+  </div>
+</div>
+<div class="ak-deux-colonnes">
+  <section class="ak-carte ak-principal" aria-labelledby="titre-fiche">
+    <h2 id="titre-fiche" class="ak-carte__titre">Modifier le compte</h2>
+    <form class="ak-formulaire" method="post" novalidate>
+      {% include "accounts/_formulaire_compte.html" %}
+      <div class="ak-pied-formulaire">
+        <a class="ak-btn ak-btn--discret" href="{% url 'accounts:comptes' %}">Annuler</a>
+        <button class="ak-btn ak-btn--primaire" type="submit">Enregistrer le compte</button>
+      </div>
+    </form>
+  </section>
+  <div class="ak-cote">
+    <section class="ak-carte" aria-labelledby="titre-mdp">
+      <h2 id="titre-mdp" class="ak-carte__titre">Mot de passe</h2>
+      <p class="ak-carte__sous u-mb-e4">Un mot de passe provisoire remplace l'actuel. À remettre en main propre ; il sera changé à la prochaine connexion (<span class="ak-nw">F-06</span>).</p>
+      {% if compte.pk != user.pk %}
+      <form method="post" action="{% url 'accounts:compte_mot_de_passe' compte.pk %}">{% csrf_token %}<button class="ak-btn ak-btn--secondaire" type="submit">Donner un mot de passe provisoire</button></form>
+      {% else %}
+      <a class="ak-btn ak-btn--secondaire" href="{% url 'accounts:changer_mdp' %}">Changer mon mot de passe</a>
+      {% endif %}
+    </section>
+    {% if compte.pk != user.pk %}
+    <section class="ak-carte" aria-labelledby="titre-desactiver">
+      <h2 id="titre-desactiver" class="ak-carte__titre">Désactiver le compte</h2>
+      <p class="ak-carte__sous u-mb-e4">La personne ne pourra plus se connecter. Le compte n'est pas supprimé : son historique reste (<span class="ak-nw">RG-07</span>).</p>
+      <form method="post" action="{% url 'accounts:compte_desactiver' compte.pk %}">{% csrf_token %}<button class="ak-btn ak-btn--danger" type="submit">Désactiver le compte</button></form>
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

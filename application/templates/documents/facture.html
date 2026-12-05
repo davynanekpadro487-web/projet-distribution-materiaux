@@ -1,0 +1,26 @@
+{% extends "documents/_base.html" %}
+{% block titre %}Facture {{ facture.numero }}{% endblock %}
+{% block entete_droite %}<h1>Facture <span class="code">{{ facture.numero }}</span></h1><p class="petit">Émise le {{ facture.date|date:"d/m/Y" }}{% if facture.echeance %} · échéance {{ facture.echeance|date:"d/m/Y" }}{% endif %}</p><span class="statut">{{ facture.get_statut_display }}</span>{% endblock %}
+{% block corps %}
+<div class="blocs">
+  <div><h2>Client</h2><b>{{ facture.client.nom_raison }}</b><br>{{ facture.client.contact }}<br>{{ facture.client.adresse_livraison }}</div>
+  <div><h2>Références</h2>{% if facture.commande %}Commande <span class="code">{{ facture.commande.numero }}</span> du {{ facture.commande.date|date:"d/m/Y" }}<br>{% endif %}Paiement : {% if facture.echeance %}différé à {{ facture.client.delai_paiement_jours }} jours{% else %}à la livraison{% endif %}</div>
+</div>
+{% if lignes %}
+<table>
+  <thead><tr><th>Produit</th><th class="droite">Quantité livrée</th><th class="droite">Prix catalogue</th><th class="droite">Prix appliqué</th><th class="droite">Montant (FCFA)</th></tr></thead>
+  <tbody>
+    {% for x in lignes %}<tr><td><span class="code">{{ x.l.produit.code }}</span> · {{ x.l.produit.designation }}</td><td class="droite num">{{ x.quantite|milliers }}{% if x.l.produit.unite == "M2" %} m²{% endif %}</td><td class="droite num">{{ x.l.prix_unitaire|milliers }}</td><td class="droite num">{{ x.l.prix_applique|milliers }}{% if x.l.remise %}<br><span class="petit">remise {{ x.l.remise|floatformat:"-2" }} %</span>{% endif %}</td><td class="droite num">{{ x.montant|milliers }}</td></tr>{% endfor %}
+    <tr class="total"><td colspan="4">Total</td><td class="droite num">{{ facture.montant|fcfa }}</td></tr>
+  </tbody>
+</table>
+{% else %}
+<p>Facture du carnet papier reprise dans l'application.</p>
+<table><tbody><tr class="total"><td>Total</td><td class="droite num">{{ facture.montant|fcfa }}</td></tr></tbody></table>
+{% endif %}
+<table class="totaux-facture"><tbody>
+  <tr><td>Déjà réglé</td><td class="droite num">{{ regle|fcfa }}</td></tr>
+  <tr><td><b>Reste à régler</b></td><td class="droite num"><b>{{ reste|fcfa }}</b></td></tr>
+</tbody></table>
+<p class="note">Prix calculés dans l'ordre : catalogue, palier de quantité, remise du client (RG-21). Aucun paiement en ligne : réglez par Wave ou Orange Money avec le numéro de facture en motif, ou en espèces au bureau d'AYKAN (RG-14).</p>
+{% endblock %}

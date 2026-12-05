@@ -1,0 +1,33 @@
+{% extends "base_interne.html" %}
+{% block titre_page %}Journal des actions{% endblock %}
+{% block contenu %}
+<div class="ak-coque__titre">
+  <h1 class="display">Journal des actions</h1>
+  <p class="ak-petit">Connexions, refus d'accès et actions sensibles, en lecture seule.</p>
+</div>
+<form class="ak-filtres" method="get" action="{% url 'core:journal' %}" role="search" aria-label="Filtrer le journal"
+      hx-get="{% url 'core:journal' %}" hx-target="#journal-tableau" hx-trigger="change, submit" hx-push-url="true">
+  <div class="ak-champ">
+    <label class="ak-champ__libelle" for="f-utilisateur">Utilisateur</label>
+    <select class="ak-select" id="f-utilisateur" name="utilisateur">
+      <option value="">Tous les utilisateurs</option>
+      {% for u in utilisateurs %}<option value="{{ u.pk }}"{% if filtres.utilisateur == u.pk|stringformat:"s" %} selected{% endif %}>{{ u.nom_affiche }} ({{ u.username }})</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="ak-champ">
+    <label class="ak-champ__libelle" for="f-action">Action</label>
+    <select class="ak-select" id="f-action" name="action">
+      <option value="">Toutes les actions</option>
+      {% for valeur, libelle in choix_actions %}<option value="{{ valeur }}"{% if filtres.action == valeur %} selected{% endif %}>{{ libelle }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="ak-champ">
+    <label class="ak-champ__libelle" for="f-date">Date</label>
+    <input class="ak-input" id="f-date" name="date" type="date" value="{{ filtres.date }}">
+  </div>
+  <button class="ak-btn ak-btn--secondaire" type="submit">Filtrer</button>
+</form>
+<div id="journal-tableau">{% include "core/_journal_tableau.html" %}</div>
+{% endblock %}

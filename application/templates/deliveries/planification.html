@@ -1,0 +1,68 @@
+{% extends "base_interne.html" %}
+{% block titre_page %}Planification des livraisons{% endblock %}
+{% block contenu %}
+<div class="ak-coque__titre">
+  <h1 class="display">Planification des livraisons</h1>
+  <p class="ak-petit">{{ jours.0|date:"l j"|capfirst }} au {{ jours|last|date:"l j F Y"|lower }} · {{ camions|length }} camion{{ camions|length|pluralize }}</p>
+</div>
+<div class="ak-deux-colonnes">
+  <section class="ak-carte ak-cote u-flex-1-1-320" aria-labelledby="titre-a-planifier">
+    <h2 id="titre-a-planifier" class="ak-carte__titre">À planifier</h2>
+    {% for x in a_planifier %}{% with c=x.c %}
+    <div class="ak-a-planifier">
+      <div class="ak-ligne-entre"><a class="ak-code" href="{% url 'orders:detail' c.numero %}">{{ c.numero }}</a><span class="ak-badge ak-badge--{{ c.statut|classe_statut }}">{{ c.get_statut_display }}</span></div>
+      <b>{{ c.client.nom_raison }}</b>
+      <span class="ak-petit">{% if x.deja_planifie %}Reste à planifier : {% endif %}{% for l, r in x.restes %}{{ r|milliers }}{% if l.produit.unite == "M2" %} m²{% endif %} {{ l.produit.code }}{% if not forloop.last %} + {% endif %}{% endfor %} · {{ x.palettes }} palette{{ x.palettes|pluralize }}{% if c.date_souhaitee %} · souhaitée {{ c.date_souhaitee|date:"l j"|lower }}{% if c.precision_souhaitee %}, {{ c.precision_souhaitee }}{% endif %}{% endif %}</span>
+      {% if x.trop_gros %}<div class="ak-alerte ak-alerte--attention"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.5 20h19z"></path><path d="M12 10v4"></path><path d="M12 17h.01"></path></svg><div class="ak-alerte__corps"><p class="ak-alerte__texte">{{ x.palettes }} palettes : plus qu'un camion. Il faudra deux camions ou deux tours.</p></div></div>{% endif %}
+      {% if not x.planifiable %}<span class="ak-petit u-c-attente-texte">{% if x.accord_requis %}Bloquée jusqu'à l'accord du gérant sur le plafond de crédit (RG-15).{% else %}À valider avant de planifier.{% endif %}</span>
+      {% elif choisie and choisie.c.pk == c.pk and form %}
+      <form class="ak-formulaire u-mt-e2" method="post" novalidate>
+        {% csrf_token %}<input type="hidden" name="commande" value="{{ c.numero }}">
+        {% include "_erreurs_formulaire.html" %}
+        <div class="ak-grille-champs u-cols-1fr-1fr">{% include "_champ.html" with champ=form.jour %}{% include "_champ.html" with champ=form.heure %}</div>
+        {% include "_champ.html" with champ=form.camion %}
+        {% include "_champ.html" with champ=form.chauffeur %}
+        {% if choisie.repartir %}<input type="hidden" name="repartir" value="1">
+        <fieldset class="u-d-flex u-fd-column u-gap-e3 u-m-0 u-p-0 u-b-0">
+          <legend class="ak-champ__libelle u-p-0 u-mb-2">Quantités de ce tour</legend>
+          {% for q in form.champs_quantites %}{% include "_champ.html" with champ=q unite=q.field.unite %}{% endfor %}
+          <p class="ak-petit u-m-0">Le reste se planifie ensuite sur un autre camion ou un autre jour. Facture et paiement suivent la dernière livraison (RG-23).</p>
+        </fieldset>
+        {% endif %}
+        <div class="ak-pied-formulaire">{% if not choisie.repartir %}<a class="ak-btn ak-btn--discret" href="?commande={{ c.numero }}&amp;repartir=1">Répartir en plusieurs tours</a>{% endif %}<a class="ak-btn ak-btn--discret" href="{% url 'deliveries:planification' %}">Annuler</a><button class="ak-btn ak-btn--primaire" type="submit">Planifier</button></div>
+      </form>
+      {% elif commercial %}<a class="ak-btn ak-btn--secondaire u-as-flex-start u-mt-4" href="?commande={{ c.numero }}">Planifier</a>{% endif %}
+    </div>
+    {% endwith %}{% empty %}
+    <p class="ak-petit u-m-e2-0-0">Toutes les commandes validées sont planifiées.</p>
+    {% endfor %}
+  </section>
+  <section class="ak-carte ak-principal" aria-labelledby="titre-camions">
+    <h2 id="titre-camions" class="ak-carte__titre u-mb-e4">Camions et tournées</h2>
+    <div class="ak-tableau-defile">
+      <div class="ak-planning">
+        <span></span>{% for j in jours %}<span class="ak-planning__entete">{{ j|date:"l j"|capfirst }}</span>{% endfor %}
+        {% for x in camions %}
+        <div class="ak-planning__camion"><span class="ak-code">{{ x.camion.immatriculation }}</span><br><span class="ak-petit">{{ x.chauffeur.nom|default:"sans chauffeur" }}</span></div>
+        {% for col in x.colonnes %}
+        <div class="ak-planning__case{% if not col.disponible %} ak-planning__case--off{% endif %}">
+          <div class="ak-ligne-entre ak-petit"><span>Charge</span><span class="ak-num">{{ col.charge }} / {{ x.camion.capacite }} palettes</span></div>
+          <div class="ak-jauge" role="img" aria-label="{{ col.charge }} palettes sur {{ x.camion.capacite }}"><div class="ak-jauge__barre"><div class="ak-jauge__piste"><span class="ak-jauge__dispo u-larg-{{ col.pct|pct }}"></span></div></div></div>
+          {% if not col.disponible %}<p class="ak-petit u-m-0 u-c-attente-texte">Indisponible{% if x.camion.motif_indisponibilite %} : {{ x.camion.motif_indisponibilite|lower }}{% endif %}{% if x.camion.indisponible_jusqu_au %} jusqu'au {{ x.camion.indisponible_jusqu_au|date:"d/m à H:i" }}{% endif %}</p>{% endif %}
+          {% for y in col.livraisons %}{% with l=y.l %}
+          <div class="ak-planning__livraison">
+            <div class="ak-ligne-entre"><span><a class="ak-code" href="{% url 'orders:detail' l.commande.numero %}">{{ l.commande.numero }}</a>{% if y.tour %} <span class="ak-petit">tour {{ y.tour }}</span>{% endif %}</span><span class="ak-badge ak-badge--{{ l.commande.statut|classe_statut }}">{{ l.commande.get_statut_display }}</span></div>
+            <span>{{ l.commande.client.nom_raison }}</span>
+            {% if l.incident %}<span class="ak-petit u-c-attente-texte">Incident {{ l.incident_le|time:"H:i" }} : {{ l.incident }}</span>{% endif %}
+            <span class="ak-sec">{% for ll in l.lignes.all %}{{ ll.qte_chargee|milliers }}{% if ll.ligne_commande.produit.unite == "M2" %} m²{% endif %} {{ ll.ligne_commande.produit.code }}{% if not forloop.last %} + {% endif %}{% endfor %}{% if l.heure_prevue %} · vers {{ l.heure_prevue|time:"H:i" }}{% endif %} · {{ y.palettes }} pal.</span>
+          </div>
+          {% endwith %}{% empty %}{% if col.disponible %}<p class="ak-petit u-m-0">Libre</p>{% endif %}{% endfor %}
+        </div>
+        {% endfor %}
+        {% endfor %}
+      </div>
+    </div>
+    <p class="ak-petit u-m-e3-0-0">Seules les commandes validées se planifient. Le stock est déjà réservé pour elles ; la sortie se fait au chargement (F-16, F-36). Une commande plus grosse qu'un camion part en plusieurs tours (Q41).</p>
+  </section>
+</div>
+{% endblock %}

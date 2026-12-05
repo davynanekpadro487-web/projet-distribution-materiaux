@@ -1,0 +1,32 @@
+{% extends "base_interne.html" %}
+{% block titre_page %}Écart d'encaissement{% endblock %}
+{% block contenu %}
+<div class="ak-coque__titre">
+  <p class="ak-fil"><a href="{% url 'dashboard:accueil' %}">Tableau de bord</a></p>
+  <h1 class="display">Écart d'encaissement</h1>
+  <p class="ak-petit">{% if e.livraison %}<span class="ak-code">{{ e.livraison.commande.numero }}</span> · {{ e.livraison.commande.client.nom_raison }} · {% endif %}{{ e.chauffeur.nom }}</p>
+</div>
+<div class="ak-deux-colonnes">
+  <section class="ak-carte ak-principal ak-carte--surveiller" aria-labelledby="titre-faits">
+    <span class="ak-surveiller">À examiner</span>
+    <h2 id="titre-faits" class="ak-carte__titre">Les faits</h2>
+    <dl class="ak-dl u-mt-e4">
+      <dt>Déclaré par le chauffeur</dt><dd>{{ e.montant|fcfa }} en {{ e.get_canal_display|lower }}, le {{ e.date|date:"d/m à H:i" }}</dd>
+      <dt>Remis au bureau</dt><dd>{{ e.montant_remis|fcfa }}, confirmé par {{ e.confirme_par.nom_affiche }} le {{ e.confirme_le|date:"d/m à H:i" }}</dd>
+      <dt>Écart</dt><dd><b>{{ e.ecart|fcfa }}</b></dd>
+      {% if e.facture %}<dt>Facture</dt><dd><a class="ak-code" href="{% url 'payments:facture' e.facture.numero %}">{{ e.facture.numero }}</a> · {{ e.facture.get_statut_display|lower }}</dd>{% endif %}
+    </dl>
+    {% if historique %}<h3 class="ak-section-titre u-mt-e6">Historique de la commande</h3>
+    <ul class="ak-chronologie u-mt-e2">{% for h in historique %}<li><span class="ak-num">{{ h.date|date:"d/m" }}</span><span>{{ h.get_action_display }}{% if h.utilisateur %} · {{ h.utilisateur.nom_affiche }}{% endif %}{% if h.detail %}<br><span class="ak-sec">{{ h.detail }}</span>{% endif %}</span></li>{% endfor %}</ul>{% endif %}
+  </section>
+  {% if not e.ecart_resolu %}
+  <section class="ak-carte ak-cote" aria-labelledby="titre-resoudre">
+    <h2 id="titre-resoudre" class="ak-carte__titre">Résoudre l'écart</h2>
+    <form class="ak-formulaire u-mt-e3" method="post">{% csrf_token %}
+      <div class="ak-champ"><label class="ak-champ__libelle" for="explication">Explication<span class="ak-requis" aria-hidden="true">*</span></label><input class="ak-input" id="explication" name="explication" maxlength="180" aria-describedby="aide-explication"><span class="ak-champ__aide" id="aide-explication">Par exemple « 50 000 remis le 06/11 par Koné Ibrahim ». Elle reste au journal (RG-07).</span></div>
+      <button class="ak-btn ak-btn--primaire" type="submit">Marquer l'écart comme résolu</button>
+    </form>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

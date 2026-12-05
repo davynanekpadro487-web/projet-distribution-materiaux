@@ -1,0 +1,28 @@
+<div class="ak-grille-kpi">
+  <div class="ak-carte ak-kpi-petit"><span class="ak-petit">Ventes facturées</span><b>{{ r.total|milliers }}</b><span class="ak-petit">FCFA · {{ r.nb_factures }} facture{{ r.nb_factures|pluralize }}</span></div>
+  <div class="ak-carte ak-kpi-petit"><span class="ak-petit">Encaissements confirmés</span><b>{{ r.total_encaisse|milliers }}</b><span class="ak-petit">FCFA</span></div>
+  <div class="ak-carte ak-kpi-petit"><span class="ak-petit">Casse en stock</span><b>{{ r.casse.casse|milliers }}</b><span class="ak-petit">pièces{% if r.casse.taux is not None %} · {{ r.casse.taux|floatformat:1 }} % de {{ r.casse.produites|milliers }} produites{% endif %}</span></div>
+</div>
+<div class="ak-deux-colonnes">
+  <section class="ak-tableau-cadre ak-principal" aria-labelledby="titre-produits">
+    <h2 id="titre-produits" class="ak-section-titre u-p-e3-e4 u-bb-1-solid-bordure">Produits les plus vendus</h2>
+    <table class="ak-tableau"><thead><tr><th scope="col">Produit</th><th scope="col" class="ak-droite">Quantité livrée</th><th scope="col" class="ak-droite">Montant (FCFA)</th></tr></thead>
+      <tbody>{% for p in r.produits %}<tr><td><span class="ak-code">{{ p.code }}</span> · {{ p.designation }}</td><td class="ak-droite">{{ p.quantite|milliers }} {{ p.unite }}{% if p.unite == "pièce" and p.quantite > 1 %}s{% endif %}</td><td class="ak-droite">{{ p.montant|milliers }}</td></tr>{% empty %}<tr><td colspan="3">Aucune vente facturée ce mois-ci.</td></tr>{% endfor %}</tbody></table>
+  </section>
+  <section class="ak-tableau-cadre ak-cote" aria-labelledby="titre-clients">
+    <h2 id="titre-clients" class="ak-section-titre u-p-e3-e4 u-bb-1-solid-bordure">Meilleurs clients</h2>
+    <table class="ak-tableau"><tbody>{% for c in r.clients %}<tr><td>{{ c.nom }}</td><td class="ak-droite">{{ c.montant|milliers }}</td></tr>{% empty %}<tr><td>—</td></tr>{% endfor %}</tbody></table>
+  </section>
+</div>
+<div class="ak-deux-colonnes">
+  <section class="ak-carte ak-principal" aria-labelledby="titre-evolution">
+    <h2 id="titre-evolution" class="ak-carte__titre u-mb-e4">Évolution des ventes facturées</h2>
+    <div role="img" aria-label="Ventes facturées des six derniers mois" class="u-d-flex u-fd-column u-gap-e2">
+      {% for e in r.evolution %}<div class="ak-petit u-d-grid u-cols-110-1fr-120 u-gap-e3 u-ai-center"><span>{{ e.mois }}</span><div class="ak-jauge__piste u-h-12"><span class="ak-jauge__dispo u-larg-{{ e.pct|pct }} u-bg-ciel-600"></span></div><span class="ak-num u-ta-right u-c-texte">{{ e.montant|milliers }}</span></div>{% endfor %}
+    </div>
+  </section>
+  <section class="ak-tableau-cadre ak-cote" aria-labelledby="titre-encaissements">
+    <h2 id="titre-encaissements" class="ak-section-titre u-p-e3-e4 u-bb-1-solid-bordure">Encaissements par canal</h2>
+    <table class="ak-tableau"><tbody>{% for e in r.encaissements %}<tr><td>{{ e.canal }}</td><td class="ak-droite">{{ e.montant|milliers }}</td></tr>{% empty %}<tr><td>Aucun encaissement confirmé.</td></tr>{% endfor %}</tbody></table>
+  </section>
+</div>

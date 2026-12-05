@@ -1,0 +1,13 @@
+{% extends "base_interne.html" %}
+{% block titre_page %}Rapports{% endblock %}
+{% block contenu %}
+<div class="ak-tete-page">
+  <div><h1 class="display">Rapport de {{ r.libelle }}</h1><p class="ak-sous">Ventes facturées à la livraison, encaissements confirmés et casse, du {{ r.debut|date:"d/m" }} au {{ r.fin|date:"d/m/Y" }} (F-49, F-50).</p></div>
+  <div class="ak-barre-actions">
+    <a class="ak-btn ak-btn--discret" href="?mois={{ r.precedent }}">Mois précédent</a>
+    <a class="ak-btn ak-btn--secondaire" href="?mois={{ r.cle }}&amp;format=csv">Exporter en CSV</a>
+    <a class="ak-btn ak-btn--primaire" href="?mois={{ r.cle }}&amp;format=pdf">Télécharger le PDF</a>
+  </div>
+</div>
+{% include "dashboard/_rapport_corps.html" %}
+{% endblock %}

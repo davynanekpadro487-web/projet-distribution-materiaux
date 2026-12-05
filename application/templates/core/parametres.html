@@ -1,0 +1,24 @@
+{% extends "base_interne.html" %}
+{% block titre_page %}Seuils et alertes{% endblock %}
+{% block contenu %}
+<div class="ak-coque__titre">
+  <h1 class="display">Seuils et alertes</h1>
+  <p class="ak-petit">Réglages communs à toute l'application. Chaque changement est inscrit au journal (F-05).</p>
+</div>
+<section class="ak-carte u-maxw-720" aria-label="Paramètres">
+  <form class="ak-formulaire" method="post" novalidate>
+    {% csrf_token %}
+    {% include "_erreurs_formulaire.html" %}
+    <div class="ak-grille-champs">
+      {% include "_champ.html" with champ=form.validite_devis_jours unite="jours" %}
+      {% include "_champ.html" with champ=form.seuil_ecart_inventaire unite="%" %}
+      {% include "_champ.html" with champ=form.capacite_camion_palettes unite="palettes" %}
+      {% include "_champ.html" with champ=form.delai_paiement_jours_defaut unite="jours" %}
+      {% include "_champ.html" with champ=form.seuil_retard_fort_jours unite="jours" %}
+      {% include "_champ.html" with champ=form.duree_invitation_jours unite="jours" %}
+    </div>
+    <p class="ak-petit u-m-0">Les seuils de stock se règlent produit par produit, dans Catalogue et prix (RG-19).</p>
+    <div class="ak-pied-formulaire"><button class="ak-btn ak-btn--primaire" type="submit">Enregistrer les paramètres</button></div>
+  </form>
+</section>
+{% endblock %}

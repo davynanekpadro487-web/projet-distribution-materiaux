@@ -1,0 +1,27 @@
+@startuml seq-inventaire
+!include style.puml
+title Séquence - Inventaire avec écart
+autonumber
+actor Magasinier as M
+boundary "IHM" as UI
+control "ServiceStock" as SS
+database "BD" as DB
+entity "Alerte" as AL
+
+M -> UI : saisir les quantités comptées
+UI -> SS : réaliserInventaire(produit, qtéComptée)
+SS -> SS : calculerÉcart(qtéComptée - qtéThéorique)
+alt écart non nul
+  SS --> UI : justification requise
+  M -> UI : saisir la justification
+  UI -> SS : justifier(écart, motif)
+  SS -> DB : MouvementStock (AJUSTEMENT) + Inventaire
+  opt écart superieur au seuil
+    SS -> AL : alerter le gérant
+  end
+else écart nul
+  SS -> DB : Inventaire (écart = 0)
+end
+SS -> DB : journaliser(action)
+SS --> UI : inventaire enregistré
+@enduml

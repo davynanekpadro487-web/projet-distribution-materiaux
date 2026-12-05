@@ -1,0 +1,43 @@
+{% extends "base_interne.html" %}
+{% block titre_page %}{{ produit.code }} · historique{% endblock %}
+{% block contenu %}
+<div class="ak-tete-page">
+  <div>
+    <p class="ak-petit u-m-0"><a href="{% url 'stock:etat' %}">Stock</a></p>
+    <h1 class="display"><span class="ak-code">{{ produit.code }}</span> · {{ produit.designation }}</h1>
+    <p class="ak-sous">Physique {{ etat.physique|milliers }} · réservé {{ etat.reserve|milliers }} · disponible {{ etat.disponible|milliers }} {% if produit.unite == "M2" %}m²{% else %}pièces{% endif %} · seuil {{ produit.seuil_min|milliers }}</p>
+  </div>
+</div>
+<section class="ak-tableau-cadre" aria-labelledby="titre-mouvements">
+  <h2 id="titre-mouvements" class="ak-section-titre u-p-e3-e4 u-bb-1-solid-bordure">Mouvements de stock <span class="ak-sec ak-num">{{ lignes|length }}</span></h2>
+  <div class="ak-tableau-defile">
+    <table class="ak-tableau">
+      <thead><tr><th scope="col">Date</th><th scope="col">Type</th><th scope="col" class="ak-droite">Quantité</th><th scope="col" class="ak-droite">Stock après</th><th scope="col">Référence</th><th scope="col">Auteur</th></tr></thead>
+      <tbody>
+        {% for x in lignes %}{% with m=x.m %}
+        <tr><td class="ak-num ak-nw">{{ m.date|date:"d/m/Y H:i" }}</td><td>{{ m.get_type_display }}</td><td class="ak-droite ak-num">{% if m.quantite > 0 %}+{% endif %}{{ m.quantite|milliers }}</td><td class="ak-droite ak-num">{{ x.solde|milliers }}</td><td>{{ x.reference }}</td><td>{{ m.auteur.nom_affiche }}</td></tr>
+        {% endwith %}{% empty %}
+        <tr><td colspan="6">Aucun mouvement pour ce produit.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+<p class="ak-petit u-m-0">Un mouvement ne se supprime ni ne se modifie : une erreur se corrige par un ajustement justifié, par exemple à l'inventaire (RG-07).</p>
+<div class="ak-deux-colonnes">
+  <section class="ak-tableau-cadre ak-principal" aria-labelledby="titre-casses">
+    <h2 id="titre-casses" class="ak-section-titre u-p-e3-e4 u-bb-1-solid-bordure">Casse</h2>
+    <table class="ak-tableau"><tbody>
+      {% for c in casses %}<tr><td class="ak-num ak-nw">{{ c.date|date:"d/m H:i" }}</td><td>{{ c.get_type_display }}</td><td class="ak-droite ak-num">{{ c.quantite|milliers }}</td><td>{{ c.motif }}</td></tr>
+      {% empty %}<tr><td>Aucune casse déclarée.</td></tr>{% endfor %}
+    </tbody></table>
+  </section>
+  <section class="ak-tableau-cadre ak-cote" aria-labelledby="titre-inventaires">
+    <h2 id="titre-inventaires" class="ak-section-titre u-p-e3-e4 u-bb-1-solid-bordure">Inventaires</h2>
+    <table class="ak-tableau"><tbody>
+      {% for i in inventaires %}<tr><td class="ak-num ak-nw">{{ i.date|date:"d/m" }}</td><td class="ak-droite ak-num">{{ i.qte_comptee|milliers }}</td><td>{% if i.ecart %}écart {{ i.ecart|milliers }}{% else %}sans écart{% endif %}{% if not i.valide %} · <span class="ak-etat ak-etat--attente">à valider</span>{% endif %}</td></tr>
+      {% empty %}<tr><td>Aucun inventaire.</td></tr>{% endfor %}
+    </tbody></table>
+  </section>
+</div>
+{% endblock %}

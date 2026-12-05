@@ -1,0 +1,43 @@
+{% extends "base_interne.html" %}
+{% block titre_page %}Camions{% endblock %}
+{% block contenu %}
+<div class="ak-tete-page">
+  <div><h1 class="display">Camions</h1><p class="ak-sous">Capacité en palettes, disponibilité et chauffeurs associés (F-11).</p></div>
+  <a class="ak-btn ak-btn--primaire" href="?nouveau=1#fiche-camion"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nouveau camion</a>
+</div>
+<div class="ak-deux-colonnes">
+  <div class="ak-tableau-cadre ak-tableau-defile ak-principal">
+    <table class="ak-tableau">
+      <caption class="ak-cache">Camions</caption>
+      <thead><tr><th scope="col">Camion</th><th scope="col" class="ak-droite">Capacité</th><th scope="col">Aujourd'hui</th><th scope="col">Chauffeurs</th><th scope="col"><span class="ak-cache">Action</span></th></tr></thead>
+      <tbody>
+        {% for c in camions %}
+        <tr{% if camion and camion.pk == c.pk %} class="ak-ligne-active"{% endif %}>
+          <td><span class="ak-code">{{ c.immatriculation }}</span></td>
+          <td class="ak-droite">{{ c.capacite }} palettes</td>
+          <td>{% if c.disponible %}<span class="ak-etat">Disponible</span>{% else %}<span class="ak-etat ak-etat--attente">Indisponible</span><br><span class="ak-petit">{{ c.motif_indisponibilite }}{% if c.indisponible_jusqu_au %} jusqu'au {{ c.indisponible_jusqu_au|date:"d/m à H:i" }}{% endif %}</span>{% endif %}</td>
+          <td>{% for ch in c.chauffeurs.all %}{{ ch.nom }}{% if not ch.utilisateur.is_active %} <span class="ak-sec">(désactivé)</span>{% endif %}{% if not forloop.last %}, {% endif %}{% empty %}<span class="ak-sec">—</span>{% endfor %}</td>
+          <td><a href="?camion={{ c.pk }}#fiche-camion">Modifier</a></td>
+        </tr>
+        {% empty %}<tr><td colspan="5">Aucun camion enregistré.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if form %}
+  <section class="ak-carte ak-cote" id="fiche-camion" aria-labelledby="titre-camion">
+    <h2 id="titre-camion" class="ak-carte__titre">{% if camion %}<span class="ak-code">{{ camion.immatriculation }}</span>{% else %}Nouveau camion{% endif %}</h2>
+    <form class="ak-formulaire u-mt-e4" method="post" novalidate>
+      {% csrf_token %}{% if camion %}<input type="hidden" name="camion" value="{{ camion.pk }}">{% endif %}
+      {% include "_erreurs_formulaire.html" %}
+      {% include "_champ.html" with champ=form.immatriculation %}
+      {% include "_champ.html" with champ=form.capacite unite="palettes" %}
+      {% include "_champ.html" with champ=form.disponible %}
+      {% include "_champ.html" with champ=form.indisponible_jusqu_au %}
+      {% include "_champ.html" with champ=form.motif %}
+      <fieldset class="u-m-0 u-p-0 u-b-0"><legend class="ak-champ__libelle">Chauffeurs</legend>{% for c in form.chauffeurs %}<label class="ak-case">{{ c.tag }} {{ c.choice_label }}</label>{% empty %}<p class="ak-petit">Aucun chauffeur actif.</p>{% endfor %}</fieldset>
+      <div class="ak-pied-formulaire"><a class="ak-btn ak-btn--discret" href="{% url 'deliveries:camions' %}">Annuler</a><button class="ak-btn ak-btn--primaire" type="submit">Enregistrer le camion</button></div>
+    </form>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "base_interne.html" %}
+{% block titre_page %}{{ client.nom_raison }}{% endblock %}
+{% block contenu %}
+<div class="ak-tete-page">
+  <div>
+    <p class="ak-petit u-m-0"><a href="{% url 'clients:liste' %}">Clients</a></p>
+    <h1 class="display">{{ client.nom_raison }}</h1>
+    <p class="ak-sous">{{ client.get_type_display }} · client depuis le {{ client.cree_le|date:"d/m/Y" }}{% if client.utilisateur and not client.compte_valide %} · <span class="ak-etat ak-etat--attente">compte portail à valider</span>{% endif %}</p>
+  </div>
+  {% if client.utilisateur and not client.compte_valide %}
+  <form method="post" action="{% url 'clients:valider' client.pk %}" class="u-m-0">{% csrf_token %}<button class="ak-btn ak-btn--primaire ak-btn--or" type="submit">Valider le compte</button></form>
+  {% endif %}
+</div>
+<div class="ak-deux-colonnes">
+  <div class="ak-principal">
+    <section class="ak-carte" aria-labelledby="titre-coordonnees">
+      <h2 id="titre-coordonnees" class="ak-carte__titre u-mb-e4">Coordonnées</h2>
+      <form class="ak-formulaire" method="post" novalidate>
+        {% csrf_token %}
+        {% include "_erreurs_formulaire.html" %}
+        {% include "_champ.html" with champ=form.nom_raison %}
+        {% include "_champ.html" with champ=form.type %}
+        {% include "_champ.html" with champ=form.contact %}
+        {% include "_champ.html" with champ=form.adresse_livraison %}
+        <div class="ak-pied-formulaire"><button class="ak-btn ak-btn--secondaire" type="submit">Enregistrer la fiche</button></div>
+      </form>
+    </section>
+    <section class="ak-tableau-cadre" aria-labelledby="titre-historique">
+      <h2 id="titre-historique" class="ak-section-titre u-p-e3-e4 u-bb-1-solid-bordure">Historique des commandes <span class="ak-sec ak-num">{{ commandes|length }}</span></h2>
+      <div class="ak-tableau-defile">
+        <table class="ak-tableau">
+          <thead><tr><th scope="col">N°</th><th scope="col">Reçue le</th><th scope="col">Paiement</th><th scope="col" class="ak-droite">Montant (FCFA)</th><th scope="col">Statut</th></tr></thead>
+          <tbody>
+            {% for c in commandes %}
+            <tr><td><span class="ak-code">{{ c.numero }}</span></td><td class="ak-num">{{ c.date|date_courte }}</td><td>{{ c.get_mode_reglement_display }}</td><td class="ak-droite">{{ c.total|milliers }}</td><td><span class="ak-badge ak-badge--{{ c.statut|classe_statut }}">{{ c.get_statut_display }}</span></td></tr>
+            {% empty %}
+            <tr><td colspan="5">Aucune commande enregistrée dans l'application pour ce client.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <div class="ak-cote">
+    <section class="ak-carte{% if depasse %} ak-carte--surveiller{% endif %}" aria-labelledby="titre-credit">
+      {% if depasse %}<span class="ak-surveiller">À surveiller</span>{% endif %}
+      <h2 id="titre-credit" class="ak-carte__titre">Crédit</h2>
+      {% if client.paiement_differe_autorise %}
+      <div class="ak-jauge{% if depasse %} ak-jauge--critique{% endif %} u-m-e4-0-e2" role="img" aria-label="Encours {{ encours|milliers }} FCFA pour un plafond de {{ client.plafond_credit|milliers }} FCFA">
+        <div class="ak-jauge__barre"><div class="ak-jauge__piste"><span class="ak-jauge__dispo u-larg-{{ pct_encours|pct }}"></span></div></div>
+        <div class="ak-jauge__legende"><span>Encours <b>{{ encours|fcfa }}</b></span><span>Plafond <b>{{ client.plafond_credit|fcfa }}</b></span></div>
+      </div>
+      {% endif %}
+      <dl class="ak-petit u-m-e2-0-0 u-d-grid u-cols-auto-1fr u-gap-4-12">
+        <dt>Paiement</dt><dd class="u-m-0 u-c-texte">{% if client.paiement_differe_autorise %}différé à {{ client.delai_paiement_jours }} jours{% else %}à la livraison{% endif %}</dd>
+        <dt>Remise</dt><dd class="u-m-0 u-c-texte">{{ client.remise|floatformat:"-2" }} %</dd>
+        {% if not client.paiement_differe_autorise and encours %}<dt>Encours</dt><dd class="u-m-0 u-c-texte">{{ encours|fcfa }}</dd>{% endif %}
+      </dl>
+      <p class="ak-petit u-m-e3-0-0">Fixé par l'administrateur (<span class="ak-nw">RG-15, RG-22</span>).</p>
+    </section>
+    <section class="ak-carte" aria-labelledby="titre-portail">
+      <h2 id="titre-portail" class="ak-carte__titre">Compte portail</h2>
+      {% if client.utilisateur %}
+      <dl class="ak-petit u-m-e3-0 u-d-grid u-cols-auto-1fr u-gap-4-12">
+        <dt>Identifiant</dt><dd class="u-m-0"><span class="ak-code ak-code--leger">{{ client.utilisateur.username }}</span></dd>
+        <dt>État</dt><dd class="u-m-0">{% if not client.utilisateur.is_active %}<span class="ak-etat ak-etat--off">Désactivé</span>{% elif client.compte_valide %}<span class="ak-etat">Validé</span>{% else %}<span class="ak-etat ak-etat--attente">En attente de validation</span>{% endif %}</dd>
+        <dt>Connexion</dt><dd class="u-m-0 u-c-texte">{{ client.utilisateur.last_login|connexion_relative }}</dd>
+        {% if invitation %}<dt>Créé</dt><dd class="u-m-0 u-c-texte">le {{ client.cree_le|date:"d/m à H:i" }}, depuis le lien de {{ invitation.cree_par.nom_affiche }}</dd>{% endif %}
+        {% if client.consentement_le %}<dt>Accord</dt><dd class="u-m-0 u-c-texte">donné le {{ client.consentement_le|date:"d/m/Y" }} (<span class="ak-nw">loi n° 2013-450</span>)</dd>{% endif %}
+      </dl>
+      {% if not client.compte_valide %}<p class="ak-petit u-m-0-0-e3">Tant que le compte n'est pas validé, le client voit le catalogue mais ne peut pas commander (<span class="ak-nw">RG-18</span>).</p>{% endif %}
+      {% if client.utilisateur.is_active %}
+      <form method="post" action="{% url 'clients:mot_de_passe' client.pk %}" class="u-m-0">{% csrf_token %}<button class="ak-btn ak-btn--secondaire" type="submit">Donner un mot de passe provisoire</button></form>
+      {% endif %}
+      {% else %}
+      <p class="ak-petit u-m-e2-0-e3">Ce client commande au bureau. Pour qu'il commande lui-même, envoyez-lui un lien personnel.</p>
+      <a class="ak-btn ak-btn--secondaire" href="{% url 'clients:invitations' %}">Inviter sur le portail</a>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

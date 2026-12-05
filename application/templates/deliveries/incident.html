@@ -1,0 +1,18 @@
+{% extends "base_terrain.html" %}
+{% block titre_page %}Signaler un incident{% endblock %}
+{% block titre_terrain %}Signaler un incident{% endblock %}
+{% block sous_titre_terrain %}<span class="ak-code ak-code--leger">{{ livraison.commande.numero }}</span> · {{ livraison.commande.client.nom_raison }}{% endblock %}
+{% block contenu %}
+<p class="ak-petit u-m-0"><a href="{% url 'deliveries:tournee' %}">Retour à la tournée</a></p>
+<section class="ak-carte ak-formulaire u-p-e4">
+  <form class="ak-formulaire" method="post" novalidate data-hors-ligne="{% url 'api:incident' livraison.uuid_client %}" data-serialiseur="incident"
+        data-libelle="Incident {{ livraison.commande.numero }}" data-retour="{% url 'deliveries:tournee' %}" data-livraison="{{ livraison.uuid_client }}">
+    {% csrf_token %}
+    {% include "_erreurs_formulaire.html" %}
+    {% include "_champ.html" with champ=form.nature %}
+    {% include "_champ.html" with champ=form.note %}
+    <p class="ak-petit u-m-0">La livraison reste ouverte : le bureau voit l'incident et vous rappelle. La casse en transport se déclare à la confirmation, comme écart (RG-06).</p>
+    <button class="ak-btn ak-btn--primaire ak-btn--terrain" type="submit">Signaler l'incident</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "base_terrain.html" %}
+{% load static %}
+{% block titre_page %}Confirmer la livraison{% endblock %}
+{% block titre_terrain %}Confirmer la livraison{% endblock %}
+{% block sous_titre_terrain %}<span class="ak-code ak-code--leger">{{ commande.numero }}</span> · {{ commande.client.nom_raison }}{% endblock %}
+{% block contenu %}
+<p class="ak-petit u-m-0"><a href="{% url 'deliveries:tournee' %}">Retour à la tournée</a></p>
+{% if erreur %}<div class="ak-alerte ak-alerte--danger" role="alert"><div class="ak-alerte__corps"><p class="ak-alerte__texte">{{ erreur }}</p></div></div>{% endif %}
+<form method="post" enctype="multipart/form-data" novalidate class="ak-formulaire" id="form-livraison"
+      data-hors-ligne="{% url 'api:confirmation' livraison.uuid_client %}" data-serialiseur="livraison"
+      data-retour="{% url 'deliveries:tournee' %}" data-libelle="Livraison {{ commande.numero }}" data-livraison="{{ livraison.uuid_client }}">
+  {% csrf_token %}
+  <section class="ak-carte ak-formulaire u-p-e4" aria-labelledby="titre-qte">
+    <h2 id="titre-qte" class="ak-section-titre">Quantité livrée</h2>
+    {% for x in lignes %}{% with l=x.l p=x.l.ligne_commande.produit %}
+    <div data-ligne data-charge="{{ l.qte_chargee }}" data-pas="{% if p.unite == 'M2' %}1{% else %}10{% endif %}" class="u-d-flex u-fd-column u-gap-e2">
+      <p class="ak-petit u-m-0">{{ p.designation }} · chargé : <b class="u-c-texte">{{ l.qte_chargee|milliers }}</b></p>
+      <div class="ak-pas">
+        <button type="button" data-moins aria-label="Retirer {% if p.unite == 'M2' %}1{% else %}10{% endif %}">−</button>
+        <div class="ak-saisie"><label class="ak-cache" for="livree-{{ l.pk }}">Quantité livrée de {{ p.code }}</label><input class="ak-input" id="livree-{{ l.pk }}" name="livree-{{ l.pk }}" inputmode="numeric" value="{{ x.saisie }}"><span class="ak-saisie__unite">{% if p.unite == "M2" %}m²{% else %}pièces{% endif %}</span></div>
+        <button type="button" data-plus aria-label="Ajouter {% if p.unite == 'M2' %}1{% else %}10{% endif %}">+</button>
+      </div>
+      <div data-ecart class="ak-champ" {% if x.saisie == l.qte_chargee and not x.motif %}hidden{% endif %}>
+        <p class="ak-petit u-m-0 u-c-attente-texte u-fw-600" data-ecart-texte>Écart</p>
+        <label class="ak-cache" for="motif-{{ l.pk }}">Motif de l'écart</label>
+        <select class="ak-select" id="motif-{{ l.pk }}" name="motif-{{ l.pk }}"><option value="">Motif de l'écart</option>{% for v, lib in motifs %}<option value="{{ v }}"{% if x.motif == v %} selected{% endif %}>{{ lib }}</option>{% endfor %}</select>
+        <p class="ak-petit u-m-0">Casse : écart de livraison, aucune nouvelle sortie de stock (RG-06). Refus : les unités reviennent en stock (RG-13).</p>
+      </div>
+    </div>
+    {% endwith %}{% endfor %}
+  </section>
+
+  <section class="ak-carte ak-formulaire u-p-e4" aria-labelledby="titre-preuve">
+    <h2 id="titre-preuve" class="ak-section-titre">Preuve de réception</h2>
+    <div class="ak-champ"><label class="ak-champ__libelle" for="nom-receptionnaire">Nom de la personne qui réceptionne<span class="ak-requis" aria-hidden="true">*</span></label><input class="ak-input" id="nom-receptionnaire" name="nom_receptionnaire" value="{{ nom_receptionnaire }}" maxlength="120" autocomplete="off"></div>
+    <div class="ak-champ">
+      <span class="ak-champ__libelle" id="libelle-signature">Signature</span>
+      <canvas class="ak-signature" id="signature" aria-labelledby="libelle-signature" role="img"></canvas>
+      <input type="hidden" name="signature" id="signature-donnees">
+      <button class="ak-btn ak-btn--discret u-as-flex-start" type="button" id="effacer-signature">Effacer</button>
+    </div>
+    <div class="ak-champ"><label class="ak-champ__libelle" for="photo">Ou une photo du bon signé</label><input class="ak-input u-pt-6" id="photo" name="photo" type="file" accept="image/*" capture="environment"></div>
+    <p class="ak-petit u-m-0">Sans signature ni photo, la livraison ne peut pas être confirmée (RG-12).</p>
+  </section>
+
+  {% if form_enc %}
+  <section class="ak-carte ak-formulaire u-p-e4" aria-labelledby="titre-encaissement">
+    <h2 id="titre-encaissement" class="ak-section-titre">Encaissement</h2>
+    <p class="ak-petit u-m-0">Montant à encaisser</p>
+    <p class="ak-somme" id="montant-du" data-base="{{ tours_precedents }}" data-prix="{% for x in lignes %}{{ x.l.pk }}:{{ x.l.ligne_commande.prix_applique }}{% if not forloop.last %},{% endif %}{% endfor %}">{{ prevu|fcfa }}</p>
+    <p class="ak-petit u-m-0" id="montant-note">Prévu {{ prevu|fcfa }} ; ajusté aux quantités livrées.{% if tours_precedents %} Comprend {{ tours_precedents|fcfa }} livrés aux tours précédents (Q41).{% endif %}</p>
+    {{ form_enc.uuid_client }}
+    {% include "_champ.html" with champ=form_enc.canal %}
+    {% include "_champ.html" with champ=form_enc.montant unite="FCFA" %}
+    {% include "_champ.html" with champ=form_enc.reference %}
+  </section>
+  {% elif not dernier %}
+  <p class="ak-petit u-m-0">Livraison en plusieurs tours : rien à encaisser à ce tour. La facture et le paiement suivent la dernière livraison (RG-23).</p>
+  {% else %}
+  <p class="ak-petit u-m-0">Paiement différé : rien à encaisser. La facture part à {{ commande.client.delai_paiement_jours }} jours.</p>
+  {% endif %}
+  <button class="ak-btn ak-btn--primaire ak-btn--terrain" type="submit">Confirmer la livraison</button>
+  <p class="ak-petit u-m-0">{% if dernier %}La facture est émise à la confirmation (RG-23). {% endif %}Hors ligne, la confirmation est gardée sur le téléphone et partira toute seule au retour du réseau.</p>
+</form>
+{% endblock %}
+{% block scripts %}{{ block.super }}
+<script src="{% static 'aykan/js/confirmer.js' %}" defer></script>
+{% endblock %}

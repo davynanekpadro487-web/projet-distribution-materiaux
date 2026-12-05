@@ -1,0 +1,92 @@
+{% extends "base_interne.html" %}
+{% block titre_page %}Catalogue et prix{% endblock %}
+{% block contenu %}
+<div class="ak-tete-page">
+  <div>
+    <h1 class="display">Catalogue et prix</h1>
+    <p class="ak-sous">{{ nb_en_vente }} produit{{ nb_en_vente|pluralize }} en vente · prix en FCFA{% if derniere_modification %} · dernière modification le {{ derniere_modification.date|date:"l j F" }} par {{ derniere_modification.utilisateur.nom_affiche }}{% endif %}</p>
+  </div>
+  {% if vue == "fournisseurs" %}
+  <a class="ak-btn ak-btn--primaire" href="?vue=fournisseurs&nouveau_fournisseur=1#fiche-fournisseur"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nouveau fournisseur</a>
+  {% elif vue == "matieres" %}
+  <a class="ak-btn ak-btn--primaire" href="?vue=matieres&nouvelle_matiere=1#fiche-matiere"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nouvelle matière</a>
+  {% else %}
+  <a class="ak-btn ak-btn--primaire" href="?nouveau=1#fiche"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nouveau produit</a>
+  {% endif %}
+</div>
+
+{% if vue == "produits" and resume_paliers %}
+<div class="ak-alerte ak-alerte--info">
+  <svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 8v.01"></path></svg>
+  <div class="ak-alerte__corps">
+    <p class="ak-alerte__titre">Paliers en vigueur : {{ resume_paliers }}</p>
+    <p class="ak-alerte__texte">Le prix d'une ligne se calcule toujours dans cet ordre : prix catalogue, puis palier de quantité, puis remise du client. Le détail est gardé sur chaque commande et chaque devis (<span class="ak-nw">RG-21</span>).</p>
+  </div>
+</div>
+{% endif %}
+
+<section class="u-d-flex u-fd-column u-gap-e4" aria-label="Articles">
+  <div class="ak-barre-actions u-jc-space-between">
+    <div class="ak-barre-actions">
+      <nav class="ak-segment" aria-label="Type d'article">
+        <a href="?vue=produits"{% if vue == "produits" %} aria-current="page"{% endif %}>Produits <span class="ak-num">{{ nb_produits }}</span></a>
+        <a href="?vue=matieres"{% if vue == "matieres" %} aria-current="page"{% endif %}>Matières premières <span class="ak-num">{{ matieres|length }}</span></a>
+        <a href="?vue=fournisseurs"{% if vue == "fournisseurs" %} aria-current="page"{% endif %}>Fournisseurs <span class="ak-num">{{ fournisseurs|length }}</span></a>
+      </nav>
+      {% if vue == "produits" %}
+      <form method="get" class="u-m-0">
+        <label class="ak-cache" for="filtre-categorie">Catégorie</label>
+        <select class="ak-select u-w-230" id="filtre-categorie" name="categorie" data-soumettre>
+          <option value="">Toutes les catégories</option>
+          {% for valeur, libelle in categories %}<option value="{{ valeur }}"{% if categorie == valeur %} selected{% endif %}>{{ libelle }}</option>{% endfor %}
+        </select>
+        <noscript><button class="ak-btn ak-btn--secondaire" type="submit">Filtrer</button></noscript>
+      </form>
+      {% endif %}
+    </div>
+    {% if vue == "produits" %}
+    <div class="ak-petit ak-barre-actions u-gap-e4"><span><i class="ak-pastille ak-pastille--dispo"></i>Disponible</span><span><i class="ak-pastille ak-pastille--reserve"></i>Réservé</span><span><i class="ak-pastille ak-pastille--seuil"></i>Seuil</span></div>
+    {% endif %}
+  </div>
+
+  {% if vue == "produits" %}
+  <div class="ak-tableau-cadre ak-tableau-defile">
+    <table class="ak-tableau">
+      <caption class="ak-cache">Produits du catalogue</caption>
+      <thead><tr><th scope="col">Produit</th><th scope="col">Catégorie</th><th scope="col" class="ak-droite">Par palette</th><th scope="col" class="ak-droite">Prix catalogue</th><th scope="col" class="ak-droite">Palier</th><th scope="col" class="ak-droite">Seuil</th><th scope="col" class="ak-droite">Disponible</th><th scope="col"><span class="ak-cache">Action</span></th></tr></thead>
+      <tbody>
+        {% for l in lignes %}{% with p=l.produit j=l.jauge %}
+        <tr{% if produit_fiche and produit_fiche.pk == p.pk %} class="ak-ligne-active"{% elif not p.actif %} class="ak-ligne-off"{% endif %}>
+          <td><span class="ak-code">{{ p.code }}</span>{% if not p.actif %} <span class="ak-badge ak-badge--cloturee">Retiré de la vente</span>{% elif j.critique %} <span class="ak-badge ak-badge--annulee">Sous le seuil</span>{% endif %}<br><span class="ak-sec">{{ p.designation }}</span></td>
+          <td>{{ p.get_categorie_display }}</td>
+          <td class="ak-droite">{{ p.qte_par_palette|milliers }} {% if p.unite == "M2" %}m²{% else %}pièces{% endif %}</td>
+          <td class="ak-droite"><b>{{ p.prix|milliers }}</b><br><span class="ak-sec">{% if p.unite == "M2" %}le m²{% else %}la pièce{% endif %}</span></td>
+          <td class="ak-droite">{% if l.palier %}{{ l.palier.prix|milliers }}<br><span class="ak-sec">dès {{ l.palier.qte_min|milliers }} {% if p.unite == "M2" %}m²{% else %}pièces{% endif %}</span>{% else %}<span class="ak-sec">—</span>{% endif %}</td>
+          <td class="ak-droite">{{ p.seuil_min|milliers }}{% if p.unite == "M2" %} m²{% endif %}</td>
+          <td>
+            <div class="ak-dispo"><b class="ak-num">{{ j.disponible|milliers }}{% if p.unite == "M2" %} m²{% endif %}</b>
+              <div class="ak-jauge{% if j.critique %} ak-jauge--critique{% endif %}" role="img" aria-label="{{ p.code }} : {{ j.disponible|milliers }} {% if p.unite == 'M2' %}mètres carrés{% else %}pièces{% endif %} disponibles{% if j.reserve %}, {{ j.reserve|milliers }} réservés{% endif %}, {% if j.critique %}sous le {% endif %}seuil {{ p.seuil_min|milliers }}">
+                <div class="ak-jauge__barre"><div class="ak-jauge__piste"><span class="ak-jauge__dispo u-larg-{{ j.pct_dispo|pct }}"></span>{% if j.reserve %}<span class="ak-jauge__reserve u-larg-{{ j.pct_reserve|pct }}"></span>{% endif %}</div><span class="ak-jauge__seuil u-gauche-{{ j.pct_seuil|pct }}"></span></div>
+              </div>
+            </div>
+          </td>
+          <td>{% if produit_fiche and produit_fiche.pk == p.pk %}<b class="u-c-ciel-700">En cours</b>{% else %}<a href="?produit={{ p.code }}#fiche" aria-label="Modifier {{ p.code }}">Modifier</a>{% endif %}</td>
+        </tr>
+        {% endwith %}{% empty %}
+        <tr><td colspan="8">Aucun produit dans cette catégorie.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="ak-petit u-m-0">Le stock se compte en pièces ou en m² ; la palette n'est qu'un conditionnement, utilisé pour l'affichage et le chargement (<span class="ak-nw">RG-02</span>). Disponible = stock physique moins réservé (<span class="ak-nw">RG-01</span>).</p>
+  {% elif vue == "fournisseurs" %}
+  {% include "catalog/_fournisseurs.html" %}
+  {% else %}
+  {% include "catalog/_matieres.html" %}
+  {% endif %}
+</section>
+
+{% if vue == "produits" and form_produit %}
+{% include "catalog/_fiche_produit.html" %}
+{% endif %}
+{% endblock %}

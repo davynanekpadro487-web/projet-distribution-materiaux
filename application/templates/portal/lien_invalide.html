@@ -1,0 +1,9 @@
+{% extends "page_simple.html" %}
+{% block titre_page %}Lien d'invitation{% endblock %}
+{% block carte %}
+<div>
+  <h1>Ce lien ne fonctionne plus</h1>
+  <p class="ak-petit u-m-e2-0-0">{{ message }}</p>
+</div>
+<a class="ak-btn ak-btn--secondaire ak-connexion__envoi" href="{% url 'accounts:connexion' %}">Aller à la connexion</a>
+{% endblock %}

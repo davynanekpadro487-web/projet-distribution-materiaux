@@ -1,0 +1,40 @@
+/* Documents PDF d'AYKAN Gestion (F-28, F-33, F-41), rendus par WeasyPrint.
+ *
+ * Chargé après tokens.css : les couleurs viennent des jetons du design, comme à l'écran, et le filet sous le
+ * mot-marque est l'or métallique (--metal-or). Auparavant recopiées en dur dans documents/_base.html (audit § 5).
+ */
+@font-face { font-family: "Inter"; src: url("fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+@page {
+  size: A4;
+  margin: 18mm 16mm 20mm;
+  @bottom-left { content: "AYKAN SARL-U · Abidjan · document généré par AYKAN Gestion"; font: 400 8pt "Inter"; color: var(--texte-2); }
+  @bottom-right { content: "Page " counter(page) " sur " counter(pages); font: 400 8pt "Inter"; color: var(--texte-2); }
+}
+body { font: 400 10pt/1.45 "Inter", sans-serif; color: var(--texte); }
+h1 { font: 700 18pt/1.2 "Inter"; margin: 0; }
+.entete { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10mm; }
+.marque b { display: block; font: 700 16pt "Inter"; letter-spacing: 0.08em; }
+.marque i { display: block; width: 14mm; height: 1mm; margin: 1.5mm 0; background: var(--metal-or); }
+.marque span, .petit { font-size: 8.5pt; color: var(--texte-2); }
+.droite { text-align: right; }
+.code { font-weight: 600; font-feature-settings: "cv05" 1, "cv08" 1, "zero" 1; white-space: nowrap; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.blocs { display: flex; gap: 10mm; margin-bottom: 8mm; }
+.blocs > div { flex: 1; padding: 3mm 4mm; border: 0.3mm solid var(--bordure); border-radius: 2mm; }
+.blocs h2 { margin: 0 0 1mm; font: 600 8pt "Inter"; letter-spacing: 0.04em; text-transform: uppercase; color: var(--texte-2); }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; padding: 2mm; background: var(--fond); border-bottom: 0.3mm solid var(--bordure); font: 600 7.5pt "Inter"; letter-spacing: 0.04em; text-transform: uppercase; color: var(--texte-2); }
+td { padding: 2mm; border-bottom: 0.3mm solid var(--bordure); vertical-align: top; }
+th.droite, td.droite { text-align: right; }
+.total td { border-top: 0.6mm solid var(--texte); border-bottom: 0; font-weight: 700; font-size: 11pt; }
+.statut { display: inline-block; padding: 0.5mm 2.5mm; border-radius: 3mm; font: 600 8pt "Inter"; background: var(--rail); }
+.signature { margin-top: 10mm; display: flex; gap: 10mm; }
+.signature > div { flex: 1; min-height: 30mm; padding: 3mm 4mm; border: 0.3mm dashed var(--bordure-champ); border-radius: 2mm; }
+.signature img { max-height: 24mm; max-width: 70mm; }
+.note { margin-top: 8mm; font-size: 8.5pt; color: var(--texte-2); }
+/* Rapports et totaux (anciens attributs style des gabarits de documents). */
+.sous-titre { font: 600 11pt "Inter"; margin: 6mm 0 2mm; }
+.col-30 { width: 30mm; }
+.barre { height: 3mm; background: var(--ciel-600); border-radius: 1.5mm; }
+.totaux-facture { margin-top: 4mm; width: 50%; margin-left: 50%; }
+.totaux-devis { margin-top: 4mm; width: 55%; margin-left: 45%; }

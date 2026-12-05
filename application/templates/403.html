@@ -1,0 +1,9 @@
+{% extends "page_simple.html" %}
+{% block titre_page %}Accès refusé{% endblock %}
+{% block carte %}
+<div>
+  <h1>Accès refusé</h1>
+  <p class="ak-petit u-m-e2-0-0">Votre rôle ne donne pas accès à cet écran. La tentative a été enregistrée au journal des actions.</p>
+</div>
+<a class="ak-btn ak-btn--primaire ak-connexion__envoi" href="{% url 'accounts:accueil' %}">Revenir à mon espace</a>
+{% endblock %}

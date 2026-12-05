@@ -1,0 +1,28 @@
+{% extends "base_interne.html" %}
+{% block titre_page %}Devis{% endblock %}
+{% block contenu %}
+<div class="ak-tete-page">
+  <div><h1 class="display">Devis</h1><p class="ak-sous">Prix garantis jusqu'à la date de validité ; ensuite, le devis se réédite au prix courant (RG-20).</p></div>
+  <a class="ak-btn ak-btn--primaire" href="{% url 'orders:devis_nouveau' %}"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Établir un devis</a>
+</div>
+<div class="ak-tableau-cadre ak-tableau-defile">
+  <table class="ak-tableau">
+    <caption class="ak-cache">Devis</caption>
+    <thead><tr><th scope="col">N°</th><th scope="col">Client</th><th scope="col">Émis le</th><th scope="col">Valable jusqu'au</th><th scope="col" class="ak-droite">Montant (FCFA)</th><th scope="col">État</th></tr></thead>
+    <tbody>
+      {% for d in devis %}
+      <tr>
+        <td><a class="ak-code" href="{% url 'orders:devis_detail' d.numero %}">{{ d.numero }}</a></td>
+        <td>{{ d.client.nom_raison }}</td>
+        <td class="ak-num">{{ d.date|date:"d/m" }}</td>
+        <td class="ak-num">{{ d.date_validite|date:"d/m" }}</td>
+        <td class="ak-droite">{{ d.total|milliers }}</td>
+        <td>{% if d.statut == "TRANSFORME" %}<span class="ak-badge ak-badge--livree">Transformé</span> en <a class="ak-code" href="{% url 'orders:detail' d.commande.numero %}">{{ d.commande.numero }}</a>{% elif d.statut_du_jour == "EXPIRE" %}<span class="ak-badge ak-badge--cloturee">Expiré</span>{% else %}<span class="ak-badge ak-badge--validee">Envoyé</span> <span class="ak-sec">encore {{ d.date_validite|timeuntil:jour }}</span>{% endif %}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6">Aucun devis. <a href="{% url 'orders:devis_nouveau' %}">Établir un devis</a>.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

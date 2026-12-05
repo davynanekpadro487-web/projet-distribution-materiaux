@@ -1,0 +1,9 @@
+{% extends "page_simple.html" %}
+{% block titre_page %}Compte sans rôle{% endblock %}
+{% block carte %}
+<div>
+  <h1>Compte sans rôle</h1>
+  <p class="ak-petit u-m-e2-0-0">Votre compte n'a pas encore de rôle. Adressez-vous à l'administrateur.</p>
+</div>
+<form method="post" action="{% url 'accounts:deconnexion' %}">{% csrf_token %}<button class="ak-btn ak-btn--secondaire ak-connexion__envoi u-w-100pct" type="submit">Se déconnecter</button></form>
+{% endblock %}

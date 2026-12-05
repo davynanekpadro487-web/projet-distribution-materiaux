@@ -1,0 +1,3 @@
+<div class="ak-jauge{% if e.critique %} ak-jauge--critique{% endif %}" role="img" aria-label="{{ p.code }} : {{ e.disponible|milliers }} {% if p.unite == 'M2' %}mètres carrés{% else %}pièces{% endif %} disponibles{% if e.reserve %}, {{ e.reserve|milliers }} réservés{% endif %}, {% if e.critique %}sous le {% endif %}seuil {{ p.seuil_min|milliers }}">
+  <div class="ak-jauge__barre"><div class="ak-jauge__piste"><span class="ak-jauge__dispo u-larg-{{ e.pct_dispo|pct }}"></span>{% if e.reserve %}<span class="ak-jauge__reserve u-larg-{{ e.pct_reserve|pct }}"></span>{% endif %}</div><span class="ak-jauge__seuil u-gauche-{{ e.pct_seuil|pct }}"></span></div>
+</div>

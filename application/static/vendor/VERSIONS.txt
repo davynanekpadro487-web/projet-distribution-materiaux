@@ -1,0 +1,1 @@
+htmx.org 2.0.11 — dist/htmx.min.js (npm, sha1 du paquet a85363c4c5af94cd634df04c4b83d06dd0e91aa7), licence 0BSD : LICENSE-htmx.txt

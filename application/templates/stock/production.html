@@ -1,0 +1,85 @@
+{% extends "base_interne.html" %}
+{% block titre_page %}Production et casse{% endblock %}
+{% block contenu %}
+<div class="ak-coque__titre">
+  <h1 class="display">Production et casse</h1>
+  <p class="ak-petit">Semaine du {{ casse.debut|date:"l j F"|lower }} au {{ aujourdhui|date:"l j F Y"|lower }}</p>
+</div>
+<div class="ak-grille-kpi">
+  <div class="ak-carte ak-kpi-petit"><span class="ak-petit">Produit cette semaine</span><b>{{ casse.produites|milliers }}</b><span class="ak-petit">pièces de briques conformes et cassées</span></div>
+  <div class="ak-carte ak-kpi-petit"><span class="ak-petit">Casse en stock</span><b>{{ casse.casse|milliers }}</b><span class="ak-petit">pièces{% if casse.taux is not None %} · {{ casse.taux|floatformat:1 }} % de la production{% endif %}</span></div>
+</div>
+<div class="ak-deux-colonnes">
+  <section class="ak-carte ak-principal u-fb-420" aria-labelledby="titre-production">
+    <h2 id="titre-production" class="ak-carte__titre">Enregistrer une production</h2>
+    <form class="ak-formulaire" method="post" novalidate>
+      {% csrf_token %}<input type="hidden" name="action" value="production">
+      {% include "_erreurs_formulaire.html" with form=form_p %}
+      {% include "_champ.html" with champ=form_p.produit %}
+      <div class="ak-grille-champs">
+        {% include "_champ.html" with champ=form_p.produite unite="pièces" %}
+        {% include "_champ.html" with champ=form_p.cassee unite="pièces" %}
+      </div>
+      {% include "_champ.html" with champ=form_p.motif_casse %}
+      <datalist id="motifs-production">{% for m in motifs_production %}<option value="{{ m }}">{% endfor %}</datalist>
+      <p class="ak-petit u-m-0">Seules les unités conformes entrent en stock ; les cassées sont enregistrées comme casse de production (RG-05). Pour les pavés, saisissez des m².</p>
+      <div class="ak-pied-formulaire"><button class="ak-btn ak-btn--primaire" type="submit">Enregistrer la production</button></div>
+    </form>
+  </section>
+  <section class="ak-carte ak-cote u-fb-420" aria-labelledby="titre-casse">
+    <h2 id="titre-casse" class="ak-carte__titre">Déclarer une casse hors production</h2>
+    <form class="ak-formulaire" method="post" novalidate data-hors-ligne="{% url 'api:casse' %}" data-serialiseur="casse"
+          data-libelle="Casse" data-retour="{% url 'stock:production' %}">
+      {% csrf_token %}<input type="hidden" name="action" value="casse">
+      {% include "_erreurs_formulaire.html" with form=form_c %}
+      {% include "_champ.html" with champ=form_c.type %}
+      <p class="ak-petit u-m-0">La casse en transport se déclare à la livraison, comme écart : les unités sont déjà sorties du stock (RG-06).</p>
+      <div class="ak-grille-champs">
+        {% include "_champ.html" with champ=form_c.produit %}
+        {% include "_champ.html" with champ=form_c.quantite %}
+      </div>
+      {% include "_champ.html" with champ=form_c.motif %}
+      <div class="ak-pied-formulaire"><button class="ak-btn ak-btn--primaire" type="submit">Déclarer la casse</button></div>
+    </form>
+  </section>
+</div>
+<section class="ak-carte u-d-flex u-fd-column u-gap-e4" aria-labelledby="titre-matieres">
+  <h2 id="titre-matieres" class="ak-carte__titre">Matières premières</h2>
+  {% if matieres %}
+  <div class="ak-deux-colonnes">
+    <div class="ak-tableau-cadre ak-tableau-defile ak-principal">
+      <table class="ak-tableau"><thead><tr><th scope="col">Matière</th><th scope="col" class="ak-droite">Stock</th><th scope="col" class="ak-droite">Seuil</th></tr></thead>
+        <tbody>{% for m in matieres %}<tr><td>{{ m.designation }}{% if m.stock < m.seuil_min %} <span class="ak-badge ak-badge--annulee">Sous le seuil</span>{% endif %}</td><td class="ak-droite">{{ m.stock|floatformat:"-2" }} {{ m.unite }}</td><td class="ak-droite">{{ m.seuil_min|floatformat:"-2" }}</td></tr>{% endfor %}</tbody></table>
+    </div>
+    <form class="ak-formulaire ak-cote" method="post" novalidate>
+      {% csrf_token %}<input type="hidden" name="action" value="matiere">
+      {% include "_erreurs_formulaire.html" with form=form_m %}
+      {% include "_champ.html" with champ=form_m.matiere %}
+      {% include "_champ.html" with champ=form_m.sens %}
+      {% include "_champ.html" with champ=form_m.quantite %}
+      {% include "_champ.html" with champ=form_m.motif %}
+      <div class="ak-pied-formulaire"><button class="ak-btn ak-btn--secondaire" type="submit">Enregistrer le mouvement</button></div>
+    </form>
+  </div>
+  {% else %}
+  <p class="ak-petit u-m-0">Aucune matière première n'est encore déclarée : l'administrateur les crée dans Catalogue et prix (F-10).</p>
+  {% endif %}
+</section>
+<section class="ak-carte u-d-flex u-fd-column u-gap-e4" aria-labelledby="titre-semaine">
+  <h2 id="titre-semaine" class="ak-carte__titre">Casse de la semaine</h2>
+  <div class="ak-tableau-cadre ak-tableau-defile">
+    <table class="ak-tableau">
+      <thead><tr><th scope="col">Date</th><th scope="col">Produit</th><th scope="col">Type</th><th scope="col" class="ak-droite">Quantité</th><th scope="col">Motif</th><th scope="col">Déclarée par</th></tr></thead>
+      <tbody>
+        {% for c in casse.casses %}
+        <tr><td class="ak-num ak-nw">{{ c.date|date:"D j/m"|capfirst }} · {{ c.date|time:"H:i" }}</td><td><span class="ak-code">{{ c.produit.code }}</span></td><td>{{ c.get_type_display }}</td><td class="ak-droite ak-num">{{ c.quantite|milliers }}{% if c.produit.unite == "M2" %} m²{% endif %}</td><td>{{ c.motif }}</td><td>{{ c.auteur.first_name|first }}. {{ c.auteur.last_name }}</td></tr>
+        {% empty %}
+        <tr><td colspan="6">Aucune casse cette semaine.</td></tr>
+        {% endfor %}
+        {% if casse.casses %}<tr><td colspan="3"><b>Total en stock</b></td><td class="ak-droite ak-num"><b>{{ casse.casse|milliers }}</b></td><td colspan="2">{% if casse.taux is not None %}{{ casse.taux|floatformat:1 }} % des {{ casse.produites|milliers }} pièces produites{% endif %}</td></tr>{% endif %}
+      </tbody>
+    </table>
+  </div>
+  {% if casse.transport %}<p class="ak-petit u-m-0">Hors stock : {% for c in casse.transport %}{{ c.quantite|milliers }} {{ c.produit.code }} cassées en transport{% if c.livraison %} sur {{ c.livraison.commande.numero }}{% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}, enregistrées comme écart de livraison (RG-06).</p>{% endif %}
+</section>
+{% endblock %}

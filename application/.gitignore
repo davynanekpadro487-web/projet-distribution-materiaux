@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+# Environnement
+.venv/
+.env
+# Django
+media/
+# Cache et journaux du serveur en production (audit B1, B7)
+var/
+staticfiles/
+# Système
+.DS_Store
+# Sauvegardes de la base (NF-08)
+sauvegardes/
+# Certificats des essais en HTTPS sur le réseau local (python manage.py servir_https)
+.https/

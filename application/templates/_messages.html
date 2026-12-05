@@ -1,0 +1,6 @@
+{% for message in messages %}
+<div class="ak-alerte ak-alerte--{% if message.level_tag == 'error' %}danger{% elif message.level_tag == 'warning' %}attention{% elif message.level_tag == 'success' %}succes{% else %}info{% endif %}" role="{% if message.level_tag == 'error' %}alert{% else %}status{% endif %}">
+  {% if message.level_tag == 'success' %}<svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8.5 12.5 2.5 2.5 4.5-5"></path></svg>{% else %}<svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5"></path><path d="M12 16v.01"></path></svg>{% endif %}
+  <div class="ak-alerte__corps"><p class="ak-alerte__texte">{{ message }}</p></div>
+</div>
+{% endfor %}

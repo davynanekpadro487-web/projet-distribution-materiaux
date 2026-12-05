@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Catalogue et prix — espace administration</title>
+<link rel="stylesheet" href="../../design/tokens.css">
+<link rel="stylesheet" href="../../design/aykan.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#2176b0}a:hover{color:#1a5c8c}
+.l3-nw{white-space:nowrap}
+.l3-sous{margin:4px 0 0;font:400 14px/20px var(--font-sans);color:#5b6b78}
+.l3-petit{font:400 14px/20px var(--font-sans);color:#5b6b78}
+.l3-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.l3-h3{margin:0 0 12px;font:600 16px/24px var(--font-sans);color:#152733}
+.l3-dispo{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.l3-dispo .ak-jauge{min-width:0;width:120px;flex:none}
+.l3-calc{width:100%;border-collapse:collapse;font:400 14px/20px var(--font-sans);color:#152733}
+.l3-calc th{padding:0 0 8px;font:600 13px/18px var(--font-sans);color:#5b6b78;text-align:right;vertical-align:bottom}
+.l3-calc th:first-child,.l3-calc td:first-child{text-align:left}
+.l3-calc td{padding:7px 0;border-top:1px solid #dce6ee;text-align:right;font-variant-numeric:tabular-nums}
+.l3-calc tr.l3-total td{font-weight:700;border-top:2px solid #152733}
+.l3-palier{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px;gap:8px;align-items:center}
+</style>
+</helmet>
+<div class="ak" style="display: flex; flex-wrap: wrap; min-height: 1590px; background: #f7fafd">
+  <nav class="ak-lateral" aria-label="Navigation principale" style="flex: 1 1 248px; box-sizing: border-box">
+    <div class="ak-marque"><span class="ak-marque__nom">AYKAN</span><span class="ak-marque__filet"></span><span class="ak-marque__sous">Espace administration</span></div>
+    <div>
+      <p class="ak-menu__titre">Administration</p>
+      <ul class="ak-menu">
+        <li><a href="Comptes-roles.html"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"></path><path d="M18 14.6a6.5 6.5 0 0 1 3.5 5.4"></path></svg>Comptes et rôles</a></li>
+        <li><a href="Catalogue-prix.html" aria-current="page"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"></path><path d="M3 8l9 5 9-5"></path><path d="M12 13v8"></path></svg>Catalogue et prix</a></li>
+        <li><a href="#"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M3 10h18"></path><path d="M15.5 14.5h2"></path></svg>Clients et crédit</a></li>
+        <li><a href="#"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h11v9.5H3z"></path><path d="M14 9.5h4l3 3.5v3h-7"></path><circle cx="7" cy="17.5" r="1.75"></circle><circle cx="17" cy="17.5" r="1.75"></circle></svg>Camions</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ak-menu__titre">Paramètres</p>
+      <ul class="ak-menu">
+        <li><a href="#"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path><circle cx="15" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></svg>Seuils et alertes</a></li>
+        <li><a href="#"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg>Journal des actions</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <header class="ak-entete" style="flex-wrap: wrap; height: auto; min-height: 64px; padding: 12px 32px">
+      <div class="ak-recherche">
+        <svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.3-4.3"></path></svg>
+        <input class="ak-input" aria-label="Rechercher" placeholder="Compte, produit, client, plaque…">
+        <kbd class="ak-raccourci">Ctrl K</kbd>
+      </div>
+      <div class="ak-utilisateur"><span class="ak-avatar">AC</span><span>Awa Coulibaly<br><span style="color: #5b6b78">Administratrice</span></span></div>
+    </header>
+    <main style="width: 100%; max-width: 1200px; box-sizing: border-box; padding: 32px; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div>
+          <h1 class="display" style="margin: 0; color: #152733">Catalogue et prix</h1>
+          <p class="l3-sous">5 produits en vente · prix en FCFA · dernière modification le jeudi 15 octobre par Awa Coulibaly</p>
+        </div>
+        <a class="ak-btn ak-btn--primaire" href="#"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nouveau produit</a>
+      </div>
+
+      <div class="ak-alerte ak-alerte--info">
+        <svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 8v.01"></path></svg>
+        <div class="ak-alerte__corps">
+          <p class="ak-alerte__titre">Paliers en vigueur&nbsp;: briques −25&nbsp;FCFA la pièce dès 5 000&nbsp;pièces, pavés −250&nbsp;FCFA le m² dès 100&nbsp;m²</p>
+          <p class="ak-alerte__texte">Le prix d'une ligne se calcule toujours dans cet ordre&nbsp;: prix catalogue, puis palier de quantité, puis remise du client. Le détail est gardé sur chaque commande et chaque devis (<span class="l3-nw">RG-21</span>).</p>
+        </div>
+      </div>
+
+      <section style="display: flex; flex-direction: column; gap: 16px" aria-label="Produits">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+            <div class="ak-segment" role="group" aria-label="Type d'article">
+              <button aria-pressed="true">Produits <span class="ak-num" style="color: #5b6b78">5</span></button>
+              <button aria-pressed="false">Matières premières <span class="ak-num">3</span></button>
+            </div>
+            <select class="ak-select" aria-label="Catégorie" style="width: 230px"><option>Toutes les catégories</option></select>
+          </div>
+          <div style="display: flex; gap: 16px" class="l3-petit"><span><i class="ak-pastille ak-pastille--dispo"></i>Disponible</span><span><i class="ak-pastille ak-pastille--reserve"></i>Réservé</span><span><i class="ak-pastille ak-pastille--seuil"></i>Seuil</span></div>
+        </div>
+        <div class="ak-tableau-cadre" style="overflow-x: auto">
+          <table class="ak-tableau">
+            <thead><tr><th>Produit</th><th>Catégorie</th><th class="ak-droite">Par palette</th><th class="ak-droite">Prix catalogue</th><th class="ak-droite">Palier</th><th class="ak-droite">Seuil</th><th class="ak-droite">Disponible</th><th><span class="l3-sr">Action</span></th></tr></thead>
+            <tbody>
+              <tr><td><span class="ak-code">BR-15</span><br><span class="ak-sec">Brique creuse de 15</span></td><td>Brique</td><td class="ak-droite">1 250&nbsp;pièces</td><td class="ak-droite"><b>300</b><br><span class="ak-sec">la pièce</span></td><td class="ak-droite">275<br><span class="ak-sec">dès 5 000&nbsp;pièces</span></td><td class="ak-droite">5 000</td><td><div class="l3-dispo"><b class="ak-num">5 380</b><div class="ak-jauge" role="img" aria-label="BR-15&nbsp;: 5 380&nbsp;pièces disponibles, seuil 5 000"><div class="ak-jauge__barre"><div class="ak-jauge__piste"><span class="ak-jauge__dispo" style="width: 53.8%"></span></div><span class="ak-jauge__seuil" style="left: 50%"></span></div></div></div></td><td><a href="#">Modifier</a></td></tr>
+              <tr><td><span class="ak-code">BR-20</span><br><span class="ak-sec">Brique creuse de 20</span></td><td>Brique</td><td class="ak-droite">1 000&nbsp;pièces</td><td class="ak-droite"><b>400</b><br><span class="ak-sec">la pièce</span></td><td class="ak-droite">375<br><span class="ak-sec">dès 5 000&nbsp;pièces</span></td><td class="ak-droite">5 000</td><td><div class="l3-dispo"><b class="ak-num">5 600</b><div class="ak-jauge" role="img" aria-label="BR-20&nbsp;: 5 600&nbsp;pièces disponibles, 800 réservées, seuil 5 000"><div class="ak-jauge__barre"><div class="ak-jauge__piste"><span class="ak-jauge__dispo" style="width: 56%"></span><span class="ak-jauge__reserve" style="width: 8%"></span></div><span class="ak-jauge__seuil" style="left: 50%"></span></div></div></div></td><td><a href="#">Modifier</a></td></tr>
+              <tr><td><span class="ak-code">BR-PL</span> <span class="ak-badge ak-badge--annulee">Sous le seuil</span><br><span class="ak-sec">Brique pleine</span></td><td>Brique</td><td class="ak-droite">500&nbsp;pièces</td><td class="ak-droite"><b>450</b><br><span class="ak-sec">la pièce</span></td><td class="ak-droite">425<br><span class="ak-sec">dès 5 000&nbsp;pièces</span></td><td class="ak-droite">2 000</td><td><div class="l3-dispo"><b class="ak-num">1 850</b><div class="ak-jauge ak-jauge--critique" role="img" aria-label="BR-PL&nbsp;: 1 850&nbsp;pièces disponibles, 450 réservées, sous le seuil de 2 000"><div class="ak-jauge__barre"><div class="ak-jauge__piste"><span class="ak-jauge__dispo" style="width: 46.3%"></span><span class="ak-jauge__reserve" style="width: 11.2%"></span></div><span class="ak-jauge__seuil" style="left: 50%"></span></div></div></div></td><td><a href="#">Modifier</a></td></tr>
+              <tr style="background: #f0f7fc"><td><span class="ak-code">PV-AB</span><br><span class="ak-sec">Pavé autobloquant</span></td><td>Pavé</td><td class="ak-droite">12&nbsp;m²</td><td class="ak-droite"><b>6 500</b><br><span class="ak-sec">le m²</span></td><td class="ak-droite">6 250<br><span class="ak-sec">dès 100&nbsp;m²</span></td><td class="ak-droite">300&nbsp;m²</td><td><div class="l3-dispo"><b class="ak-num">820&nbsp;m²</b><div class="ak-jauge" role="img" aria-label="PV-AB&nbsp;: 820 mètres carrés disponibles, seuil 300"><div class="ak-jauge__barre"><div class="ak-jauge__piste"><span class="ak-jauge__dispo" style="width: 80%"></span></div><span class="ak-jauge__seuil" style="left: 29.3%"></span></div></div></div></td><td><b style="color: #1a5c8c">En cours</b></td></tr>
+              <tr><td><span class="ak-code">PV-HX</span><br><span class="ak-sec">Pavé hexagonal</span></td><td>Pavé</td><td class="ak-droite">10&nbsp;m²</td><td class="ak-droite"><b>7 000</b><br><span class="ak-sec">le m²</span></td><td class="ak-droite">6 750<br><span class="ak-sec">dès 100&nbsp;m²</span></td><td class="ak-droite">200&nbsp;m²</td><td><div class="l3-dispo"><b class="ak-num">260&nbsp;m²</b><div class="ak-jauge" role="img" aria-label="PV-HX&nbsp;: 260 mètres carrés disponibles, seuil 200"><div class="ak-jauge__barre"><div class="ak-jauge__piste"><span class="ak-jauge__dispo" style="width: 65%"></span></div><span class="ak-jauge__seuil" style="left: 50%"></span></div></div></div></td><td><a href="#">Modifier</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="l3-petit" style="margin: 0">Le stock se compte en pièces ou en m² ; la palette n'est qu'un conditionnement, utilisé pour l'affichage et le chargement (<span class="l3-nw">RG-02</span>). Disponible = stock physique moins réservé (<span class="l3-nw">RG-01</span>).</p>
+      </section>
+
+      <section class="ak-carte" style="padding: 0" aria-labelledby="fiche">
+        <div style="padding: 20px 24px; border-bottom: 1px solid #dce6ee; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+          <div><h2 id="fiche" class="ak-carte__titre"><span class="ak-code">PV-AB</span> · Pavé autobloquant</h2><p class="l3-petit" style="margin: 2px 0 0">Modification de la fiche et des prix (<span class="l3-nw">F-07, F-09</span>)</p></div>
+          <button class="ak-fermer" type="button" aria-label="Fermer la fiche" style="margin: 0"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"></path></svg></button>
+        </div>
+        <div style="padding: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
+          <div style="display: flex; flex-direction: column; gap: 16px">
+            <h3 class="l3-h3" style="margin: 0">Fiche</h3>
+            <div class="ak-champ"><label class="ak-champ__libelle" for="p-des">Désignation</label><input class="ak-input" id="p-des" value="Pavé autobloquant"></div>
+            <div class="ak-champ"><label class="ak-champ__libelle" for="p-cat">Catégorie</label><select class="ak-select" id="p-cat"><option>Pavé</option></select></div>
+            <div class="ak-champ"><label class="ak-champ__libelle" for="p-uni">Unité de stock et de vente</label><select class="ak-select" id="p-uni" disabled=""><option>m²</option></select><span class="ak-champ__aide">Verrouillée&nbsp;: des mouvements existent déjà (<span class="l3-nw">RG-02</span>).</span></div>
+            <div class="ak-champ"><label class="ak-champ__libelle" for="p-pal">Quantité par palette</label><div class="ak-saisie"><input class="ak-input" id="p-pal" value="12"><span class="ak-saisie__unite">m²</span></div></div>
+            <div class="ak-champ"><label class="ak-champ__libelle" for="p-seuil">Seuil minimal</label><div class="ak-saisie"><input class="ak-input" id="p-seuil" value="300"><span class="ak-saisie__unite">m²</span></div><span class="ak-champ__aide">Alerte quand le disponible passe en dessous (<span class="l3-nw">RG-19</span>).</span></div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 16px">
+            <h3 class="l3-h3" style="margin: 0">Prix et paliers</h3>
+            <div class="ak-champ"><label class="ak-champ__libelle" for="p-prix">Prix catalogue du m²</label><div class="ak-saisie"><input class="ak-input" id="p-prix" value="6 500"><span class="ak-saisie__unite">FCFA</span></div></div>
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <div class="l3-palier" style="font: 600 14px/20px var(--font-sans)"><span>À partir de</span><span>Prix du m²</span><span></span></div>
+              <div class="l3-palier"><div class="ak-saisie"><input class="ak-input" aria-label="Palier 1, à partir de" value="1" disabled=""><span class="ak-saisie__unite">m²</span></div><div class="ak-saisie"><input class="ak-input" aria-label="Palier 1, prix" value="6 500" disabled=""><span class="ak-saisie__unite">FCFA</span></div><span></span></div>
+              <div class="l3-palier"><div class="ak-saisie"><input class="ak-input" aria-label="Palier 2, à partir de" value="100"><span class="ak-saisie__unite">m²</span></div><div class="ak-saisie"><input class="ak-input" aria-label="Palier 2, prix" value="6 250"><span class="ak-saisie__unite">FCFA</span></div><button class="ak-fermer" type="button" aria-label="Supprimer le palier de 100&nbsp;m²" style="margin: 0"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"></path></svg></button></div>
+              <a class="ak-btn ak-btn--discret" href="#" style="align-self: flex-start; padding: 0 4px"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Ajouter un palier</a>
+            </div>
+            <p class="l3-petit" style="margin: 0">La première ligne reprend le prix catalogue. Les paliers ne s'appliquent jamais en dessous de leur quantité.</p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 12px">
+            <h3 class="l3-h3" style="margin: 0">Aperçu du calcul</h3>
+            <table class="l3-calc">
+              <thead><tr><th>Prix du m²</th><th>120&nbsp;m²<br>sans remise</th><th>150&nbsp;m²<br>remise 4 %</th></tr></thead>
+              <tbody>
+                <tr><td>Prix catalogue</td><td>6 500</td><td>6 500</td></tr>
+                <tr><td>Palier dès 100&nbsp;m²</td><td>6 250</td><td>6 250</td></tr>
+                <tr><td>Remise du client</td><td>6 250</td><td>6 000</td></tr>
+                <tr class="l3-total"><td>Montant (FCFA)</td><td>750 000</td><td>900 000</td></tr>
+              </tbody>
+            </table>
+            <p class="l3-petit" style="margin: 0">Mêmes montants que la ligne <span class="l3-nw">PV-AB</span> de <a class="ak-code" href="Commande-CMD-0014.html">CMD-0014</a> (Ébène Construction) et de <a class="ak-code" href="Devis-DEV-0008.html">DEV-0008</a> (Promotion Riviera Sud).</p>
+          </div>
+        </div>
+        <div style="padding: 16px 24px; border-top: 1px solid #dce6ee; background: #f7fafd; border-radius: 0 0 10px 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+          <p class="l3-petit" style="margin: 0; flex: 1 1 420px">Un nouveau prix vaut pour les commandes et devis créés après l'enregistrement. Un devis déjà envoyé garde son prix jusqu'à sa date de validité (<span class="l3-nw">RG-20</span>). Historique&nbsp;: palier de 100&nbsp;m² ajouté le 15/10, prix catalogue fixé le 01/09.</p>
+          <div style="display: flex; gap: 8px"><a class="ak-btn ak-btn--discret" href="#">Annuler</a><a class="ak-btn ak-btn--primaire" href="#">Enregistrer les prix</a></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1590}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

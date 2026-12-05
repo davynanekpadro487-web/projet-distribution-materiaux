@@ -1,0 +1,40 @@
+{% load static %}<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{ facture.numero }} · AYKAN</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="{% static 'aykan/tokens.css' %}">
+<link rel="stylesheet" href="{% static 'aykan/aykan.css' %}">
+<link rel="stylesheet" href="{% static 'aykan/app.css' %}">
+<link rel="stylesheet" href="{% static 'aykan/utilitaires.css' %}">
+</head>
+<body class="ak">
+{% filter typo_fr %}
+<main class="ak-facture">
+  <div class="ak-ligne-entre u-ai-flex-start">
+    <div class="ak-connexion__marque"><b>AYKAN</b><i></i><span class="ak-petit u-mt-e2">AYKAN SARL-U · briques et pavés · Abidjan</span></div>
+    <div class="u-ta-right"><h1>Facture <span class="ak-code">{{ facture.numero }}</span></h1><p class="ak-petit u-m-4-0-0">Émise le {{ facture.date|date:"d/m/Y" }}{% if facture.echeance %} · échéance {{ facture.echeance|date:"d/m/Y" }}{% endif %}</p><span class="ak-badge ak-badge--{% if facture.statut == 'PAYEE' %}livree{% elif facture.statut == 'PARTIELLE' %}attente{% else %}annulee{% endif %}">{{ facture.get_statut_display }}</span></div>
+  </div>
+  <div class="ak-ligne-entre u-m-e8-0-e6 u-ai-flex-start">
+    <div><p class="ak-petit u-m-0">Client</p><p class="u-m-0 u-fw-600">{{ facture.client.nom_raison }}</p><p class="ak-petit u-m-0">{{ facture.client.adresse_livraison }}</p></div>
+    {% if facture.commande %}<div class="u-ta-right"><p class="ak-petit u-m-0">Commande</p><p class="ak-code u-m-0">{{ facture.commande.numero }}</p></div>{% endif %}
+  </div>
+  {% if lignes %}
+  <table class="ak-tableau u-b-1-solid-bordure">
+    <thead><tr><th scope="col">Produit</th><th scope="col" class="ak-droite">Quantité livrée</th><th scope="col" class="ak-droite">Prix unitaire (FCFA)</th><th scope="col" class="ak-droite">Montant (FCFA)</th></tr></thead>
+    <tbody>{% for x in lignes %}<tr><td><span class="ak-code">{{ x.l.produit.code }}</span> · {{ x.l.produit.designation }}</td><td class="ak-droite">{{ x.quantite|milliers }}{% if x.l.produit.unite == "M2" %} m²{% endif %}</td><td class="ak-droite">{{ x.l.prix_applique|milliers }}</td><td class="ak-droite">{{ x.montant|milliers }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% else %}
+  <p class="ak-petit">Facture du carnet papier, reprise dans l'application.</p>
+  {% endif %}
+  <div class="ak-total-ligne u-pl-0 u-pr-0"><span>Total</span><span class="ak-num">{{ facture.montant|fcfa }}</span></div>
+  <dl class="ak-dl u-mt-e4"><dt>Déjà réglé</dt><dd>{{ regle|fcfa }}</dd><dt>Reste à régler</dt><dd><b>{{ reste|fcfa }}</b></dd></dl>
+  <p class="ak-petit u-mt-e6">Aucun paiement en ligne. Réglez par Wave ou Orange Money avec le numéro de facture en motif, ou en espèces au bureau d'AYKAN (RG-14).</p>
+  <p class="ak-pas-imprime ak-barre-actions u-mt-e6"><a class="ak-btn ak-btn--primaire" href="{% url 'payments:facture_pdf' facture.numero %}">Télécharger le PDF</a></p>
+</main>
+{% endfilter %}
+</body>
+</html>

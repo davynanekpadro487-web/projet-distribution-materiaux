@@ -1,0 +1,54 @@
+{% extends "base_interne.html" %}
+{% block titre_page %}Inviter un client{% endblock %}
+{% block contenu %}
+<div class="ak-tete-page">
+  <div>
+    <p class="ak-petit u-m-0"><a href="{% url 'clients:liste' %}">Clients</a></p>
+    <h1 class="display">Inviter un client</h1>
+    <p class="ak-sous">Le client crée son compte avec ce lien personnel, puis vous le validez avant sa première commande (<span class="ak-nw">F-04, RG-18</span>).</p>
+  </div>
+</div>
+<div class="ak-deux-colonnes">
+  <div class="ak-principal">
+    {% if lien %}
+    <section class="ak-carte ak-carte--surveiller" aria-labelledby="titre-lien">
+      <span class="ak-surveiller">À envoyer</span>
+      <h2 id="titre-lien" class="ak-carte__titre">Lien prêt</h2>
+      <p class="ak-carte__sous u-mb-e3">Envoyez-le par WhatsApp ou SMS. Il est valable {{ duree }} jour{{ duree|pluralize }} et ne sert qu'une fois. Il ne sera plus affiché.</p>
+      <div class="ak-barre-actions">
+        <input class="ak-input u-flex-1-1-320" id="lien-invitation" value="{{ lien }}" readonly aria-label="Lien d'invitation">
+        <button class="ak-btn ak-btn--primaire" type="button" data-copier="lien-invitation">Copier le lien</button>
+      </div>
+    </section>
+    {% endif %}
+    <section class="ak-tableau-cadre" aria-labelledby="titre-recentes">
+      <h2 id="titre-recentes" class="ak-section-titre u-p-e3-e4 u-bb-1-solid-bordure">Liens envoyés</h2>
+      <div class="ak-tableau-defile">
+        <table class="ak-tableau">
+          <thead><tr><th scope="col">Pour</th><th scope="col">Envoyé par</th><th scope="col">Le</th><th scope="col">État</th></tr></thead>
+          <tbody>
+            {% for i in invitations %}
+            <tr>
+              <td>{{ i.destinataire|default:"—" }}</td>
+              <td>{{ i.cree_par.nom_affiche }}</td>
+              <td class="ak-num">{{ i.cree_le|date_courte }}</td>
+              <td>{% if i.client %}<span class="ak-etat">Compte créé</span> · <a href="{% url 'clients:fiche' i.client.pk %}">{{ i.client.nom_raison }}</a>{% elif i.expire_le < maintenant %}<span class="ak-etat ak-etat--off">Expiré</span>{% else %}<span class="ak-etat ak-etat--attente">En attente</span> <span class="ak-sec">jusqu'au {{ i.expire_le|date:"d/m" }}</span>{% endif %}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">Aucun lien envoyé pour l'instant.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <section class="ak-carte ak-cote" aria-labelledby="titre-nouveau-lien">
+    <h2 id="titre-nouveau-lien" class="ak-carte__titre">Nouveau lien</h2>
+    <form class="ak-formulaire" method="post" novalidate>
+      {% csrf_token %}
+      {% include "_champ.html" with champ=form.destinataire %}
+      <button class="ak-btn ak-btn--primaire" type="submit">Créer le lien</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

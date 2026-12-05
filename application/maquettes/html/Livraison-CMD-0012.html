@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Confirmer la livraison CMD-0012 — hors ligne</title>
+<link rel="stylesheet" href="../../design/tokens.css">
+<link rel="stylesheet" href="../../design/aykan.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#2176b0}a:hover{color:#1a5c8c}
+</style>
+</helmet>
+<div class="ak" style="width: 390px; height: 1280px; box-sizing: border-box; display: flex; flex-direction: column; background: #f7fafd; overflow: hidden">
+  <header style="padding: 12px 16px 12px 8px; background: #ffffff; border-bottom: 1px solid #dce6ee; display: flex; align-items: center; gap: 4px">
+    <a href="Tournee.html" aria-label="Retour à la tournée" style="width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 6px; color: #152733"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+    <div style="min-width: 0">
+      <h1 style="margin: 0; font: 700 20px/28px var(--font-sans); color: #152733">Confirmer la livraison</h1>
+      <p style="margin: 0; font: 400 14px/20px var(--font-sans); color: #5b6b78"><span class="ak-code" style="font-weight: 500">CMD-0012</span> · Groupe Lagune BTP</p>
+    </div>
+  </header>
+  <div role="status" aria-live="polite" style="padding: 10px 16px; background: #fbf1d8; color: #8a6406; display: flex; align-items: center; gap: 8px; font: 600 14px/20px var(--font-sans)">
+    <svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"></path><path d="M8.5 16.4a5 5 0 0 1 7 0"></path><path d="M5 12.9a10 10 0 0 1 5.2-2.7"></path><path d="M14.5 10.4A10 10 0 0 1 19 12.9"></path><path d="M2 9.3a15 15 0 0 1 4.6-2.8"></path><path d="M11 5.1A15 15 0 0 1 22 9.3"></path><path d="M12 19.8v.1"></path></svg>
+    Hors ligne<span class="ak-reseau__compte">1</span><span style="font-weight: 500">saisie en attente</span>
+  </div>
+
+  <main style="flex: 1; min-height: 0; padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 12px">
+    <section class="ak-carte" style="padding: 16px; display: flex; flex-direction: column; gap: 8px" aria-labelledby="qte">
+      <h2 id="qte" style="margin: 0; font: 600 18px/24px var(--font-sans); color: #152733">Quantité livrée</h2>
+      <p style="margin: 0; font: 400 14px/20px var(--font-sans); color: #5b6b78">Brique creuse de 15 · chargé : <b class="ak-num" style="color: #152733">2 500</b></p>
+      <div style="display: flex; align-items: stretch; gap: 8px">
+        <button type="button" aria-label="Retirer 10" style="width: 56px; height: 56px; flex: none; border: 1px solid #7a8a97; border-radius: 6px; background: #ffffff; color: #152733; display: grid; place-items: center; cursor: pointer"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+        <label style="position: absolute; left: -9999px" for="qte-livree">Quantité livrée en pièces</label>
+        <div class="ak-saisie" style="flex: 1"><input class="ak-input" id="qte-livree" inputmode="numeric" value="2 460" style="height: 56px; font: 700 22px/28px var(--font-sans)"><span class="ak-saisie__unite">pièces</span></div>
+        <button type="button" aria-label="Ajouter 10" style="width: 56px; height: 56px; flex: none; border: 1px solid #7a8a97; border-radius: 6px; background: #ffffff; color: #152733; display: grid; place-items: center; cursor: pointer"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+      </div>
+      <p style="margin: 4px 0 0; display: flex; align-items: center; gap: 6px; font: 600 14px/20px var(--font-sans); color: #8a6406"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8 2.8 19.5h18.4z"></path><path d="M12 10v4"></path><path d="M12 16.9v.1"></path></svg>Écart : 40 pièces</p>
+      <select class="ak-select" aria-label="Motif de l'écart" style="height: 48px"><option>Casse pendant le transport</option></select>
+      <p style="margin: 0; font: 400 13px/18px var(--font-sans); color: #5b6b78">Enregistré comme écart de livraison : aucune nouvelle sortie de stock.</p>
+    </section>
+
+    <section class="ak-carte" style="padding: 16px; display: flex; flex-direction: column; gap: 12px" aria-labelledby="preuve">
+      <h2 id="preuve" style="margin: 0; font: 600 18px/24px var(--font-sans); color: #152733">Preuve de réception</h2>
+      <div class="ak-segment" role="group" aria-label="Type de preuve" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))">
+        <button aria-pressed="true" style="height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg>Signature</button>
+        <button aria-pressed="false" style="height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>Photo</button>
+      </div>
+      <div style="position: relative; height: 120px; border: 1px dashed #7a8a97; border-radius: 6px; background: #ffffff">
+        <svg viewBox="0 0 326 120" role="img" aria-label="Signature du client" style="position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #152733; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><path d="M34 78c10-34 22-40 26-22s-6 34 4 30 16-44 26-40-2 38 10 36 14-30 24-26 2 20 12 18 20-24 32-20 6 18 18 16 30-20 44-18"></path><path d="M44 96h236" style="stroke: #dce6ee; stroke-width: 1"></path></svg>
+        <a href="#" style="position: absolute; top: 6px; right: 10px; font: 500 13px/18px var(--font-sans)">Effacer</a>
+      </div>
+      <p style="margin: 0; font: 400 14px/20px var(--font-sans); color: #5b6b78">Signé par <b style="color: #152733">Yao Konan</b>, chef de chantier · 11:05</p>
+    </section>
+
+    <section class="ak-carte" style="padding: 16px; display: flex; flex-direction: column; gap: 12px" aria-labelledby="encaissement">
+      <h2 id="encaissement" style="margin: 0; font: 600 18px/24px var(--font-sans); color: #152733">Encaissement</h2>
+      <div>
+        <p style="margin: 0; font: 400 14px/20px var(--font-sans); color: #5b6b78">Montant à encaisser</p>
+        <p class="ak-num" style="margin: 2px 0 0; font: 700 28px/32px var(--font-sans); letter-spacing: -0.01em; color: #152733">738 000 <span style="font: 600 16px/24px var(--font-sans); color: #5b6b78">FCFA</span></p>
+        <p style="margin: 2px 0 0; font: 400 13px/18px var(--font-sans); color: #5b6b78">Ajusté aux 2 460 pièces livrées (prévu 750 000).</p>
+      </div>
+      <fieldset style="margin: 0; padding: 0; border: 0">
+        <legend style="padding: 0; margin-bottom: 8px; font: 600 14px/20px var(--font-sans); color: #152733">Mode de paiement</legend>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+          <label style="height: 48px; display: grid; place-items: center; border: 2px solid #2176b0; border-radius: 6px; background: #f0f7fc; font: 600 14px/20px var(--font-sans); color: #1a5c8c; cursor: pointer"><input type="radio" name="mode" checked="checked" style="position: absolute; opacity: 0">Wave</label>
+          <label style="height: 48px; display: grid; place-items: center; border: 1px solid #7a8a97; border-radius: 6px; background: #ffffff; font: 500 14px/20px var(--font-sans); color: #152733; cursor: pointer"><input type="radio" name="mode" style="position: absolute; opacity: 0">Espèces</label>
+          <label style="height: 48px; display: grid; place-items: center; text-align: center; border: 1px solid #7a8a97; border-radius: 6px; background: #ffffff; font: 500 14px/18px var(--font-sans); color: #152733; cursor: pointer"><input type="radio" name="mode" style="position: absolute; opacity: 0">Orange Money</label>
+        </div>
+      </fieldset>
+      <div class="ak-champ">
+        <label class="ak-champ__libelle" for="ref">Référence de la transaction</label>
+        <input class="ak-input ak-code" id="ref" value="WV-58A21K" style="height: 48px; font-weight: 500">
+      </div>
+    </section>
+
+    <a class="ak-btn ak-btn--primaire ak-btn--terrain" href="Tournee.html"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Confirmer la livraison</a>
+    <p style="margin: 0; font: 400 13px/18px var(--font-sans); color: #5b6b78; text-align: center">Hors ligne : la confirmation est gardée sur le téléphone et partira toute seule au retour du réseau. Le bon de livraison sera envoyé au client à ce moment-là.</p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1280}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

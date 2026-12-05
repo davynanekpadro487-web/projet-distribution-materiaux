@@ -1,0 +1,59 @@
+{% extends "base_portail.html" %}
+{% block titre_page %}Catalogue{% endblock %}
+{% block contenu %}
+<div>
+  <h1>Bonjour{% if user.first_name %} {{ user.first_name }}{% endif %}</h1>
+  <p class="ak-petit u-m-e1-0-0">Prix en FCFA. Les prix par quantité s'appliquent tout seuls à votre commande.</p>
+</div>
+{% include "portal/_attente.html" %}
+<form class="ak-recherche u-maxw-none" role="search" method="get">
+  <svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.3-4.3"></path></svg>
+  <input class="ak-input u-h-48 u-bg-blanc" type="search" name="q" value="{{ texte }}" aria-label="Rechercher un produit" placeholder="Rechercher un produit">
+</form>
+<nav class="ak-segment" aria-label="Catégorie">
+  <a href="?"{% if not categorie %} aria-current="page"{% endif %}>Tout <span class="ak-num">{{ nb_tous }}</span></a>
+  <a href="?categorie=BRIQUE"{% if categorie == "BRIQUE" %} aria-current="page"{% endif %}>Briques <span class="ak-num">{{ nb_briques }}</span></a>
+  <a href="?categorie=PAVE"{% if categorie == "PAVE" %} aria-current="page"{% endif %}>Pavés <span class="ak-num">{{ nb_paves }}</span></a>
+</nav>
+<div class="ak-grille-produits">
+  {% for x in cartes %}{% with p=x.p %}
+  <article class="ak-carte ak-produit{% if x.quantite %} ak-produit--choisi{% endif %}" id="produit-{{ p.pk }}" aria-labelledby="nom-{{ p.pk }}">
+    <div class="ak-produit__haut">
+      <span class="ak-produit__picto">{% if p.categorie == "PAVE" %}<svg viewBox="0 0 56 42" aria-hidden="true"><path d="M8 10h12l4 7-4 7H8l-4-7z"></path><path d="M32 10h12l4 7-4 7H32l-4-7z"></path><path d="M20 24h12l4 7-4 7H20l-4-7z"></path></svg>{% else %}<svg viewBox="0 0 56 42" aria-hidden="true"><rect x="4" y="6" width="22" height="12" rx="1.5"></rect><rect x="30" y="6" width="22" height="12" rx="1.5"></rect><rect x="16" y="22" width="22" height="12" rx="1.5"></rect></svg>{% endif %}</span>
+      <div class="u-flex-1 u-minw-0">
+        <h2 class="ak-produit__nom" id="nom-{{ p.pk }}">{{ p.designation }}</h2>
+        <span class="ak-petit"><span class="ak-code ak-code--leger">{{ p.code }}</span> · {{ p.qte_par_palette|milliers }} {% if p.unite == "M2" %}m²{% endif %} par palette</span>
+        <p class="ak-produit__prix">{{ p.prix|fcfa }} <span>{% if p.unite == "M2" %}le m²{% else %}la pièce{% endif %}</span></p>
+        {% if x.palier %}<p class="ak-produit__palier">{{ x.palier.prix|fcfa }} dès {{ x.palier.qte_min|milliers }} {% if p.unite == "M2" %}m²{% else %}pièces{% endif %}</p>{% endif %}
+        {% if client.remise %}<p class="ak-produit__palier">Votre remise de {{ client.remise|floatformat:"-2" }} % s'applique en plus.</p>{% endif %}
+      </div>
+    </div>
+    <div class="ak-produit__bas">
+      <span class="ak-dispo-client{% if x.dispo != 'ok' %} ak-dispo-client--{{ x.dispo }}{% endif %}">{{ x.dispo_libelle }}</span>
+      <form method="post" action="{% url 'portal:panier' %}" class="u-m-0">{% csrf_token %}<input type="hidden" name="produit" value="{{ p.pk }}"><input type="hidden" name="retour" value="{{ request.get_full_path }}">
+        {% if x.quantite %}
+        <div class="ak-qte" role="group" aria-label="Quantité de {{ p.designation|lower }}">
+          <button type="submit" name="moins" value="{{ x.pas }}" aria-label="Retirer {{ x.pas }} {% if p.unite == 'M2' %}m²{% else %}pièces{% endif %}">−</button>
+          <input name="quantite" value="{{ x.quantite }}" inputmode="numeric" aria-label="Quantité en {% if p.unite == 'M2' %}m²{% else %}pièces{% endif %}">
+          <button type="submit" name="plus" value="{{ x.pas }}" aria-label="Ajouter {{ x.pas }} {% if p.unite == 'M2' %}m²{% else %}pièces{% endif %}">+</button>
+        </div>
+        {% elif x.dispo != "epuise" %}
+        <button class="ak-btn ak-btn--secondaire u-h-44" type="submit" name="plus" value="{{ x.pas }}"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Ajouter</button>
+        {% endif %}
+      </form>
+    </div>
+  </article>
+  {% endwith %}{% empty %}
+  <p class="ak-petit">Aucun produit ne correspond.</p>
+  {% endfor %}
+</div>
+<p class="ak-petit u-m-0">« Quantité limitée » : le stock est bas. Pour un gros volume, demandez un devis à {{ commercial.nom_affiche|default:"votre commercial" }}.</p>
+{% endblock %}
+{% block apres_principal %}
+{% if resume.nb %}
+<div class="ak-pied-panier">
+  <div><b class="ak-num u-font-700-18-24-font-sans">{{ resume.total|fcfa }}</b><br><span class="ak-petit">{{ resume.nb }} produit{{ resume.nb|pluralize }}{% if resume.pieces %} · {{ resume.pieces|milliers }} pièces{% endif %}{% if resume.m2 %} · {{ resume.m2|milliers }} m²{% endif %}</span></div>
+  <a class="ak-btn ak-btn--primaire u-h-48 u-p-0-20" href="{% url 'portal:commande' %}">Voir ma commande</a>
+</div>
+{% endif %}
+{% endblock %}

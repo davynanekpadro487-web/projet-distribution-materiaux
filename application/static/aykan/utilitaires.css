@@ -1,0 +1,337 @@
+/* Utilitaires d'AYKAN Gestion (audit B6).
+ *
+ * Les réglages de mise en page autrefois écrits dans les pages (attributs style) sont ici, pour que la
+ * politique de contenu (Content-Security-Policy) interdise tout style écrit dans une page. Chaque classe
+ * porte une seule déclaration ; !important lui garde la priorité qu'avait l'attribut style.
+ * Nom : u-<propriété abrégée>-<valeur>, e3 pour var(--space-3). Fichier tenu à la main depuis la conversion :
+ * ajouter ici une classe plutôt qu'un attribut style (refusé par la politique, voir test_politique_de_contenu.py).
+ */
+
+.u-ai-center { align-items: center !important; }
+.u-ai-flex-start { align-items: flex-start !important; }
+.u-ai-stretch { align-items: stretch !important; }
+.u-as-flex-start { align-self: flex-start !important; }
+.u-b-0 { border: 0 !important; }
+.u-b-1-solid-bordure { border: 1px solid var(--bordure) !important; }
+.u-bb-1-solid-bordure { border-bottom: 1px solid var(--bordure) !important; }
+.u-bg-blanc { background-color: var(--blanc) !important; }
+.u-bt-1-solid-bordure { border-top: 1px solid var(--bordure) !important; }
+.u-bt-2-solid-texte { border-top: 2px solid var(--texte) !important; }
+.u-c-attente-texte { color: var(--attente-texte) !important; }
+.u-c-ciel-700 { color: var(--ciel-700) !important; }
+.u-c-danger-texte { color: var(--danger-texte) !important; }
+.u-c-inherit { color: inherit !important; }
+.u-c-succes { color: var(--succes) !important; }
+.u-c-texte { color: var(--texte) !important; }
+.u-cols-110-1fr-120 { grid-template-columns: 110px 1fr 120px !important; }
+.u-cols-1fr-1fr { grid-template-columns: 1fr 1fr !important; }
+.u-cols-52-1fr { grid-template-columns: 52px 1fr !important; }
+.u-cols-88-1fr { grid-template-columns: 88px 1fr !important; }
+.u-cols-auto-1fr { grid-template-columns: auto 1fr !important; }
+.u-cols-repeatauto-fit-minmax220-1fr { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important; }
+.u-d-flex { display: flex !important; }
+.u-d-grid { display: grid !important; }
+.u-d-inline { display: inline !important; }
+.u-fb-420 { flex-basis: 420px !important; }
+.u-fd-column { flex-direction: column !important; }
+.u-flex-1 { flex: 1 !important; }
+.u-flex-1-1-320 { flex: 1 1 320px !important; }
+.u-flex-1-1-420 { flex: 1 1 420px !important; }
+.u-flex-2-1-260 { flex: 2 1 260px !important; }
+.u-flex-none { flex: none !important; }
+.u-font-600-14-20-font-sans { font: 600 14px/20px var(--font-sans) !important; }
+.u-font-700-18-24-font-sans { font: 700 18px/24px var(--font-sans) !important; }
+.u-fs-18 { font-size: 18px !important; }
+.u-fw-600 { font-weight: 600 !important; }
+.u-gap-12 { gap: 12px !important; }
+.u-gap-12-24 { gap: 12px 24px !important; }
+.u-gap-16 { gap: 16px !important; }
+.u-gap-2 { gap: 2px !important; }
+.u-gap-4 { gap: 4px !important; }
+.u-gap-4-12 { gap: 4px 12px !important; }
+.u-gap-8 { gap: 8px !important; }
+.u-gap-e1 { gap: var(--space-1) !important; }
+.u-gap-e1-e6 { gap: var(--space-1) var(--space-6) !important; }
+.u-gap-e2 { gap: var(--space-2) !important; }
+.u-gap-e3 { gap: var(--space-3) !important; }
+.u-gap-e4 { gap: var(--space-4) !important; }
+.u-gap-e6 { gap: var(--space-6) !important; }
+.u-gc-1-1 { grid-column: 1 / -1 !important; }
+.u-h-12 { height: 12px !important; }
+.u-h-44 { height: 44px !important; }
+.u-h-48 { height: 48px !important; }
+.u-jc-space-between { justify-content: space-between !important; }
+.u-m-0 { margin: 0 !important; }
+.u-m-0-0-e3 { margin: 0 0 var(--space-3) !important; }
+.u-m-2-0-0 { margin: 2px 0 0 !important; }
+.u-m-2-0-e3 { margin: 2px 0 var(--space-3) !important; }
+.u-m-4-0-0 { margin: 4px 0 0 !important; }
+.u-m-e1-0-0 { margin: var(--space-1) 0 0 !important; }
+.u-m-e2-0 { margin: var(--space-2) 0 !important; }
+.u-m-e2-0-0 { margin: var(--space-2) 0 0 !important; }
+.u-m-e2-0-e3 { margin: var(--space-2) 0 var(--space-3) !important; }
+.u-m-e3-0 { margin: var(--space-3) 0 !important; }
+.u-m-e3-0-0 { margin: var(--space-3) 0 0 !important; }
+.u-m-e4-0-0 { margin: var(--space-4) 0 0 !important; }
+.u-m-e4-0-e2 { margin: var(--space-4) 0 var(--space-2) !important; }
+.u-m-e8-0-e6 { margin: var(--space-8) 0 var(--space-6) !important; }
+.u-maxw-560 { max-width: 560px !important; }
+.u-maxw-720 { max-width: 720px !important; }
+.u-maxw-none { max-width: none !important; }
+.u-mb-2 { margin-bottom: 2px !important; }
+.u-mb-e2 { margin-bottom: var(--space-2) !important; }
+.u-mb-e3 { margin-bottom: var(--space-3) !important; }
+.u-mb-e4 { margin-bottom: var(--space-4) !important; }
+.u-minw-0 { min-width: 0 !important; }
+.u-minw-160 { min-width: 160px !important; }
+.u-mt-4 { margin-top: 4px !important; }
+.u-mt-e1 { margin-top: var(--space-1) !important; }
+.u-mt-e2 { margin-top: var(--space-2) !important; }
+.u-mt-e3 { margin-top: var(--space-3) !important; }
+.u-mt-e4 { margin-top: var(--space-4) !important; }
+.u-mt-e6 { margin-top: var(--space-6) !important; }
+.u-ombre-ombre-2 { box-shadow: var(--ombre-2) !important; }
+.u-p-0 { padding: 0 !important; }
+.u-p-0-20 { padding: 0 20px !important; }
+.u-p-0-24 { padding: 0 24px !important; }
+.u-p-0-24-16 { padding: 0 24px 16px !important; }
+.u-p-12 { padding: 12px !important; }
+.u-p-12-24-16 { padding: 12px 24px 16px !important; }
+.u-p-16-20 { padding: 16px 20px !important; }
+.u-p-20-24 { padding: 20px 24px !important; }
+.u-p-20-24-24 { padding: 20px 24px 24px !important; }
+.u-p-24-0-0 { padding: 24px 0 0 !important; }
+.u-p-24-0-8 { padding: 24px 0 8px !important; }
+.u-p-e3-e4 { padding: var(--space-3) var(--space-4) !important; }
+.u-p-e4 { padding: var(--space-4) !important; }
+.u-p-e4-e6 { padding: var(--space-4) var(--space-6) !important; }
+.u-p-e4-e6-0 { padding: var(--space-4) var(--space-6) 0 !important; }
+.u-pl-0 { padding-left: 0 !important; }
+.u-pl-14 { padding-left: 14px !important; }
+.u-pos-absolute { position: absolute !important; }
+.u-pr-0 { padding-right: 0 !important; }
+.u-pt-6 { padding-top: 6px !important; }
+.u-pt-e3 { padding-top: var(--space-3) !important; }
+.u-ta-right { text-align: right !important; }
+.u-td-none { text-decoration: none !important; }
+.u-va-4 { vertical-align: 4px !important; }
+.u-w-100pct { width: 100% !important; }
+.u-w-140 { width: 140px !important; }
+.u-w-170 { width: 170px !important; }
+.u-w-190 { width: 190px !important; }
+.u-w-200 { width: 200px !important; }
+.u-w-230 { width: 230px !important; }
+.u-w-340 { width: 340px !important; }
+.u-wrap-wrap { flex-wrap: wrap !important; }
+.u-ws-nowrap { white-space: nowrap !important; }
+.u-z-5 { z-index: 5 !important; }
+
+.u-bg-ciel-600 { background: var(--ciel-600) !important; }
+
+/* Jauges : largeur et position en pourcentage entier, de 0 à 100 (filtre |pct). */
+.u-larg-0 { width: 0% !important; }
+.u-larg-1 { width: 1% !important; }
+.u-larg-2 { width: 2% !important; }
+.u-larg-3 { width: 3% !important; }
+.u-larg-4 { width: 4% !important; }
+.u-larg-5 { width: 5% !important; }
+.u-larg-6 { width: 6% !important; }
+.u-larg-7 { width: 7% !important; }
+.u-larg-8 { width: 8% !important; }
+.u-larg-9 { width: 9% !important; }
+.u-larg-10 { width: 10% !important; }
+.u-larg-11 { width: 11% !important; }
+.u-larg-12 { width: 12% !important; }
+.u-larg-13 { width: 13% !important; }
+.u-larg-14 { width: 14% !important; }
+.u-larg-15 { width: 15% !important; }
+.u-larg-16 { width: 16% !important; }
+.u-larg-17 { width: 17% !important; }
+.u-larg-18 { width: 18% !important; }
+.u-larg-19 { width: 19% !important; }
+.u-larg-20 { width: 20% !important; }
+.u-larg-21 { width: 21% !important; }
+.u-larg-22 { width: 22% !important; }
+.u-larg-23 { width: 23% !important; }
+.u-larg-24 { width: 24% !important; }
+.u-larg-25 { width: 25% !important; }
+.u-larg-26 { width: 26% !important; }
+.u-larg-27 { width: 27% !important; }
+.u-larg-28 { width: 28% !important; }
+.u-larg-29 { width: 29% !important; }
+.u-larg-30 { width: 30% !important; }
+.u-larg-31 { width: 31% !important; }
+.u-larg-32 { width: 32% !important; }
+.u-larg-33 { width: 33% !important; }
+.u-larg-34 { width: 34% !important; }
+.u-larg-35 { width: 35% !important; }
+.u-larg-36 { width: 36% !important; }
+.u-larg-37 { width: 37% !important; }
+.u-larg-38 { width: 38% !important; }
+.u-larg-39 { width: 39% !important; }
+.u-larg-40 { width: 40% !important; }
+.u-larg-41 { width: 41% !important; }
+.u-larg-42 { width: 42% !important; }
+.u-larg-43 { width: 43% !important; }
+.u-larg-44 { width: 44% !important; }
+.u-larg-45 { width: 45% !important; }
+.u-larg-46 { width: 46% !important; }
+.u-larg-47 { width: 47% !important; }
+.u-larg-48 { width: 48% !important; }
+.u-larg-49 { width: 49% !important; }
+.u-larg-50 { width: 50% !important; }
+.u-larg-51 { width: 51% !important; }
+.u-larg-52 { width: 52% !important; }
+.u-larg-53 { width: 53% !important; }
+.u-larg-54 { width: 54% !important; }
+.u-larg-55 { width: 55% !important; }
+.u-larg-56 { width: 56% !important; }
+.u-larg-57 { width: 57% !important; }
+.u-larg-58 { width: 58% !important; }
+.u-larg-59 { width: 59% !important; }
+.u-larg-60 { width: 60% !important; }
+.u-larg-61 { width: 61% !important; }
+.u-larg-62 { width: 62% !important; }
+.u-larg-63 { width: 63% !important; }
+.u-larg-64 { width: 64% !important; }
+.u-larg-65 { width: 65% !important; }
+.u-larg-66 { width: 66% !important; }
+.u-larg-67 { width: 67% !important; }
+.u-larg-68 { width: 68% !important; }
+.u-larg-69 { width: 69% !important; }
+.u-larg-70 { width: 70% !important; }
+.u-larg-71 { width: 71% !important; }
+.u-larg-72 { width: 72% !important; }
+.u-larg-73 { width: 73% !important; }
+.u-larg-74 { width: 74% !important; }
+.u-larg-75 { width: 75% !important; }
+.u-larg-76 { width: 76% !important; }
+.u-larg-77 { width: 77% !important; }
+.u-larg-78 { width: 78% !important; }
+.u-larg-79 { width: 79% !important; }
+.u-larg-80 { width: 80% !important; }
+.u-larg-81 { width: 81% !important; }
+.u-larg-82 { width: 82% !important; }
+.u-larg-83 { width: 83% !important; }
+.u-larg-84 { width: 84% !important; }
+.u-larg-85 { width: 85% !important; }
+.u-larg-86 { width: 86% !important; }
+.u-larg-87 { width: 87% !important; }
+.u-larg-88 { width: 88% !important; }
+.u-larg-89 { width: 89% !important; }
+.u-larg-90 { width: 90% !important; }
+.u-larg-91 { width: 91% !important; }
+.u-larg-92 { width: 92% !important; }
+.u-larg-93 { width: 93% !important; }
+.u-larg-94 { width: 94% !important; }
+.u-larg-95 { width: 95% !important; }
+.u-larg-96 { width: 96% !important; }
+.u-larg-97 { width: 97% !important; }
+.u-larg-98 { width: 98% !important; }
+.u-larg-99 { width: 99% !important; }
+.u-larg-100 { width: 100% !important; }
+.u-gauche-0 { left: 0% !important; }
+.u-gauche-1 { left: 1% !important; }
+.u-gauche-2 { left: 2% !important; }
+.u-gauche-3 { left: 3% !important; }
+.u-gauche-4 { left: 4% !important; }
+.u-gauche-5 { left: 5% !important; }
+.u-gauche-6 { left: 6% !important; }
+.u-gauche-7 { left: 7% !important; }
+.u-gauche-8 { left: 8% !important; }
+.u-gauche-9 { left: 9% !important; }
+.u-gauche-10 { left: 10% !important; }
+.u-gauche-11 { left: 11% !important; }
+.u-gauche-12 { left: 12% !important; }
+.u-gauche-13 { left: 13% !important; }
+.u-gauche-14 { left: 14% !important; }
+.u-gauche-15 { left: 15% !important; }
+.u-gauche-16 { left: 16% !important; }
+.u-gauche-17 { left: 17% !important; }
+.u-gauche-18 { left: 18% !important; }
+.u-gauche-19 { left: 19% !important; }
+.u-gauche-20 { left: 20% !important; }
+.u-gauche-21 { left: 21% !important; }
+.u-gauche-22 { left: 22% !important; }
+.u-gauche-23 { left: 23% !important; }
+.u-gauche-24 { left: 24% !important; }
+.u-gauche-25 { left: 25% !important; }
+.u-gauche-26 { left: 26% !important; }
+.u-gauche-27 { left: 27% !important; }
+.u-gauche-28 { left: 28% !important; }
+.u-gauche-29 { left: 29% !important; }
+.u-gauche-30 { left: 30% !important; }
+.u-gauche-31 { left: 31% !important; }
+.u-gauche-32 { left: 32% !important; }
+.u-gauche-33 { left: 33% !important; }
+.u-gauche-34 { left: 34% !important; }
+.u-gauche-35 { left: 35% !important; }
+.u-gauche-36 { left: 36% !important; }
+.u-gauche-37 { left: 37% !important; }
+.u-gauche-38 { left: 38% !important; }
+.u-gauche-39 { left: 39% !important; }
+.u-gauche-40 { left: 40% !important; }
+.u-gauche-41 { left: 41% !important; }
+.u-gauche-42 { left: 42% !important; }
+.u-gauche-43 { left: 43% !important; }
+.u-gauche-44 { left: 44% !important; }
+.u-gauche-45 { left: 45% !important; }
+.u-gauche-46 { left: 46% !important; }
+.u-gauche-47 { left: 47% !important; }
+.u-gauche-48 { left: 48% !important; }
+.u-gauche-49 { left: 49% !important; }
+.u-gauche-50 { left: 50% !important; }
+.u-gauche-51 { left: 51% !important; }
+.u-gauche-52 { left: 52% !important; }
+.u-gauche-53 { left: 53% !important; }
+.u-gauche-54 { left: 54% !important; }
+.u-gauche-55 { left: 55% !important; }
+.u-gauche-56 { left: 56% !important; }
+.u-gauche-57 { left: 57% !important; }
+.u-gauche-58 { left: 58% !important; }
+.u-gauche-59 { left: 59% !important; }
+.u-gauche-60 { left: 60% !important; }
+.u-gauche-61 { left: 61% !important; }
+.u-gauche-62 { left: 62% !important; }
+.u-gauche-63 { left: 63% !important; }
+.u-gauche-64 { left: 64% !important; }
+.u-gauche-65 { left: 65% !important; }
+.u-gauche-66 { left: 66% !important; }
+.u-gauche-67 { left: 67% !important; }
+.u-gauche-68 { left: 68% !important; }
+.u-gauche-69 { left: 69% !important; }
+.u-gauche-70 { left: 70% !important; }
+.u-gauche-71 { left: 71% !important; }
+.u-gauche-72 { left: 72% !important; }
+.u-gauche-73 { left: 73% !important; }
+.u-gauche-74 { left: 74% !important; }
+.u-gauche-75 { left: 75% !important; }
+.u-gauche-76 { left: 76% !important; }
+.u-gauche-77 { left: 77% !important; }
+.u-gauche-78 { left: 78% !important; }
+.u-gauche-79 { left: 79% !important; }
+.u-gauche-80 { left: 80% !important; }
+.u-gauche-81 { left: 81% !important; }
+.u-gauche-82 { left: 82% !important; }
+.u-gauche-83 { left: 83% !important; }
+.u-gauche-84 { left: 84% !important; }
+.u-gauche-85 { left: 85% !important; }
+.u-gauche-86 { left: 86% !important; }
+.u-gauche-87 { left: 87% !important; }
+.u-gauche-88 { left: 88% !important; }
+.u-gauche-89 { left: 89% !important; }
+.u-gauche-90 { left: 90% !important; }
+.u-gauche-91 { left: 91% !important; }
+.u-gauche-92 { left: 92% !important; }
+.u-gauche-93 { left: 93% !important; }
+.u-gauche-94 { left: 94% !important; }
+.u-gauche-95 { left: 95% !important; }
+.u-gauche-96 { left: 96% !important; }
+.u-gauche-97 { left: 97% !important; }
+.u-gauche-98 { left: 98% !important; }
+.u-gauche-99 { left: 99% !important; }
+.u-gauche-100 { left: 100% !important; }
+
+/* Un élément masqué (attribut hidden, posé par les scripts) le reste, même avec une classe d'affichage
+   ci-dessus : même priorité, mais déclaré après. L'attribut style d'autrefois ne l'emportait pas non plus. */
+[hidden] { display: none !important; }

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Portail client — catalogue</title>
+<link rel="stylesheet" href="../../design/tokens.css">
+<link rel="stylesheet" href="../../design/aykan.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#2176b0}a:hover{color:#1a5c8c}
+.l3-nw{white-space:nowrap}
+.l3-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.l3-petit{font:400 14px/20px var(--font-sans);color:#5b6b78}
+.l3p-tete{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#ffffff;border-bottom:1px solid #dce6ee}
+.l3p-marque{display:flex;flex-direction:column;gap:4px}
+.l3p-marque b{font:700 18px/22px var(--font-sans);letter-spacing:.08em;color:#152733}
+.l3p-marque i{width:32px;height:3px;border-radius:2px;background:var(--metal-or)}
+.l3p-compte{display:flex;align-items:center;gap:8px;font:600 14px/20px var(--font-sans);color:#152733;text-decoration:none}
+.l3p-compte .ak-avatar{width:32px;height:32px;font-size:12px}
+.l3p-titre{margin:0;font:700 22px/28px var(--font-sans);color:#152733}
+.l3p-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.l3p-produit{display:flex;flex-direction:column;gap:12px;padding:14px}
+.l3p-produit--choisi{border-color:#2176b0;box-shadow:inset 0 0 0 1px #2176b0}
+.l3p-haut{display:flex;gap:14px;align-items:flex-start}
+.l3p-picto{flex:none;width:72px;height:72px;border-radius:10px;background:#f0f7fc;display:grid;place-items:center;color:#2176b0}
+.l3p-picto svg{width:56px;height:42px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.l3p-nom{margin:0;font:600 16px/22px var(--font-sans);color:#152733}
+.l3p-prix{margin:6px 0 0;font:700 16px/22px var(--font-sans);color:#152733}
+.l3p-prix span{font-weight:400;color:#5b6b78}
+.l3p-palier{margin:0;font:500 13px/18px var(--font-sans);color:#1c6b46}
+.l3p-dispo{display:inline-flex;align-items:center;gap:6px;font:500 13px/18px var(--font-sans);color:#1c6b46}
+.l3p-dispo::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.l3p-dispo--limite{color:#8a6406}
+.l3p-bas{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid #dce6ee}
+.l3p-qte{display:inline-flex;align-items:center;border:1px solid #7a8a97;border-radius:6px;background:#ffffff}
+.l3p-qte button{width:44px;height:44px;border:0;background:transparent;color:#2176b0;display:grid;place-items:center;cursor:pointer}
+.l3p-qte input{width:64px;height:44px;border:0;border-left:1px solid #dce6ee;border-right:1px solid #dce6ee;text-align:center;font:600 16px/24px var(--font-sans);font-variant-numeric:tabular-nums;color:#152733}
+.l3p-nav-compte{position:absolute;top:8px;left:calc(50% + 4px);min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#2176b0;color:#ffffff;font:700 12px/18px var(--font-sans);text-align:center}
+</style>
+</helmet>
+<div class="ak" style="min-height: 1540px; display: flex; flex-direction: column; background: #f7fafd">
+  <header class="l3p-tete">
+    <div class="l3p-marque"><b>AYKAN</b><i></i></div>
+    <a class="l3p-compte" href="#"><span class="ak-avatar">KB</span>Kouadio Bâtiment</a>
+  </header>
+  <main style="flex: 1; width: 100%; max-width: 1000px; margin: 0 auto; box-sizing: border-box; padding: 20px 16px 24px; display: flex; flex-direction: column; gap: 16px">
+    <div>
+      <h1 class="l3p-titre">Bonjour M. Kouadio</h1>
+      <p class="l3-petit" style="margin: 4px 0 0">Prix en FCFA. Les prix par quantité s'appliquent tout seuls à votre commande.</p>
+    </div>
+    <div class="ak-recherche" style="max-width: none">
+      <svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.3-4.3"></path></svg>
+      <input class="ak-input" aria-label="Rechercher un produit" placeholder="Rechercher un produit" style="height: 48px; background-color: #ffffff">
+    </div>
+    <div class="ak-segment" role="group" aria-label="Catégorie" style="display: flex">
+      <button aria-pressed="true" style="flex: 1; height: 40px">Tout <span class="ak-num" style="color: #5b6b78">5</span></button>
+      <button aria-pressed="false" style="flex: 1; height: 40px">Briques <span class="ak-num">3</span></button>
+      <button aria-pressed="false" style="flex: 1; height: 40px">Pavés <span class="ak-num">2</span></button>
+    </div>
+
+    <div class="l3p-grille">
+      <article class="ak-carte l3p-produit">
+        <div class="l3p-haut">
+          <span class="l3p-picto"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M8 18 16 10h40l-8 8z"></path><path d="M48 18l8-8v20l-8 8"></path><rect x="8" y="18" width="40" height="20" rx="1"></rect><rect x="13" y="22.5" width="8" height="11" rx="1"></rect><rect x="24" y="22.5" width="8" height="11" rx="1"></rect><rect x="35" y="22.5" width="8" height="11" rx="1"></rect></svg></span>
+          <div style="flex: 1; min-width: 0">
+            <h2 class="l3p-nom">Brique creuse de 15</h2>
+            <span class="l3-petit"><span class="ak-code" style="font-weight: 500">BR-15</span> · 1 250 par palette</span>
+            <p class="l3p-prix">300&nbsp;FCFA <span>la pièce</span></p>
+            <p class="l3p-palier">275&nbsp;FCFA dès 5 000&nbsp;pièces</p>
+          </div>
+        </div>
+        <div class="l3p-bas"><span class="l3p-dispo">Disponible</span><a class="ak-btn ak-btn--secondaire" href="#" style="height: 44px"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Ajouter</a></div>
+      </article>
+
+      <article class="ak-carte l3p-produit l3p-produit--choisi">
+        <div class="l3p-haut">
+          <span class="l3p-picto"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M8 16 16 8h40l-8 8z"></path><path d="M48 16l8-8v24l-8 8"></path><rect x="8" y="16" width="40" height="24" rx="1"></rect><rect x="13" y="21" width="8" height="14" rx="1"></rect><rect x="24" y="21" width="8" height="14" rx="1"></rect><rect x="35" y="21" width="8" height="14" rx="1"></rect></svg></span>
+          <div style="flex: 1; min-width: 0">
+            <h2 class="l3p-nom">Brique creuse de 20</h2>
+            <span class="l3-petit"><span class="ak-code" style="font-weight: 500">BR-20</span> · 1 000 par palette</span>
+            <p class="l3p-prix">400&nbsp;FCFA <span>la pièce</span></p>
+            <p class="l3p-palier">375&nbsp;FCFA dès 5 000&nbsp;pièces</p>
+          </div>
+        </div>
+        <div class="l3p-bas"><span class="l3p-dispo">Disponible</span><div class="l3p-qte" role="group" aria-label="Quantité de briques creuses de 20"><button type="button" aria-label="Retirer 100&nbsp;pièces"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></button><input aria-label="Nombre de pièces" value="600"><button type="button" aria-label="Ajouter 100&nbsp;pièces"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></div></div>
+      </article>
+
+      <article class="ak-carte l3p-produit l3p-produit--choisi">
+        <div class="l3p-haut">
+          <span class="l3p-picto"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M8 18 16 10h40l-8 8z"></path><path d="M48 18l8-8v20l-8 8"></path><rect x="8" y="18" width="40" height="20" rx="1"></rect><path d="M12 28h12M28 28h16"></path></svg></span>
+          <div style="flex: 1; min-width: 0">
+            <h2 class="l3p-nom">Brique pleine</h2>
+            <span class="l3-petit"><span class="ak-code" style="font-weight: 500">BR-PL</span> · 500 par palette</span>
+            <p class="l3p-prix">450&nbsp;FCFA <span>la pièce</span></p>
+            <p class="l3p-palier">425&nbsp;FCFA dès 5 000&nbsp;pièces</p>
+          </div>
+        </div>
+        <div class="l3p-bas"><span class="l3p-dispo l3p-dispo--limite">Quantité limitée</span><div class="l3p-qte" role="group" aria-label="Quantité de briques pleines"><button type="button" aria-label="Retirer 100&nbsp;pièces"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></button><input aria-label="Nombre de pièces" value="400"><button type="button" aria-label="Ajouter 100&nbsp;pièces"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></div></div>
+      </article>
+
+      <article class="ak-carte l3p-produit">
+        <div class="l3p-haut">
+          <span class="l3p-picto"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M16 8h32v9h-8v14h8v9H16v-9h8V17h-8z"></path></svg></span>
+          <div style="flex: 1; min-width: 0">
+            <h2 class="l3p-nom">Pavé autobloquant</h2>
+            <span class="l3-petit"><span class="ak-code" style="font-weight: 500">PV-AB</span> · 12&nbsp;m² par palette</span>
+            <p class="l3p-prix">6 500&nbsp;FCFA <span>le m²</span></p>
+            <p class="l3p-palier">6 250&nbsp;FCFA dès 100&nbsp;m²</p>
+          </div>
+        </div>
+        <div class="l3p-bas"><span class="l3p-dispo">Disponible</span><a class="ak-btn ak-btn--secondaire" href="#" style="height: 44px"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Ajouter</a></div>
+      </article>
+
+      <article class="ak-carte l3p-produit">
+        <div class="l3p-haut">
+          <span class="l3p-picto"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M14 24l9-15h18l9 15-9 15H23z"></path></svg></span>
+          <div style="flex: 1; min-width: 0">
+            <h2 class="l3p-nom">Pavé hexagonal</h2>
+            <span class="l3-petit"><span class="ak-code" style="font-weight: 500">PV-HX</span> · 10&nbsp;m² par palette</span>
+            <p class="l3p-prix">7 000&nbsp;FCFA <span>le m²</span></p>
+            <p class="l3p-palier">6 750&nbsp;FCFA dès 100&nbsp;m²</p>
+          </div>
+        </div>
+        <div class="l3p-bas"><span class="l3p-dispo">Disponible</span><a class="ak-btn ak-btn--secondaire" href="#" style="height: 44px"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Ajouter</a></div>
+      </article>
+    </div>
+
+    <p class="l3-petit" style="margin: 0">« Quantité limitée »&nbsp;: le stock est bas. Pour un gros volume, demandez un devis à Marie Kouassi, votre commerciale.</p>
+  </main>
+
+  <div style="position: sticky; bottom: 64px; padding: 12px 16px; background: #ffffff; border-top: 1px solid #dce6ee; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+    <div><b class="ak-num" style="font: 700 18px/24px var(--font-sans)">420 000&nbsp;FCFA</b><br><span class="l3-petit">2 produits · 1 000&nbsp;pièces</span></div>
+    <a class="ak-btn ak-btn--primaire" href="Portail-Commande.html" style="height: 48px; padding: 0 20px">Voir ma commande</a>
+  </div>
+  <nav class="ak-barre-bas" aria-label="Navigation client" style="position: sticky; bottom: 0">
+    <a href="Portail-Catalogue.html" aria-current="page"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></svg>Catalogue</a>
+    <a href="Portail-Commande.html"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 10.5h10.8L21 7.5H7"></path><circle cx="9.5" cy="19" r="1.5"></circle><circle cx="17" cy="19" r="1.5"></circle></svg>Ma commande<span class="l3p-nav-compte" aria-label="2 produits">2</span></a>
+    <a href="Portail-Suivi.html"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h11v9.5H3z"></path><path d="M14 9.5h4l3 3.5v3h-7"></path><circle cx="7" cy="17.5" r="1.75"></circle><circle cx="17" cy="17.5" r="1.75"></circle></svg>Suivi</a>
+    <a href="Portail-Factures.html"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg>Factures</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1540}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

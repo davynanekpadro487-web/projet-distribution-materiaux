@@ -1,0 +1,21 @@
+{% if champ.widget_type == "radioselect" %}
+<fieldset class="ak-champ{% if champ.errors %} ak-champ--erreur{% endif %} u-m-0 u-p-0 u-b-0"{% if champ.help_text %} aria-describedby="{{ champ.auto_id }}-aide"{% endif %}>
+  <legend class="ak-champ__libelle u-p-0 u-mb-2">{{ champ.label }}{% if champ.field.required %}<span class="ak-requis" aria-hidden="true">*</span>{% endif %}</legend>
+  <div class="ak-pile u-gap-e1-e6">{% for option in champ %}<label class="ak-case" for="{{ option.id_for_label }}">{{ option.tag }} {{ option.choice_label }}</label>{% endfor %}</div>
+  {% if champ.help_text %}<span class="ak-champ__aide" id="{{ champ.auto_id }}-aide">{{ champ.help_text }}</span>{% endif %}
+  {% if champ.errors %}<span class="ak-champ__erreur" id="{{ champ.auto_id }}-erreur">{{ champ.errors|join:" " }}</span>{% endif %}
+</fieldset>
+{% elif champ.widget_type == "checkbox" %}
+<div class="ak-champ{% if champ.errors %} ak-champ--erreur{% endif %}">
+  <label class="ak-interrupteur" for="{{ champ.id_for_label }}">{{ champ }} {{ champ.label }}</label>
+  {% if champ.help_text %}<span class="ak-champ__aide" id="{{ champ.auto_id }}-aide">{{ champ.help_text }}</span>{% endif %}
+  {% if champ.errors %}<span class="ak-champ__erreur" id="{{ champ.auto_id }}-erreur">{{ champ.errors|join:" " }}</span>{% endif %}
+</div>
+{% else %}
+<div class="ak-champ{% if champ.errors %} ak-champ--erreur{% endif %}">
+  <label class="ak-champ__libelle" for="{{ champ.id_for_label }}">{{ champ.label }}{% if champ.field.required %}<span class="ak-requis" aria-hidden="true">*</span>{% endif %}</label>
+  {% if unite %}<div class="ak-saisie">{{ champ }}<span class="ak-saisie__unite">{{ unite }}</span></div>{% else %}{{ champ }}{% endif %}
+  {% if champ.help_text %}<span class="ak-champ__aide" id="{{ champ.auto_id }}-aide">{{ champ.help_text }}</span>{% endif %}
+  {% if champ.errors %}<span class="ak-champ__erreur" id="{{ champ.auto_id }}-erreur"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5"></path><path d="M12 16v.01"></path></svg>{{ champ.errors|join:" " }}</span>{% endif %}
+</div>
+{% endif %}

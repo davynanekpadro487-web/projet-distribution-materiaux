@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Tableau de bord du gérant</title>
+<link rel="stylesheet" href="../../design/tokens.css">
+<link rel="stylesheet" href="../../design/aykan.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#2176b0}a:hover{color:#1a5c8c}
+</style>
+</helmet>
+<div class="ak" style="display: flex; flex-wrap: wrap; min-height: 1440px; background: #f7fafd">
+  <nav class="ak-lateral" aria-label="Navigation principale" style="flex: 1 1 248px; box-sizing: border-box">
+    <div class="ak-marque"><span class="ak-marque__nom">AYKAN</span><span class="ak-marque__filet"></span><span class="ak-marque__sous">Espace gérant</span></div>
+    <div>
+      <p class="ak-menu__titre">Pilotage</p>
+      <ul class="ak-menu">
+        <li><a href="Tableau-de-bord.html" aria-current="page"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"></rect></svg>Tableau de bord</a></li>
+        <li><a href="Commande-CMD-0014.html"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.5-3 7.8-7 9.5-4-1.7-7-5-7-9.5V6z"></path><path d="M8.8 12.2l2.2 2.2 4.2-4.4"></path></svg>Accords de crédit<span class="ak-menu__compte">1</span></a></li>
+        <li><a href="#"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"></path></svg>Rapports</a></li>
+        <li><a href="#"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Journal des actions</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ak-menu__titre">Activité</p>
+      <ul class="ak-menu">
+        <li><a href="Commandes.html"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16.5" rx="2"></rect><path d="M9 3h6v3H9z"></path><path d="M9 11h6M9 15h4"></path></svg>Commandes</a></li>
+        <li><a href="#"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"></path><path d="M3.5 7.5 12 12l8.5-4.5"></path><path d="M12 12v9"></path></svg>Stock</a></li>
+        <li><a href="#"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h11v9.5H3z"></path><path d="M14 9.5h4l3 3.5v3h-7"></path><circle cx="7" cy="17.5" r="1.75"></circle><circle cx="17" cy="17.5" r="1.75"></circle></svg>Livraisons</a></li>
+        <li><a href="#"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5.5"></circle><path d="M15.5 9.3a5.5 5.5 0 1 1-6.2 6.2"></path></svg>Créances<span class="ak-menu__compte">3</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <header class="ak-entete" style="flex-wrap: wrap; height: auto; min-height: 64px; padding: 12px 32px">
+      <div class="ak-recherche">
+        <svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.3-4.3"></path></svg>
+        <input class="ak-input" aria-label="Rechercher" placeholder="Commande, client, produit, plaque…">
+        <kbd class="ak-raccourci">Ctrl K</kbd>
+      </div>
+      <div class="ak-utilisateur"><span class="ak-avatar">SA</span><span>Serge Aka<br><span style="color: #5b6b78">Gérant</span></span></div>
+    </header>
+    <main style="width: 100%; max-width: 1200px; box-sizing: border-box; padding: 32px; display: flex; flex-direction: column; gap: 28px">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div>
+          <h1 class="display" style="margin: 0; color: #152733">Tableau de bord</h1>
+          <p style="margin: 4px 0 0; font: 400 14px/20px var(--font-sans); color: #5b6b78">Jeudi 5 novembre 2026 · mis à jour à 10:42</p>
+        </div>
+        <div class="ak-segment" role="group" aria-label="Période"><button aria-pressed="true">Aujourd'hui</button><button aria-pressed="false">Semaine</button><button aria-pressed="false">Mois</button></div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px">
+        <div class="ak-carte ak-kpi">
+          <span class="ak-kpi__libelle">Ventes du jour</span>
+          <span class="ak-kpi__valeur">1 284 500<span class="ak-kpi__unite">FCFA</span></span>
+          <span class="ak-tendance ak-tendance--hausse"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg>+12 %<span>vs hier</span></span>
+        </div>
+        <a class="ak-carte ak-kpi" href="Commandes.html" style="text-decoration: none; color: inherit">
+          <span class="ak-kpi__libelle">Commandes en cours</span>
+          <span class="ak-kpi__valeur">6</span>
+          <span class="ak-tendance" style="color: #8a6406">3 à valider<span>· 1 accord requis</span></span>
+        </a>
+        <div class="ak-carte ak-carte--surveiller ak-kpi">
+          <span class="ak-surveiller">À surveiller</span>
+          <span class="ak-kpi__libelle">Créances échues</span>
+          <span class="ak-kpi__valeur">2 450 000<span class="ak-kpi__unite">FCFA</span></span>
+          <span class="ak-tendance ak-tendance--baisse"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg>+450 000<span>depuis lundi · 3 sociétés</span></span>
+        </div>
+        <div class="ak-carte ak-kpi">
+          <span class="ak-kpi__libelle">Casse du mois</span>
+          <span class="ak-kpi__valeur">0,9<span class="ak-kpi__unite">% · 175 pièces</span></span>
+          <span class="ak-tendance ak-tendance--hausse"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10"></path><path d="M17 9v8H9"></path></svg>−0,4 pt<span>vs octobre</span></span>
+        </div>
+      </div>
+
+      <section style="display: flex; flex-direction: column; gap: 12px" aria-labelledby="a-traiter">
+        <h2 id="a-traiter" class="titre" style="margin: 0; color: #152733">À traiter <span class="ak-badge ak-badge--attente" style="vertical-align: 4px">3</span></h2>
+        <div class="ak-alerte ak-alerte--danger" role="alert">
+          <svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9 9l6 6M15 9l-6 6"></path></svg>
+          <div class="ak-alerte__corps"><p class="ak-alerte__titre">Écart d'encaissement</p><p class="ak-alerte__texte">Koné Ibrahim a déclaré 450 000 FCFA pour <span class="ak-code" style="font-weight: 500">CMD-0009</span> ; 400 000 FCFA ont été remis hier.</p></div>
+          <a class="ak-btn ak-btn--discret" href="#">Examiner</a>
+        </div>
+        <div class="ak-alerte ak-alerte--attention" role="status">
+          <svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.5-3 7.8-7 9.5-4-1.7-7-5-7-9.5V6z"></path><path d="M12 9v4"></path><path d="M12 15.9v.1"></path></svg>
+          <div class="ak-alerte__corps"><p class="ak-alerte__titre">Accord de crédit demandé</p><p class="ak-alerte__texte"><span class="ak-code" style="font-weight: 500">CMD-0014</span> porte l'encours d'Ébène Construction à 2 600 000 FCFA, plafond 2 000 000 FCFA.</p></div>
+          <a class="ak-btn ak-btn--discret" href="Commande-CMD-0014.html">Décider</a>
+        </div>
+        <div class="ak-alerte ak-alerte--attention" role="status">
+          <svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8 2.8 19.5h18.4z"></path><path d="M12 10v4"></path><path d="M12 16.9v.1"></path></svg>
+          <div class="ak-alerte__corps"><p class="ak-alerte__titre">Stock minimal atteint</p><p class="ak-alerte__texte">Brique pleine : 1 850 pièces disponibles, seuil 2 000.</p></div>
+          <a class="ak-btn ak-btn--discret" href="#">Voir le stock</a>
+        </div>
+      </section>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+        <div style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+          <section class="ak-carte" style="padding: 24px 0 8px">
+            <div class="ak-carte__tete" style="padding: 0 24px"><h2 class="ak-carte__titre">Dernières commandes</h2><a href="Commandes.html" style="font: 600 14px/20px var(--font-sans)">Toutes les commandes</a></div>
+            <div style="overflow-x: auto">
+              <table class="ak-tableau">
+                <thead><tr><th>N°</th><th>Client</th><th class="ak-droite">Montant (FCFA)</th><th>Statut</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="ak-code">CMD-0016</span></td><td>Kouadio Bâtiment</td><td class="ak-droite">420 000</td><td><span class="ak-badge ak-badge--attente">En attente</span></td></tr>
+                  <tr><td><span class="ak-code">CMD-0015</span></td><td>M. Yao Konan <span class="ak-sec">· particulier</span></td><td class="ak-droite">96 000</td><td><span class="ak-badge ak-badge--attente">En attente</span></td></tr>
+                  <tr><td><a class="ak-code" href="Commande-CMD-0014.html">CMD-0014</a></td><td>Ébène Construction</td><td class="ak-droite">1 950 000</td><td><span class="ak-badge ak-badge--attente">En attente</span></td></tr>
+                  <tr><td><span class="ak-code">CMD-0013</span></td><td>Mme Aya Koffi <span class="ak-sec">· particulier</span></td><td class="ak-droite">202 500</td><td><span class="ak-badge ak-badge--validee">Validée</span></td></tr>
+                  <tr><td><span class="ak-code">CMD-0012</span></td><td>Groupe Lagune BTP</td><td class="ak-droite">750 000</td><td><span class="ak-badge ak-badge--livraison">En livraison</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section class="ak-carte" style="padding: 24px 0 8px">
+            <div class="ak-carte__tete" style="padding: 0 24px"><h2 class="ak-carte__titre">Créances à relancer</h2><a href="#" style="font: 600 14px/20px var(--font-sans)">Toutes les créances</a></div>
+            <div style="overflow-x: auto">
+              <table class="ak-tableau">
+                <thead><tr><th>Société</th><th class="ak-droite">Montant dû (FCFA)</th><th>Échéance</th><th>Retard</th></tr></thead>
+                <tbody>
+                  <tr><td>Promotion Riviera Sud</td><td class="ak-droite">1 300 000</td><td class="ak-sec ak-num">12/10</td><td><span class="ak-badge ak-badge--retard-fort">24 jours</span></td></tr>
+                  <tr><td>Kouadio Bâtiment</td><td class="ak-droite">750 000</td><td class="ak-sec ak-num">20/10</td><td><span class="ak-badge ak-badge--retard-fort">16 jours</span></td></tr>
+                  <tr><td>Groupe Lagune BTP</td><td class="ak-droite">400 000</td><td class="ak-sec ak-num">28/10</td><td><span class="ak-badge ak-badge--retard">8 jours</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <section class="ak-carte" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+          <div class="ak-carte__tete" style="margin: 0"><h2 class="ak-carte__titre">Stock disponible</h2><a href="#" style="font: 600 14px/20px var(--font-sans)">Détail</a></div>
+          <div class="ak-jauge" role="img" aria-label="BR-15 : 5 380 pièces disponibles, seuil 5 000">
+            <div style="display: flex; justify-content: space-between; gap: 8px; font: 600 14px/20px var(--font-sans)"><span>Brique creuse de 15</span><span class="ak-num">5 380</span></div>
+            <div class="ak-jauge__barre"><div class="ak-jauge__piste"><span class="ak-jauge__dispo" style="width: 53.8%"></span></div><span class="ak-jauge__seuil" style="left: 50%"></span></div>
+          </div>
+          <div class="ak-jauge" role="img" aria-label="BR-20 : 5 600 pièces disponibles, 800 réservées, seuil 5 000">
+            <div style="display: flex; justify-content: space-between; gap: 8px; font: 600 14px/20px var(--font-sans)"><span>Brique creuse de 20</span><span class="ak-num">5 600</span></div>
+            <div class="ak-jauge__barre"><div class="ak-jauge__piste"><span class="ak-jauge__dispo" style="width: 56%"></span><span class="ak-jauge__reserve" style="width: 8%"></span></div><span class="ak-jauge__seuil" style="left: 50%"></span></div>
+          </div>
+          <div class="ak-jauge ak-jauge--critique" role="img" aria-label="BR-PL : 1 850 pièces disponibles, 450 réservées, sous le seuil de 2 000">
+            <div style="display: flex; justify-content: space-between; gap: 8px; font: 600 14px/20px var(--font-sans)"><span>Brique pleine</span><span class="ak-num" style="color: #992f2f">1 850 · sous le seuil</span></div>
+            <div class="ak-jauge__barre"><div class="ak-jauge__piste"><span class="ak-jauge__dispo" style="width: 46.3%"></span><span class="ak-jauge__reserve" style="width: 11.2%"></span></div><span class="ak-jauge__seuil" style="left: 50%"></span></div>
+          </div>
+          <div class="ak-jauge" role="img" aria-label="PV-AB : 820 mètres carrés disponibles, seuil 300">
+            <div style="display: flex; justify-content: space-between; gap: 8px; font: 600 14px/20px var(--font-sans)"><span>Pavé autobloquant</span><span class="ak-num">820 m²</span></div>
+            <div class="ak-jauge__barre"><div class="ak-jauge__piste"><span class="ak-jauge__dispo" style="width: 80%"></span></div><span class="ak-jauge__seuil" style="left: 29.3%"></span></div>
+          </div>
+          <div class="ak-jauge" role="img" aria-label="PV-HX : 260 mètres carrés disponibles, seuil 200">
+            <div style="display: flex; justify-content: space-between; gap: 8px; font: 600 14px/20px var(--font-sans)"><span>Pavé hexagonal</span><span class="ak-num">260 m²</span></div>
+            <div class="ak-jauge__barre"><div class="ak-jauge__piste"><span class="ak-jauge__dispo" style="width: 65%"></span></div><span class="ak-jauge__seuil" style="left: 50%"></span></div>
+          </div>
+          <div class="ak-jauge__legende" style="padding-top: 12px; border-top: 1px solid #dce6ee"><span><i class="ak-pastille ak-pastille--dispo"></i>Disponible</span><span><i class="ak-pastille ak-pastille--reserve"></i>Réservé</span><span><i class="ak-pastille ak-pastille--seuil"></i>Seuil</span></div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1440}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Devis DEV-0008 — espace commercial</title>
+<link rel="stylesheet" href="../../design/tokens.css">
+<link rel="stylesheet" href="../../design/aykan.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#2176b0}a:hover{color:#1a5c8c}
+.l3-nw{white-space:nowrap}
+.l3-petit{font:400 14px/20px var(--font-sans);color:#5b6b78}
+.l3-validite{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;background:#dceef9;font:600 13px/16px var(--font-sans);color:#1a5c8c;white-space:nowrap}
+.l3-pastille{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center}
+.l3-ok{background:#dcf2e8;color:#1c6b46}
+.l3-att{background:#fbf1d8;color:#8a6406}
+.l3-ligne{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font:400 14px/20px var(--font-sans)}
+.l3-autre{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-top:1px solid #dce6ee}
+.l3-autre:first-of-type{border-top:0;padding-top:0}
+.l3-barre{color:#5b6b78;text-decoration:line-through}
+</style>
+</helmet>
+<div class="ak" style="display: flex; flex-wrap: wrap; min-height: 1540px; background: #f7fafd">
+  <nav class="ak-lateral" aria-label="Navigation principale" style="flex: 1 1 248px; box-sizing: border-box">
+    <div class="ak-marque"><span class="ak-marque__nom">AYKAN</span><span class="ak-marque__filet"></span><span class="ak-marque__sous">Espace commercial</span></div>
+    <div>
+      <p class="ak-menu__titre">Ventes</p>
+      <ul class="ak-menu">
+        <li><a href="Commandes.html"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16.5" rx="2"></rect><path d="M9 3h6v3H9z"></path><path d="M9 11h6M9 15h4"></path></svg>Commandes<span class="ak-menu__compte">3</span></a></li>
+        <li><a href="Devis-DEV-0008.html" aria-current="page"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6M9 17h6"></path></svg>Devis</a></li>
+        <li><a href="#"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"></path><path d="M18 14.6a6.5 6.5 0 0 1 3.5 5.4"></path></svg>Clients<span class="ak-menu__compte">1</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ak-menu__titre">Opérations</p>
+      <ul class="ak-menu">
+        <li><a href="Planification.html"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h11v9.5H3z"></path><path d="M14 9.5h4l3 3.5v3h-7"></path><circle cx="7" cy="17.5" r="1.75"></circle><circle cx="17" cy="17.5" r="1.75"></circle></svg>Livraisons<span class="ak-menu__compte">2</span></a></li>
+        <li><a href="#"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M3 10h18"></path><path d="M15.5 14.5h2"></path></svg>Encaissements<span class="ak-menu__compte">1</span></a></li>
+        <li><a href="Creances.html"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5.5"></circle><path d="M15.5 9.3a5.5 5.5 0 1 1-6.2 6.2"></path></svg>Créances<span class="ak-menu__compte">3</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <header class="ak-entete" style="flex-wrap: wrap; height: auto; min-height: 64px; padding: 12px 32px">
+      <div class="ak-recherche">
+        <svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.3-4.3"></path></svg>
+        <input class="ak-input" aria-label="Rechercher" placeholder="Commande, client, produit, plaque…">
+        <kbd class="ak-raccourci">Ctrl K</kbd>
+      </div>
+      <div class="ak-utilisateur"><span class="ak-avatar">MK</span><span>Marie Kouassi<br><span style="color: #5b6b78">Commerciale</span></span></div>
+    </header>
+    <main style="width: 100%; max-width: 1200px; box-sizing: border-box; padding: 24px 32px 32px; display: flex; flex-direction: column; gap: 24px">
+      <nav aria-label="Fil d'Ariane" style="font: 500 14px/20px var(--font-sans); color: #5b6b78"><a href="#">Devis</a> / <span class="ak-code" style="color: #152733">DEV-0008</span></nav>
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; margin-top: -12px">
+        <div>
+          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap"><h1 class="display ak-code" style="margin: 0; font-weight: 700; color: #152733">DEV-0008</h1><span class="l3-validite"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>Valable jusqu'au 12/11 · encore 7 jours</span></div>
+          <p style="margin: 6px 0 0; font: 400 14px/20px var(--font-sans); color: #5b6b78">Promotion Riviera Sud · chantier Les Flamboyants, Riviera 3 · émis le mercredi 28 octobre par Marie Kouassi</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px">
+          <a class="ak-btn ak-btn--discret" href="#">Modifier</a>
+          <a class="ak-btn ak-btn--secondaire" href="#"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"></path><path d="m7.5 10.5 4.5 4.5 4.5-4.5"></path><path d="M5 19.5h14"></path></svg>Télécharger le PDF</a>
+        </div>
+      </div>
+
+      <section class="ak-carte" style="padding: 24px 0 0" aria-labelledby="lignes">
+        <div class="ak-carte__tete" style="padding: 0 24px"><h2 id="lignes" class="ak-carte__titre">Lignes du devis</h2><span class="l3-petit">Ordre de calcul : catalogue, palier, remise du client (<span class="l3-nw">RG-21</span>)</span></div>
+        <div style="overflow-x: auto">
+          <table class="ak-tableau">
+            <thead><tr><th>Produit</th><th class="ak-droite">Quantité</th><th class="ak-droite">Prix catalogue</th><th class="ak-droite">Palier</th><th class="ak-droite">Remise 4 %</th><th class="ak-droite">Prix appliqué</th><th class="ak-droite">Montant (FCFA)</th></tr></thead>
+            <tbody>
+              <tr><td><span class="ak-code">BR-20</span><br><span class="ak-sec">Brique creuse de 20</span></td><td class="ak-droite"><b>5 000 pièces</b><br><span class="ak-sec">5 palettes de 1 000</span></td><td class="ak-droite">400</td><td class="ak-droite">375<br><span class="ak-sec">dès 5 000 pièces</span></td><td class="ak-droite">−15</td><td class="ak-droite"><b>360</b></td><td class="ak-droite"><b>1 800 000</b></td></tr>
+              <tr><td><span class="ak-code">PV-AB</span><br><span class="ak-sec">Pavé autobloquant</span></td><td class="ak-droite"><b>150 m²</b><br><span class="ak-sec">13 palettes de 12 m²</span></td><td class="ak-droite">6 500</td><td class="ak-droite">6 250<br><span class="ak-sec">dès 100 m²</span></td><td class="ak-droite">−250</td><td class="ak-droite"><b>6 000</b></td><td class="ak-droite"><b>900 000</b></td></tr>
+              <tr><td><span class="ak-code">BR-PL</span><br><span class="ak-sec">Brique pleine</span></td><td class="ak-droite"><b>1 000 pièces</b><br><span class="ak-sec">2 palettes de 500</span></td><td class="ak-droite">450</td><td class="ak-droite">—<br><span class="ak-sec">non atteint</span></td><td class="ak-droite">−18</td><td class="ak-droite"><b>432</b></td><td class="ak-droite"><b>432 000</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: flex-end; gap: 12px 40px; padding: 16px 24px; border-top: 1px solid #dce6ee; background: #f7fafd; border-radius: 0 0 10px 10px">
+          <div class="l3-ligne" style="flex-direction: column; align-items: flex-end; gap: 0"><span class="l3-petit">Au prix catalogue</span><b class="ak-num l3-barre" style="font-weight: 500">3 425 000</b></div>
+          <div class="l3-ligne" style="flex-direction: column; align-items: flex-end; gap: 0"><span class="l3-petit">Paliers</span><b class="ak-num" style="font-weight: 600; color: #1c6b46">−162 500</b></div>
+          <div class="l3-ligne" style="flex-direction: column; align-items: flex-end; gap: 0"><span class="l3-petit">Remise client 4 %</span><b class="ak-num" style="font-weight: 600; color: #1c6b46">−130 500</b></div>
+          <div style="display: flex; align-items: baseline; gap: 16px; padding-left: 24px; border-left: 1px solid #dce6ee"><span style="font: 500 16px/24px var(--font-sans); color: #5b6b78">Total du devis</span><span class="ak-num" style="font: 700 20px/24px var(--font-sans); color: #152733">3 132 000 FCFA</span></div>
+        </div>
+      </section>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+        <div style="flex: 2 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+          <section class="ak-carte">
+            <h2 class="ak-carte__titre" style="margin-bottom: 16px">Conditions du devis</h2>
+            <dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px 32px; font: 400 16px/24px var(--font-sans)">
+              <div><dt style="font: 500 14px/20px var(--font-sans); color: #5b6b78">Validité</dt><dd style="margin: 2px 0 0">15 jours, jusqu'au jeudi 12 novembre</dd></div>
+              <div><dt style="font: 500 14px/20px var(--font-sans); color: #5b6b78">Prix</dt><dd style="margin: 2px 0 0">Garantis jusqu'à cette date, même si le catalogue change (<span class="l3-nw">RG-20</span>)</dd></div>
+              <div><dt style="font: 500 14px/20px var(--font-sans); color: #5b6b78">Livraison</dt><dd style="margin: 2px 0 0">Sur chantier, Les Flamboyants, Riviera 3</dd></div>
+              <div><dt style="font: 500 14px/20px var(--font-sans); color: #5b6b78">Volume</dt><dd style="margin: 2px 0 0">20 palettes : deux camions ou deux tours</dd></div>
+              <div><dt style="font: 500 14px/20px var(--font-sans); color: #5b6b78">Paiement</dt><dd style="margin: 2px 0 0">Choisi au moment de la commande</dd></div>
+              <div><dt style="font: 500 14px/20px var(--font-sans); color: #5b6b78">Envoi</dt><dd style="margin: 2px 0 0">PDF envoyé à M. Bamba par email le 28/10</dd></div>
+            </dl>
+          </section>
+          <section class="ak-carte">
+            <h2 class="ak-carte__titre" style="margin-bottom: 12px">Historique</h2>
+            <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font: 400 14px/20px var(--font-sans)">
+              <li style="display: flex; gap: 12px"><span class="ak-num" style="color: #5b6b78; width: 92px; flex: none">02/11 15:20</span><span>Appel de M. Bamba : il commandera après le règlement de <span class="ak-code">FAC-0087</span>, promis pour samedi 7 novembre.</span></li>
+              <li style="display: flex; gap: 12px"><span class="ak-num" style="color: #5b6b78; width: 92px; flex: none">28/10 10:32</span><span>PDF envoyé par email à M. Bamba (<span class="l3-nw">F-28</span>)</span></li>
+              <li style="display: flex; gap: 12px"><span class="ak-num" style="color: #5b6b78; width: 92px; flex: none">28/10 10:15</span><span>Devis créé par Marie Kouassi, remise client de 4 % appliquée</span></li>
+            </ul>
+          </section>
+          <section class="ak-carte" aria-labelledby="autres">
+            <h2 id="autres" class="ak-carte__titre" style="margin-bottom: 12px">Autres devis</h2>
+            <div class="l3-autre">
+              <div class="l3-ligne"><span><span class="ak-code">DEV-0009</span> · M. Yao Konan</span><b class="ak-num">96 000</b></div>
+              <span class="l3-petit" style="display: inline-flex; align-items: center; gap: 6px"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true" style="color: #1c6b46"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Transformé en <a class="ak-code" href="Commandes.html">CMD-0015</a> le 05/11</span>
+            </div>
+            <div class="l3-autre">
+              <div class="l3-ligne"><span><span class="ak-code">DEV-0007</span> · Groupe Lagune BTP</span><b class="ak-num">1 250 000</b></div>
+              <span class="l3-petit" style="display: inline-flex; align-items: center; gap: 6px; color: #992f2f"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>Expiré le 25/10</span>
+              <a class="ak-btn ak-btn--secondaire" href="#" style="align-self: flex-start; margin-top: 6px">Rééditer au prix courant</a>
+            </div>
+          </section>
+        </div>
+
+        <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+          <section class="ak-carte" style="display: flex; flex-direction: column; gap: 18px" aria-labelledby="avant">
+            <div>
+              <h2 id="avant" class="ak-carte__titre">Avant de transformer</h2>
+              <p class="l3-petit" style="margin: 2px 0 0">Indications du jour. Les vrais contrôles ont lieu à la validation de la commande.</p>
+            </div>
+            <div style="display: flex; gap: 12px">
+              <span class="l3-pastille l3-ok"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 2.5"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+              <div><p style="margin: 0; font: 600 16px/24px var(--font-sans)">Devis valable</p><p class="l3-petit" style="margin: 0">Encore 7 jours. Ensuite, il faudra le rééditer au prix courant (<span class="l3-nw">RG-20</span>).</p></div>
+            </div>
+            <div style="display: flex; gap: 12px">
+              <span class="l3-pastille l3-att"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 2.5"><path d="M12 7v6"></path><path d="M12 16.5v.5"></path></svg></span>
+              <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+                <p style="margin: 0; font: 600 16px/24px var(--font-sans)">Stock à surveiller</p>
+                <p class="l3-petit" style="margin: 0">Un devis ne réserve rien (<span class="l3-nw">RG-03</span>).</p>
+                <div class="l3-ligne"><span><span class="ak-code">BR-20</span> · 5 000 demandées</span><b class="ak-num" style="color: #8a6406">5 600 dispo.</b></div>
+                <p class="l3-petit" style="margin: -4px 0 0"><span class="ak-code">CMD-0014</span> et <span class="ak-code">CMD-0016</span>, en attente, en demandent déjà 3 600.</p>
+                <div class="l3-ligne"><span><span class="ak-code">PV-AB</span> · 150 m² demandés</span><b class="ak-num">820 m² dispo.</b></div>
+                <div class="l3-ligne"><span><span class="ak-code">BR-PL</span> · 1 000 demandées</span><b class="ak-num">1 850 dispo.</b></div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 12px">
+              <span class="l3-pastille l3-att"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 2.5"><path d="M12 7v6"></path><path d="M12 16.5v.5"></path></svg></span>
+              <div><p style="margin: 0; font: 600 16px/24px var(--font-sans)">En paiement différé, accord requis</p><p class="l3-petit" style="margin: 0">L'encours passerait de 1 568 800 à <b style="color: #152733">4 700 800 FCFA</b>, pour un plafond de 3 000 000 : accord du gérant (<span class="l3-nw">RG-15</span>). Aucun contrôle en paiement à la livraison.</p></div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <a class="ak-btn ak-btn--primaire" href="#" style="height: 48px">Transformer en commande</a>
+              <p class="l3-petit" style="margin: 0; text-align: center">La commande garde les prix du devis.</p>
+            </div>
+          </section>
+
+          <section class="ak-carte">
+            <div class="ak-carte__tete"><h2 class="ak-carte__titre">Client</h2><a href="#" style="font: 600 14px/20px var(--font-sans)">Fiche client</a></div>
+            <p style="margin: 0; font: 600 16px/24px var(--font-sans)">Promotion Riviera Sud</p>
+            <p class="l3-petit" style="margin: 2px 0 12px">Société · promoteur · contact M. Bamba</p>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; font: 400 14px/20px var(--font-sans)">
+              <div><span style="color: #5b6b78">Remise client</span><br><b class="ak-num">4 %</b></div>
+              <div><span style="color: #5b6b78">Plafond</span><br><b class="ak-num">3 000 000 FCFA</b></div>
+              <div style="grid-column: 1 / -1"><span style="color: #5b6b78">Encours</span><br><b class="ak-num">1 568 800 FCFA</b> <span class="ak-badge ak-badge--retard-fort">24 jours de retard</span><br><span style="color: #5b6b78">dont 1 300 000 échus (<span class="ak-code" style="color: #5b6b78">FAC-0087</span>)</span></div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1540}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

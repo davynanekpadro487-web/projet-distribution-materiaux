@@ -1,0 +1,9 @@
+{% extends "page_simple.html" %}
+{% block titre_page %}Page introuvable{% endblock %}
+{% block carte %}
+<div>
+  <h1>Page introuvable</h1>
+  <p class="ak-petit u-m-e2-0-0">Cette adresse ne correspond à aucun écran. Vérifiez le lien ou revenez à votre espace.</p>
+</div>
+<a class="ak-btn ak-btn--primaire ak-connexion__envoi" href="{% url 'accounts:accueil' %}">Revenir à mon espace</a>
+{% endblock %}

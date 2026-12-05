@@ -1,0 +1,28 @@
+{% extends gabarit %}
+{% block titre_page %}{{ ecran.titre }}{% endblock %}
+{% block contenu %}
+{% if gabarit == "base_interne.html" %}
+<div class="ak-coque__titre">
+  <h1 class="display">{{ ecran.titre }}</h1>
+  <p class="ak-petit">{{ aujourdhui|date:"l j F Y"|capfirst }}</p>
+</div>
+{% elif gabarit == "base_portail.html" %}
+<h1>{{ ecran.titre }}</h1>
+{% if user.client and not user.client.compte_valide %}
+<div class="ak-alerte ak-alerte--info" role="status">
+  <svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+  <div class="ak-alerte__corps">
+    <p class="ak-alerte__titre">Votre compte attend sa validation</p>
+    <p class="ak-alerte__texte">Votre commercial le valide avant votre première commande.</p>
+  </div>
+</div>
+{% endif %}
+{% endif %}
+<section class="ak-carte ak-vide" aria-labelledby="vide-titre">
+  <p id="vide-titre" class="ak-vide__titre">Cet écran arrive au Sprint {{ ecran.sprint }}</p>
+  {% if ecran.contenu %}<p class="ak-petit">{{ ecran.contenu }}</p>{% endif %}
+</section>
+{% if cle == "profil-chauffeur" or cle == "portail-compte" %}
+<form method="post" action="{% url 'accounts:deconnexion' %}">{% csrf_token %}<button class="ak-btn ak-btn--secondaire ak-btn--terrain" type="submit">Se déconnecter</button></form>
+{% endif %}
+{% endblock %}

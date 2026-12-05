@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block corps %}
+<a class="ak-lien-evitement" href="#contenu">Aller au contenu</a>
+<div class="ak-coque{% if menu.barre_bas %} ak-coque--barre-bas{% endif %}">
+  <nav class="ak-lateral" aria-label="Navigation principale">
+    <div class="ak-marque"><span class="ak-marque__nom">AYKAN</span><span class="ak-marque__filet"></span><span class="ak-marque__sous">{{ menu.sous_titre }}</span></div>
+    {% for section in menu.sections %}
+    <div>
+      <p class="ak-menu__titre">{{ section.titre }}</p>
+      <ul class="ak-menu">
+        {% for entree in section.entrees %}<li><a href="{{ entree.url }}"{% if entree.actif %} aria-current="page"{% endif %}>{% include "_icone.html" with icone=entree.icone %}{{ entree.libelle }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </nav>
+  <div class="ak-coque__droite">
+    <header class="ak-entete">
+      <form class="ak-recherche" role="search" method="get" action="{% url 'core:recherche' %}">
+        <svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.3-4.3"></path></svg>
+        <input class="ak-input" id="recherche-globale" type="search" name="q" aria-label="Rechercher" placeholder="{{ placeholder_recherche }}" value="{{ texte|default:'' }}" autocomplete="off">
+        <kbd class="ak-raccourci" aria-hidden="true">Ctrl K</kbd>
+      </form>
+      {% if role == "Magasinier" %}{% include "_reseau.html" %}{% endif %}
+      <div class="ak-utilisateur">
+        <span class="ak-avatar" aria-hidden="true">{{ user.initiales }}</span>
+        <span>{{ user.nom_affiche }}<br><span class="ak-utilisateur__role">{{ user.intitule_affiche }}</span></span>
+        <a class="ak-btn ak-btn--discret" href="{% url 'accounts:changer_mdp' %}">Mot de passe</a>
+        <form method="post" action="{% url 'accounts:deconnexion' %}">{% csrf_token %}<button class="ak-btn ak-btn--discret" type="submit">Se déconnecter</button></form>
+      </div>
+    </header>
+    <main id="contenu" class="ak-coque__principal">
+      {% if role == "Magasinier" %}{% include "_refus.html" %}{% endif %}
+      {% filter typo_fr %}{% if not sans_messages %}{% include "_messages.html" %}{% endif %}{% block contenu %}{% endblock %}{% endfilter %}
+    </main>
+    {% if menu.barre_bas %}{# Magasinier sur téléphone (Q56) : la barre du bas remplace la barre latérale sous 768 px. #}
+    <nav class="ak-barre-bas ak-coque__barre-bas" aria-label="{{ menu.sous_titre }}">
+      {% for entree in menu.barre_bas %}<a href="{{ entree.url }}"{% if entree.actif %} aria-current="page"{% endif %}>{% include "_icone.html" with icone=entree.icone %}{{ entree.libelle }}</a>
+      {% endfor %}
+    </nav>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

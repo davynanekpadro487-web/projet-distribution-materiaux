@@ -1,0 +1,85 @@
+{% with unite_produit=form_produit.unite.value %}
+<section class="ak-carte u-p-0" id="fiche" aria-labelledby="titre-fiche">
+  <form method="post" action="{% if produit_fiche %}{% url 'catalog:produit_enregistrer' produit_fiche.code %}{% else %}{% url 'catalog:produit_nouveau' %}{% endif %}" novalidate>
+    {% csrf_token %}
+    <div class="u-p-20-24 u-bb-1-solid-bordure u-d-flex u-wrap-wrap u-ai-center u-jc-space-between u-gap-12">
+      <div>
+        <h2 id="titre-fiche" class="ak-carte__titre">{% if produit_fiche %}<span class="ak-code">{{ produit_fiche.code }}</span> · {{ produit_fiche.designation }}{% else %}Nouveau produit{% endif %}</h2>
+        <p class="ak-carte__sous">{% if produit_fiche %}Modification de la fiche et des prix{% else %}Fiche et prix du produit{% endif %} (<span class="ak-nw">F-07, F-09</span>)</p>
+      </div>
+      <a class="ak-fermer u-m-0" href="{% url 'catalog:catalogue' %}" aria-label="Fermer la fiche"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></a>
+    </div>
+    {% if form_produit.errors or formset.non_form_errors or formset.total_error_count %}<div class="u-p-e4-e6-0">{% include "_erreurs_formulaire.html" with form=form_produit %}</div>{% endif %}
+    <div class="ak-fiche-grille">
+      <div>
+        <h3 class="ak-section-titre">Fiche</h3>
+        {% if form_produit.code %}{% include "_champ.html" with champ=form_produit.code %}{% endif %}
+        {% include "_champ.html" with champ=form_produit.designation %}
+        {% include "_champ.html" with champ=form_produit.categorie %}
+        {% include "_champ.html" with champ=form_produit.unite %}
+        {% include "_champ.html" with champ=form_produit.dimensions %}
+        {% if unite_produit == "M2" %}{% include "_champ.html" with champ=form_produit.qte_par_palette unite="m²" %}{% include "_champ.html" with champ=form_produit.seuil_min unite="m²" %}{% else %}{% include "_champ.html" with champ=form_produit.qte_par_palette unite="pièces" %}{% include "_champ.html" with champ=form_produit.seuil_min unite="pièces" %}{% endif %}
+      </div>
+      <div>
+        <h3 class="ak-section-titre">Prix et paliers</h3>
+        {% include "_champ.html" with champ=form_produit.prix unite="FCFA" %}
+        <fieldset class="u-m-0 u-p-0 u-b-0 u-d-flex u-fd-column u-gap-8">
+          <legend class="ak-cache">Paliers de quantité</legend>
+          {{ formset.management_form }}
+          <div class="ak-palier u-font-600-14-20-font-sans" aria-hidden="true"><span>À partir de</span><span>Prix {% if unite_produit == "M2" %}du m²{% else %}de la pièce{% endif %}</span><span></span></div>
+          <div class="ak-palier">
+            <div class="ak-saisie"><input class="ak-input" aria-label="Palier de base, à partir de" value="1" disabled><span class="ak-saisie__unite">{% if unite_produit == "M2" %}m²{% else %}pièce{% endif %}</span></div>
+            <div class="ak-saisie"><input class="ak-input" aria-label="Palier de base, prix catalogue" value="{{ form_produit.prix.value|default:''|milliers }}" disabled><span class="ak-saisie__unite">FCFA</span></div><span></span>
+          </div>
+          {% for f in formset %}
+          <div class="ak-palier">
+            <div class="ak-saisie">{{ f.qte_min }}<span class="ak-saisie__unite">{% if unite_produit == "M2" %}m²{% else %}pièces{% endif %}</span></div>
+            <div class="ak-saisie">{{ f.prix }}<span class="ak-saisie__unite">FCFA</span></div>
+            {% if f.initial %}<label class="ak-case-retirer">{{ f.DELETE }}Retirer</label>{% else %}<span class="ak-petit">nouveau</span>{% endif %}
+          </div>
+          {% if f.errors %}<span class="ak-champ__erreur">{% for e in f.non_field_errors %}{{ e }} {% endfor %}{% for champ in f %}{{ champ.errors|join:" " }} {% endfor %}</span>{% endif %}
+          {% endfor %}
+        </fieldset>
+        <p class="ak-petit u-m-0">La première ligne reprend le prix catalogue. Remplissez la ligne « nouveau » pour ajouter un palier. Les paliers ne s'appliquent jamais en dessous de leur quantité.</p>
+      </div>
+      {% if apercu %}
+      <div>
+        <h3 class="ak-section-titre">Aperçu du calcul</h3>
+        <table class="ak-calcul">
+          <caption class="ak-cache">Exemples de calcul avec les prix enregistrés</caption>
+          <thead><tr><th scope="col">Prix {% if unite_produit == "M2" %}du m²{% else %}de la pièce{% endif %}</th>{% for c in apercu.colonnes %}<th scope="col">{{ c.quantite|milliers }} {% if unite_produit == "M2" %}m²{% else %}pièces{% endif %}<br>{% if c.remise %}remise {{ c.remise|floatformat:"-2" }} %{% else %}sans remise{% endif %}</th>{% endfor %}</tr></thead>
+          <tbody>
+            <tr><td>Prix catalogue</td>{% for c in apercu.colonnes %}<td>{{ c.prix.prix_unitaire|milliers }}</td>{% endfor %}</tr>
+            <tr><td>{% if apercu.palier %}Palier dès {{ apercu.palier.qte_min|milliers }} {% if unite_produit == "M2" %}m²{% else %}pièces{% endif %}{% else %}Palier{% endif %}</td>{% for c in apercu.colonnes %}<td>{{ c.prix.prix_palier|milliers }}</td>{% endfor %}</tr>
+            <tr><td>Remise du client</td>{% for c in apercu.colonnes %}<td>{{ c.prix.prix_applique|milliers }}</td>{% endfor %}</tr>
+            <tr class="ak-total"><td>Montant (FCFA)</td>{% for c in apercu.colonnes %}<td>{{ c.montant|milliers }}</td>{% endfor %}</tr>
+          </tbody>
+        </table>
+        <p class="ak-petit u-m-0">Calcul avec les prix enregistrés ; la seconde colonne prend la plus forte remise accordée à un client.</p>
+      </div>
+      {% endif %}
+    </div>
+    <div class="ak-pied-carte ak-barre-actions u-jc-space-between u-gap-12-24">
+      <p class="ak-petit u-m-0 u-flex-1-1-420">Un nouveau prix vaut pour les commandes et devis créés après l'enregistrement. Un devis déjà envoyé garde son prix jusqu'à sa date de validité (<span class="ak-nw">RG-20</span>).{% if historique %} Historique : {% for h in historique %}{{ h.detail|truncatechars:90 }} le {{ h.date|date:"d/m" }}{% if not forloop.last %} ; {% endif %}{% endfor %}.{% endif %}</p>
+      <div class="ak-barre-actions u-gap-8">
+        <a class="ak-btn ak-btn--discret" href="{% url 'catalog:catalogue' %}">Annuler</a>
+        <button class="ak-btn ak-btn--primaire" type="submit">{% if produit_fiche %}Enregistrer les prix{% else %}Créer le produit{% endif %}</button>
+      </div>
+    </div>
+  </form>
+  {% if produit_fiche %}
+  <form method="post" action="{% url 'catalog:produit_activite' produit_fiche.code %}" class="u-p-12-24-16 u-m-0 u-d-flex u-ai-center u-gap-12 u-wrap-wrap">
+    {% csrf_token %}
+    {% if produit_fiche.actif %}
+    <input type="hidden" name="actif" value="0">
+    <span class="ak-petit">Un produit n'est jamais supprimé : on le retire de la vente, ses mouvements restent.</span>
+    <button class="ak-btn ak-btn--secondaire" type="submit">Retirer de la vente</button>
+    {% else %}
+    <input type="hidden" name="actif" value="1">
+    <span class="ak-petit">Ce produit est retiré de la vente.</span>
+    <button class="ak-btn ak-btn--secondaire" type="submit">Remettre en vente</button>
+    {% endif %}
+  </form>
+  {% endif %}
+</section>
+{% endwith %}

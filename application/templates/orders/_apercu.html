@@ -1,0 +1,27 @@
+{% filter typo_fr %}<div id="apercu" aria-live="polite">
+  {% if apercu.details %}
+  <table class="ak-calcul">
+    <caption class="ak-cache">Prix calculés</caption>
+    <thead><tr><th scope="col">Produit</th><th scope="col">Quantité</th><th scope="col">Prix unitaire</th><th scope="col">Montant</th></tr></thead>
+    <tbody>
+      {% for d in apercu.details %}
+      <tr><td><span class="ak-code">{{ d.produit.code }}</span></td><td>{{ d.quantite|milliers }}{% if d.produit.unite == "M2" %} m²{% endif %}</td>
+        <td>{{ d.prix.prix_applique|milliers }}{% if d.prix.prix_palier < d.prix.prix_unitaire %}<br><span class="ak-sec">palier, <s>{{ d.prix.prix_unitaire|milliers }}</s></span>{% endif %}{% if d.prix.remise %}<br><span class="ak-sec">remise {{ d.prix.remise|floatformat:"-2" }} %</span>{% endif %}</td>
+        <td>{{ d.montant|milliers }}</td></tr>
+      {% endfor %}
+      <tr class="ak-total"><td colspan="3">Total (FCFA)</td><td>{{ apercu.total|milliers }}</td></tr>
+    </tbody>
+  </table>
+  {% else %}
+  <p class="ak-petit u-m-0">Choisissez un produit et une quantité : le prix se calcule tout seul, catalogue, puis palier, puis remise du client (RG-21).</p>
+  {% endif %}
+  {% if apercu.credit %}
+  {% if not apercu.credit.autorise %}
+  <div class="ak-alerte ak-alerte--danger u-mt-e3"><div class="ak-alerte__corps"><p class="ak-alerte__texte">{{ apercu.client.nom_raison }} n'est pas autorisé au paiement différé (RG-15).</p></div></div>
+  {% elif apercu.credit.depasse %}
+  <div class="ak-alerte ak-alerte--attention u-mt-e3"><div class="ak-alerte__corps"><p class="ak-alerte__texte">L'encours passerait à {{ apercu.credit.apres|fcfa }} pour un plafond de {{ apercu.credit.plafond|fcfa }} : la validation demandera l'accord du gérant (RG-15).</p></div></div>
+  {% else %}
+  <p class="ak-petit u-m-e3-0-0">Encours après cette commande : {{ apercu.credit.apres|fcfa }} sur {{ apercu.credit.plafond|fcfa }} de plafond.</p>
+  {% endif %}
+  {% endif %}
+</div>{% endfilter %}

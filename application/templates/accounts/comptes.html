@@ -1,0 +1,123 @@
+{% extends "base_interne.html" %}
+{% load static %}
+{% block titre_page %}Comptes et rôles{% endblock %}
+{% block contenu %}
+<div class="ak-tete-page">
+  <div>
+    <h1 class="display">Comptes et rôles</h1>
+    <p class="ak-sous">Équipe AYKAN · {{ nb_actifs }} compte{{ nb_actifs|pluralize }} actif{{ nb_actifs|pluralize }}{% if nb_desactives %}, {{ nb_desactives }} désactivé{{ nb_desactives|pluralize }}{% endif %} · un seul rôle par compte</p>
+  </div>
+  <a class="ak-btn ak-btn--primaire" href="#nouveau-compte"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nouveau compte</a>
+</div>
+
+<div class="ak-deux-colonnes">
+  <div class="ak-principal">
+    <div class="ak-barre-actions">
+      <nav class="ak-segment" aria-label="Type de compte">
+        <a href="?vue=equipe"{% if vue == "equipe" %} aria-current="page"{% endif %}>Équipe <span class="ak-num">{{ nb_equipe }}</span></a>
+        <a href="?vue=clients"{% if vue == "clients" %} aria-current="page"{% endif %}>Clients du portail <span class="ak-num">{{ clients_portail|length }}</span></a>
+      </nav>
+      {% if vue == "equipe" %}
+      <form method="get" class="ak-barre-actions u-m-0">
+        <input type="hidden" name="vue" value="equipe">
+        <label class="ak-cache" for="filtre-role">Rôle</label>
+        <select class="ak-select u-w-200" id="filtre-role" name="role" data-soumettre>
+          <option value="">Tous les rôles</option>
+          {% for r in roles %}<option value="{{ r }}"{% if role_filtre == r %} selected{% endif %}>{{ r }}</option>{% endfor %}
+        </select>
+        <noscript><button class="ak-btn ak-btn--secondaire" type="submit">Filtrer</button></noscript>
+      </form>
+      {% endif %}
+    </div>
+
+    {% if vue == "equipe" %}
+    <div class="ak-tableau-cadre ak-tableau-defile">
+      <table class="ak-tableau">
+        <caption class="ak-cache">Membres de l'équipe</caption>
+        <thead><tr><th scope="col">Membre</th><th scope="col">Rôle</th><th scope="col">Connexion</th><th scope="col">État</th><th scope="col"><span class="ak-cache">Action</span></th></tr></thead>
+        <tbody>
+          {% for m in membres %}
+          <tr{% if not m.is_active %} class="ak-ligne-off"{% endif %}>
+            <td><div class="ak-membre{% if not m.is_active %} ak-membre--off{% endif %}"><span class="ak-avatar" aria-hidden="true">{{ m.initiales }}</span><div><b>{{ m.nom_affiche }}</b><br><span class="ak-code ak-code--leger ak-sec">{{ m.username }}</span>{% if m.pk == user.pk %}<span class="ak-sec"> · vous</span>{% endif %}</div></div></td>
+            <td><span class="ak-role">{{ m.intitule_affiche }}</span>{% if m.chauffeur.camion and m.is_active %} <span class="ak-code ak-code--leger ak-sec">{{ m.chauffeur.camion.immatriculation }}</span>{% endif %}</td>
+            <td class="ak-num ak-nw{% if not m.is_active %} ak-sec{% endif %}">{% if m.pk == user.pk %}En ligne{% else %}{{ m.last_login|connexion_relative }}{% endif %}</td>
+            <td>{% if m.is_active %}<span class="ak-etat">Actif</span>{% if m.doit_changer_mdp %}<br><span class="ak-sec ak-petit">mot de passe provisoire</span>{% endif %}{% else %}<span class="ak-etat ak-etat--off">Désactivé</span>{% if m.desactive_le %}<br><span class="ak-sec ak-num u-pl-14">le {{ m.desactive_le|date_courte }}</span>{% endif %}{% endif %}</td>
+            <td>{% if m.is_active %}<a href="{% url 'accounts:compte_modifier' m.pk %}" aria-label="Modifier le compte de {{ m.nom_affiche }}">Modifier</a>{% else %}<form method="post" action="{% url 'accounts:compte_reactiver' m.pk %}" class="u-m-0">{% csrf_token %}<button class="ak-lien-bouton" type="submit" aria-label="Réactiver le compte de {{ m.nom_affiche }}">Réactiver</button></form>{% endif %}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="5">Aucun membre pour ce rôle.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="ak-petit u-m-0">Un compte n'est jamais supprimé : on le désactive. Ses livraisons, encaissements et actions restent dans l'historique (<span class="ak-nw">RG-07, NF-09</span>).</p>
+    {% else %}
+    <div class="ak-tableau-cadre ak-tableau-defile">
+      <table class="ak-tableau">
+        <caption class="ak-cache">Comptes clients du portail</caption>
+        <thead><tr><th scope="col">Client</th><th scope="col">Compte</th><th scope="col">Connexion</th><th scope="col">État</th><th scope="col"><span class="ak-cache">Actions</span></th></tr></thead>
+        <tbody>
+          {% for u in clients_portail %}
+          <tr{% if not u.is_active %} class="ak-ligne-off"{% endif %}>
+            <td><div class="ak-membre{% if not u.is_active %} ak-membre--off{% endif %}"><span class="ak-avatar" aria-hidden="true">{{ u.client.initiales|default:u.initiales }}</span><div><b>{{ u.client.nom_raison|default:u.nom_affiche }}</b><br><span class="ak-code ak-code--leger ak-sec">{{ u.username }}</span></div></div></td>
+            <td>{% if u.client.compte_valide %}<span class="ak-etat">Validé</span>{% else %}<span class="ak-etat ak-etat--attente">En attente de validation</span>{% endif %}</td>
+            <td class="ak-num ak-nw">{{ u.last_login|connexion_relative }}</td>
+            <td>{% if u.is_active %}<span class="ak-etat">Actif</span>{% else %}<span class="ak-etat ak-etat--off">Désactivé</span>{% endif %}</td>
+            <td class="ak-nw">
+              {% if u.is_active %}
+              <form method="post" action="{% url 'accounts:compte_mot_de_passe' u.pk %}" class="u-d-inline u-m-0">{% csrf_token %}<button class="ak-lien-bouton" type="submit">Mot de passe provisoire</button></form> ·
+              <form method="post" action="{% url 'accounts:compte_desactiver' u.pk %}" class="u-d-inline u-m-0">{% csrf_token %}<button class="ak-lien-bouton" type="submit">Désactiver</button></form>
+              {% else %}
+              <form method="post" action="{% url 'accounts:compte_reactiver' u.pk %}" class="u-d-inline u-m-0">{% csrf_token %}<button class="ak-lien-bouton" type="submit">Réactiver</button></form>
+              {% endif %}
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="5">Aucun client n'a encore de compte sur le portail.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="ak-petit u-m-0">Le commercial valide les comptes et envoie les liens d'invitation depuis l'écran Clients (<span class="ak-nw">F-04, RG-18</span>).</p>
+    {% endif %}
+
+    {% if en_attente %}
+    <section class="ak-carte u-p-16-20 u-d-flex u-gap-16 u-ai-flex-start" aria-labelledby="attente">
+      <span class="ak-pictogramme"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
+      <div class="u-flex-1 u-minw-0">
+        <h2 id="attente" class="ak-section-titre">Compte client en attente : {{ en_attente.nom_raison }}</h2>
+        <p class="ak-carte__sous">Créé le {{ en_attente.cree_le|date:"d/m" }} à {{ en_attente.cree_le|time:"H:i" }}{% if en_attente.invitation %} depuis le lien envoyé par {{ en_attente.invitation.cree_par.nom_affiche }}{% endif %}. Le commercial le valide avant la première commande (<span class="ak-nw">F-04, RG-18</span>). Vous fixez ensuite le plafond et, pour une société, l'accès au paiement différé (<span class="ak-nw">RG-15</span>).</p>
+      </div>
+      <a class="ak-btn ak-btn--discret u-flex-none" href="{% url 'clients:credit' %}">Clients et crédit</a>
+    </section>
+    {% endif %}
+  </div>
+
+  <section class="ak-carte ak-cote u-p-20-24-24" id="nouveau-compte" aria-labelledby="titre-nouveau">
+    <div>
+      <h2 id="titre-nouveau" class="ak-carte__titre">Nouveau compte</h2>
+      <p class="ak-carte__sous">Membre de l'équipe (<span class="ak-nw">F-02, F-03</span>). La création est inscrite au journal (<span class="ak-nw">F-05</span>).</p>
+    </div>
+    <form class="ak-formulaire" method="post" action="{% url 'accounts:compte_nouveau' %}" novalidate data-proposer-identifiant>
+      {% include "accounts/_formulaire_compte.html" %}
+      <div class="ak-alerte ak-alerte--info u-p-12">
+        <svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2"></rect><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"></path></svg>
+        <p class="ak-alerte__texte u-m-0">Mot de passe provisoire à remettre en main propre, à changer à la première connexion.</p>
+      </div>
+      <div class="ak-pied-formulaire"><button class="ak-btn ak-btn--primaire" type="submit">Créer le compte</button></div>
+    </form>
+  </section>
+</div>
+
+<section class="ak-carte u-p-24-0-0" aria-labelledby="droits">
+  <div class="u-p-0-24-16">
+    <h2 id="droits" class="ak-carte__titre">Qui peut faire quoi</h2>
+    <p class="ak-carte__sous">Actions sensibles réservées à un rôle (<span class="ak-nw">RG-22</span>). Le serveur vérifie le rôle à chaque action : un lien direct ne le contourne pas (<span class="ak-nw">NF-01</span>).</p>
+  </div>
+  <div class="ak-tableau-defile">
+    {% include "accounts/_matrice_droits.html" %}
+  </div>
+  <p class="ak-petit ak-pied-carte">Séparation des tâches (<span class="ak-nw">RG-09</span>) : celui qui saisit ne confirme pas. Le chauffeur enregistre l'encaissement, le commercial confirme la remise des fonds ; le magasinier sort le stock, le commercial valide la commande.</p>
+</section>
+{% endblock %}
+

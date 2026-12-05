@@ -1,0 +1,22 @@
+{% extends "documents/_base.html" %}
+{% block titre %}Devis {{ devis.numero }}{% endblock %}
+{% block entete_droite %}<h1>Devis <span class="code">{{ devis.numero }}</span></h1><p class="petit">Émis le {{ devis.date|date:"d/m/Y" }} · valable jusqu'au {{ devis.date_validite|date:"d/m/Y" }}</p>{% endblock %}
+{% block corps %}
+<div class="blocs">
+  <div><h2>Client</h2><b>{{ devis.client.nom_raison }}</b><br>{{ devis.client.contact }}<br>{{ devis.client.adresse_livraison }}</div>
+  <div><h2>Conditions</h2>Prix garantis jusqu'au {{ devis.date_validite|date:"d/m/Y" }}, même si le catalogue change. Paiement choisi au moment de la commande.</div>
+</div>
+<table>
+  <thead><tr><th>Produit</th><th class="droite">Quantité</th><th class="droite">Catalogue</th><th class="droite">Palier</th><th class="droite">Remise</th><th class="droite">Prix appliqué</th><th class="droite">Montant (FCFA)</th></tr></thead>
+  <tbody>
+    {% for x in lignes %}<tr><td><span class="code">{{ x.l.produit.code }}</span> · {{ x.l.produit.designation }}</td><td class="droite num">{{ x.l.quantite|milliers }}{% if x.l.produit.unite == "M2" %} m²{% endif %}</td><td class="droite num">{{ x.l.prix_unitaire|milliers }}</td><td class="droite num">{% if x.l.prix_palier < x.l.prix_unitaire %}{{ x.l.prix_palier|milliers }}{% else %}—{% endif %}</td><td class="droite num">{% if x.l.remise %}{{ x.l.remise|floatformat:"-2" }} %{% else %}—{% endif %}</td><td class="droite num">{{ x.l.prix|milliers }}</td><td class="droite num">{{ x.l.montant|milliers }}</td></tr>{% endfor %}
+  </tbody>
+</table>
+<table class="totaux-devis"><tbody>
+  <tr><td>Au prix catalogue</td><td class="droite num">{{ catalogue|milliers }}</td></tr>
+  <tr><td>Paliers</td><td class="droite num">{{ paliers|milliers }}</td></tr>
+  <tr><td>Remise client</td><td class="droite num">{{ remise|milliers }}</td></tr>
+  <tr class="total"><td>Total du devis</td><td class="droite num">{{ devis.total|fcfa }}</td></tr>
+</tbody></table>
+<p class="note">Prix calculés dans l'ordre : catalogue, palier de quantité, remise du client (RG-21). Au-delà de la date de validité, le devis est réédité au prix courant (RG-20). Un devis ne réserve pas de stock.</p>
+{% endblock %}

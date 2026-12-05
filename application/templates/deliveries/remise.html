@@ -1,0 +1,38 @@
+{% extends "base_interne.html" %}
+{% load static %}
+{% block titre_page %}Remise {{ commande.numero }}{% endblock %}
+{% block contenu %}
+<div class="ak-coque__titre">
+  <h1 class="display">Remise au client</h1>
+  <p class="ak-petit"><span class="ak-code">{{ commande.numero }}</span> · {{ commande.client.nom_raison }} · retrait au dépôt</p>
+</div>
+<div class="ak-deux-colonnes">
+  <section class="ak-carte ak-principal" aria-labelledby="titre-remise">
+    <h2 id="titre-remise" class="ak-carte__titre">Preuve de remise</h2>
+    {% if erreur %}<div class="ak-alerte ak-alerte--danger" role="alert"><div class="ak-alerte__corps"><p class="ak-alerte__texte">{{ erreur }}</p></div></div>{% endif %}
+    <form method="post" enctype="multipart/form-data" novalidate class="ak-formulaire u-mt-e4" id="form-livraison">
+      {% csrf_token %}
+      <div class="ak-champ"><label class="ak-champ__libelle" for="nom-receptionnaire">Nom de la personne qui emporte la commande<span class="ak-requis" aria-hidden="true">*</span></label><input class="ak-input" id="nom-receptionnaire" name="nom_receptionnaire" value="{{ nom_receptionnaire }}" maxlength="120" autocomplete="off"></div>
+      <div class="ak-champ">
+        <span class="ak-champ__libelle" id="libelle-signature">Signature</span>
+        <canvas class="ak-signature" id="signature" aria-labelledby="libelle-signature" role="img"></canvas>
+        <input type="hidden" name="signature" id="signature-donnees">
+        <button class="ak-btn ak-btn--discret u-as-flex-start" type="button" id="effacer-signature">Effacer</button>
+      </div>
+      <div class="ak-champ"><label class="ak-champ__libelle" for="photo">Ou une photo du bon signé</label><input class="ak-input u-pt-6" id="photo" name="photo" type="file" accept="image/*" capture="environment"></div>
+      <p class="ak-petit u-m-0">Sans signature ni photo, la commande ne peut pas être remise (RG-12). La facture est émise à la remise (RG-23) ; le paiement se règle au bureau.</p>
+      <div class="ak-pied-formulaire"><a class="ak-btn ak-btn--discret" href="{% url 'stock:sorties' %}">Annuler</a><button class="ak-btn ak-btn--primaire" type="submit">Remettre au client</button></div>
+    </form>
+  </section>
+  <section class="ak-carte ak-cote" aria-labelledby="titre-produits">
+    <h2 id="titre-produits" class="ak-carte__titre">Produits remis</h2>
+    <ul class="ak-liste-simple u-mt-e3">
+      {% for l in lignes %}<li><span><span class="ak-code">{{ l.produit.code }}</span> · {{ l.produit.designation }}</span><b class="ak-num">{{ l.quantite|milliers }}{% if l.produit.unite == "M2" %} m²{% else %} pièces{% endif %}</b></li>{% endfor %}
+    </ul>
+    <p class="ak-petit u-m-e3-0-0">Toute la commande est sortie du stock (F-16).{% if commande.mode_reglement == "DIFFERE" %} Paiement différé : la facture part à {{ commande.client.delai_paiement_jours }} jours.{% else %} À régler au bureau, auprès du commercial.{% endif %}</p>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}{{ block.super }}
+<script src="{% static 'aykan/js/confirmer.js' %}" defer></script>
+{% endblock %}

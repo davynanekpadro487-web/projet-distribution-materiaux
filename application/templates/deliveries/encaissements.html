@@ -1,0 +1,42 @@
+{% extends "base_terrain.html" %}
+{% block titre_page %}Encaissements{% endblock %}
+{% block titre_terrain %}Encaissements{% endblock %}
+{% block sous_titre_terrain %}{{ aujourdhui|date:"l j F"|capfirst }}{% if chauffeur.camion %} · <span class="ak-code ak-code--leger">{{ chauffeur.camion.immatriculation }}</span>{% endif %} · {{ chauffeur.nom }}{% endblock %}
+{% block contenu %}
+<section class="ak-carte u-p-e4 u-d-flex u-fd-column u-gap-e2" aria-label="Total du jour">
+  <span class="ak-petit">Encaissé aujourd'hui</span>
+  <p class="ak-somme">{{ total|fcfa }}</p>
+  <div class="ak-ligne-entre ak-petit"><span>Espèces à remettre au bureau</span><b class="u-c-texte">{{ especes|milliers }}</b></div>
+  <div class="ak-ligne-entre ak-petit"><span>Wave et Orange Money, déjà sur le compte AYKAN</span><b class="u-c-texte">{{ mobile|milliers }}</b></div>
+</section>
+{% for e in ecarts %}
+<div class="ak-alerte ak-alerte--danger" role="status"><div class="ak-alerte__corps"><p class="ak-alerte__texte"><b>Écart sur {{ e.livraison.commande.numero }}.</b> {{ e.montant|fcfa }} déclarés, {{ e.montant_remis|fcfa }} remis. Le gérant l'examine : passez au bureau à votre retour.</p></div></div>
+{% endfor %}
+{% if choisie and form %}
+<section class="ak-carte ak-formulaire u-p-e4" aria-labelledby="titre-enc">
+  <div><h2 id="titre-enc" class="ak-section-titre"><span class="ak-code">{{ choisie.commande.numero }}</span> · {{ choisie.commande.client.nom_raison }}</h2><span class="ak-petit">{% if choisie.confirmee_le %}Livrée {% if choisie.anterieure %}le {{ choisie.confirmee_le|date:"d/m" }} {% endif %}à {{ choisie.confirmee_le|time:"H:i" }} · {% endif %}paiement à la livraison</span></div>
+  <form class="ak-formulaire" method="post" novalidate data-hors-ligne="{% url 'api:encaissement' %}" data-serialiseur="encaissement"
+        data-libelle="Encaissement {{ choisie.commande.numero }}" data-retour="{% url 'deliveries:encaissements' %}">
+    {% csrf_token %}<input type="hidden" name="livraison" value="{{ choisie.uuid_client }}">{{ form.uuid_client }}
+    {% include "_erreurs_formulaire.html" %}
+    {% include "_champ.html" with champ=form.canal %}
+    {% include "_champ.html" with champ=form.montant unite="FCFA" %}
+    {% include "_champ.html" with champ=form.reference %}
+    <button class="ak-btn ak-btn--primaire ak-btn--terrain" type="submit">Enregistrer l'encaissement</button>
+  </form>
+</section>
+{% endif %}
+{% if a_encaisser|length > 1 %}
+<h2 class="ak-section-titre">Encore à encaisser</h2>
+<ul class="ak-liste-simple">
+  {% for l in a_encaisser %}{% if l != choisie %}<li><a href="?livraison={{ l.uuid_client }}"><span class="ak-code">{{ l.commande.numero }}</span></a><span class="ak-petit">{{ l.commande.client.nom_raison }}{% if l.anterieure and l.confirmee_le %} · livrée le {{ l.confirmee_le|date:"d/m" }}{% endif %}</span></li>{% endif %}{% endfor %}
+</ul>
+{% endif %}
+<h2 class="ak-section-titre">Plus tôt aujourd'hui</h2>
+<ul class="ak-liste-simple">
+  {% for e in du_jour %}<li><span><span class="ak-code">{{ e.livraison.commande.numero }}</span><br><span class="ak-petit">{{ e.livraison.commande.client.nom_raison }} · {{ e.get_canal_display }}{% if e.reference %} {{ e.reference }}{% endif %}{% if e.confirme %} · confirmé{% endif %}</span></span><b class="ak-num">{{ e.montant|milliers }}</b></li>{% endfor %}
+  {% for l in differees %}<li><span><span class="ak-code">{{ l.commande.numero }}</span><br><span class="ak-petit">{{ l.commande.client.nom_raison }} · paiement différé</span></span><span class="ak-petit">Rien à encaisser</span></li>{% endfor %}
+  {% if not du_jour and not differees %}<li><span class="ak-petit">Aucun encaissement pour l'instant.</span></li>{% endif %}
+</ul>
+<p class="ak-petit u-m-0">Les espèces sont confirmées au bureau lors du rapprochement de fin de journée (RG-16).</p>
+{% endblock %}

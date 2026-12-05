@@ -1,0 +1,88 @@
+@startuml cas-utilisation
+!include style.puml
+left to right direction
+title Diagramme de cas d'utilisation - AYKAN Gestion
+
+actor "Gérant" as G
+actor "Administrateur" as A
+actor "Commercial" as C
+actor "Magasinier" as M
+actor "Chauffeur" as Ch
+actor "Client" as Cl
+
+rectangle "AYKAN Gestion" {
+  package "Administration" {
+    usecase "Gérer les comptes\net les rôles" as UC_comptes
+    usecase "Gérer le catalogue" as UC_cat
+    usecase "Paramétrer seuils\net plafonds" as UC_param
+  }
+  package "Pilotage" {
+    usecase "Consulter le\ntableau de bord" as UC_tb
+    usecase "Traiter les alertes" as UC_al
+    usecase "Valider un dépassement\nde crédit" as UC_dep
+  }
+  package "Commandes & devis" {
+    usecase "Gérer les clients" as UC_cli
+    usecase "Saisir une commande" as UC_saisir
+    usecase "Valider une commande" as UC_val
+    usecase "Gérer les devis" as UC_devis
+    usecase "Réserver le stock" as UC_res
+    usecase "Vérifier le plafond\nde crédit" as UC_plaf
+  }
+  package "Stock" {
+    usecase "Enregistrer la production" as UC_prod
+    usecase "Déclarer la casse" as UC_casse
+    usecase "Réaliser l'inventaire" as UC_inv
+    usecase "Consulter le stock" as UC_cstock
+  }
+  package "Livraisons" {
+    usecase "Planifier une livraison" as UC_plan
+    usecase "Consulter sa tournée" as UC_tour
+    usecase "Confirmer une livraison" as UC_conf
+    usecase "Signaler un incident\nou un retour" as UC_inc
+  }
+  package "Paiements & créances" {
+    usecase "Enregistrer un\nencaissement" as UC_enc
+    usecase "Confirmer les\nencaissements" as UC_confenc
+    usecase "Suivre les créances" as UC_crea
+  }
+  package "Portail client" {
+    usecase "Consulter le catalogue" as UC_ccat
+    usecase "Passer une commande" as UC_pass
+    usecase "Suivre ses commandes" as UC_suivi
+    usecase "Télécharger ses factures" as UC_fact
+  }
+}
+
+G --> UC_tb
+G --> UC_al
+G --> UC_dep
+A --> UC_comptes
+A --> UC_cat
+A --> UC_param
+C --> UC_cli
+C --> UC_saisir
+C --> UC_val
+C --> UC_devis
+C --> UC_plan
+C --> UC_confenc
+C --> UC_crea
+M --> UC_prod
+M --> UC_casse
+M --> UC_inv
+M --> UC_cstock
+Ch --> UC_tour
+Ch --> UC_conf
+Ch --> UC_enc
+Ch --> UC_inc
+Cl --> UC_ccat
+Cl --> UC_pass
+Cl --> UC_suivi
+Cl --> UC_fact
+
+UC_val ..> UC_res : <<include>>
+UC_val ..> UC_plaf : <<include>>
+UC_prod ..> UC_casse : <<extend>>
+UC_conf ..> UC_enc : <<include>>
+UC_pass ..> UC_ccat : <<include>>
+@enduml

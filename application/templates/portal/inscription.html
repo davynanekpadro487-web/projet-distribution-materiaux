@@ -1,0 +1,30 @@
+{% extends "page_simple.html" %}
+{% block titre_page %}Créer mon compte{% endblock %}
+{% block carte %}
+<div>
+  <h1>Créer mon compte</h1>
+  <p class="ak-petit u-m-e2-0-0">Lien envoyé par {{ invitation.cree_par.nom_affiche }}, d'AYKAN. Après la création, {{ invitation.cree_par.first_name }} valide votre compte avant votre première commande.</p>
+</div>
+<form class="ak-formulaire" method="post" novalidate>
+  {% csrf_token %}
+  {% include "_erreurs_formulaire.html" %}
+  {% include "_champ.html" with champ=form.type %}
+  {% include "_champ.html" with champ=form.nom_raison %}
+  {% include "_champ.html" with champ=form.contact %}
+  {% include "_champ.html" with champ=form.telephone %}
+  {% include "_champ.html" with champ=form.adresse_livraison %}
+  {% include "_champ.html" with champ=form.identifiant %}
+  {% include "_champ.html" with champ=form.mot_de_passe %}
+  {% include "_champ.html" with champ=form.mot_de_passe_bis %}
+  <div class="ak-alerte ak-alerte--info u-p-12">
+    <svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.5-3 7.8-7 9.5-4-1.7-7-5-7-9.5V6z"></path></svg>
+    <div class="ak-alerte__corps"><p class="ak-alerte__texte">Vos informations servent uniquement à vos commandes, vos livraisons et vos factures. Elles sont gardées 5 ans. Vous pouvez demander à les consulter, les corriger ou les supprimer auprès de votre commercial (<span class="ak-nw">loi n° 2013-450</span>).</p></div>
+  </div>
+  <div class="ak-champ{% if form.consentement.errors %} ak-champ--erreur{% endif %}">
+    <label class="ak-case u-ai-flex-start" for="{{ form.consentement.id_for_label }}">{{ form.consentement }} <span>{{ form.consentement.label }}</span></label>
+    {% if form.consentement.errors %}<span class="ak-champ__erreur">{{ form.consentement.errors|join:" " }}</span>{% endif %}
+  </div>
+  <button class="ak-btn ak-btn--primaire ak-connexion__envoi" type="submit">Créer mon compte</button>
+</form>
+<p class="ak-petit ak-connexion__pied">Vous avez déjà un compte ? <a href="{% url 'accounts:connexion' %}">Connectez-vous</a>.</p>
+{% endblock %}

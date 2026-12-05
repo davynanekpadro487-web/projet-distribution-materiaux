@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block corps %}
+<div class="ak-portail">
+  <header class="ak-portail__tete">
+    <div class="ak-portail__marque"><b>AYKAN</b><i></i></div>
+    <a class="ak-portail__compte" href="{% url 'portal:compte' %}"{% if ecran.url == "portal:compte" %} aria-current="page"{% endif %}>
+      <span class="ak-avatar" aria-hidden="true">{{ user.client.initiales|default:user.initiales }}</span>{{ user.client.nom_raison|default:user.nom_affiche }}
+    </a>
+  </header>
+  <main id="contenu" class="ak-portail__principal">
+    {% filter typo_fr %}{% include "_messages.html" %}{% block contenu %}{% endblock %}{% endfilter %}
+  </main>
+  {% block apres_principal %}{% endblock %}
+  <nav class="ak-barre-bas" aria-label="{{ menu.sous_titre }}">
+    {% for entree in menu.barre_bas %}<a href="{{ entree.url }}"{% if entree.actif %} aria-current="page"{% endif %}>{% include "_icone.html" with icone=entree.icone %}{{ entree.libelle }}{% if entree.cle == "portail-commande" and nb_panier %}<span class="ak-badge-nav" aria-label="{{ nb_panier }} produit{{ nb_panier|pluralize }}">{{ nb_panier }}</span>{% endif %}</a>
+    {% endfor %}
+  </nav>
+</div>
+{% endblock %}

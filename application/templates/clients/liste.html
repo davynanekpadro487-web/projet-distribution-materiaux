@@ -1,0 +1,50 @@
+{% extends "base_interne.html" %}
+{% block titre_page %}Clients{% endblock %}
+{% block contenu %}
+<div class="ak-tete-page">
+  <div>
+    <h1 class="display">Clients</h1>
+    <p class="ak-sous">{{ lignes|length }} client{{ lignes|length|pluralize }}{% if nb_attente %} · {{ nb_attente }} compte{{ nb_attente|pluralize }} portail en attente de validation{% endif %}</p>
+  </div>
+  <div class="ak-barre-actions">
+    <a class="ak-btn ak-btn--secondaire" href="{% url 'clients:invitations' %}"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg>Inviter un client</a>
+    <a class="ak-btn ak-btn--primaire" href="{% url 'clients:nouveau' %}"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nouveau client</a>
+  </div>
+</div>
+<form class="ak-filtres" method="get" role="search" aria-label="Filtrer les clients">
+  <div class="ak-champ u-flex-2-1-260">
+    <label class="ak-champ__libelle" for="f-q">Rechercher</label>
+    <input class="ak-input" id="f-q" type="search" name="q" value="{{ filtres.q }}" placeholder="Nom, contact, adresse">
+  </div>
+  <div class="ak-champ">
+    <label class="ak-champ__libelle" for="f-type">Type</label>
+    <select class="ak-select" id="f-type" name="type" data-soumettre><option value="">Tous</option>{% for v, l in types %}<option value="{{ v }}"{% if filtres.type == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  </div>
+  <div class="ak-champ">
+    <label class="ak-champ__libelle" for="f-compte">Compte portail</label>
+    <select class="ak-select" id="f-compte" name="compte" data-soumettre><option value="">Tous</option>{% for v, l in filtres_compte %}<option value="{{ v }}"{% if filtres.compte == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  </div>
+  <button class="ak-btn ak-btn--secondaire" type="submit">Filtrer</button>
+</form>
+<div class="ak-tableau-cadre ak-tableau-defile">
+  <table class="ak-tableau">
+    <caption class="ak-cache">Clients</caption>
+    <thead><tr><th scope="col">Client</th><th scope="col">Type</th><th scope="col">Compte portail</th><th scope="col">Paiement</th><th scope="col" class="ak-droite">Encours / plafond (FCFA)</th><th scope="col" class="ak-droite">Commandes</th></tr></thead>
+    <tbody>
+      {% for l in lignes %}{% with c=l.client %}
+      <tr>
+        <td><a href="{% url 'clients:fiche' c.pk %}"><b>{{ c.nom_raison }}</b></a><br><span class="ak-sec">{{ c.contact|default:c.adresse_livraison|default:"—" }}</span></td>
+        <td>{{ c.get_type_display }}</td>
+        <td>{% if not c.utilisateur %}<span class="ak-sec">Sans compte</span>{% elif not c.compte_valide %}<span class="ak-etat ak-etat--attente">À valider</span>{% elif not c.utilisateur.is_active %}<span class="ak-etat ak-etat--off">Désactivé</span>{% else %}<span class="ak-etat">Validé</span>{% endif %}</td>
+        <td>{% if c.paiement_differe_autorise %}Différé, {{ c.delai_paiement_jours }} jours{% else %}À la livraison{% endif %}</td>
+        <td class="ak-droite">{% if c.paiement_differe_autorise %}<span{% if l.encours > c.plafond_credit %} class="u-c-danger-texte u-fw-600"{% endif %}>{{ l.encours|milliers }}</span> <span class="ak-sec">/ {{ c.plafond_credit|milliers }}</span>{% elif l.encours %}{{ l.encours|milliers }}{% else %}<span class="ak-sec">—</span>{% endif %}</td>
+        <td class="ak-droite">{{ c.nb_commandes }}</td>
+      </tr>
+      {% endwith %}{% empty %}
+      <tr><td colspan="6">Aucun client ne correspond. <a href="{% url 'clients:nouveau' %}">Créer un client</a> ou <a href="{% url 'clients:liste' %}">effacer les filtres</a>.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="ak-petit u-m-0">Le plafond, la remise et le paiement différé sont fixés par l'administrateur (<span class="ak-nw">RG-15, RG-22</span>).</p>
+{% endblock %}

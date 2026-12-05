@@ -1,0 +1,8 @@
+<form method="post" action="{% url 'orders:decision' c.numero %}" class="ak-formulaire u-mt-e4">
+  {% csrf_token %}{% if retour %}<input type="hidden" name="retour" value="{{ retour }}">{% endif %}
+  <div class="ak-champ"><label class="ak-champ__libelle" for="motif-{{ c.pk }}">Commentaire</label><input class="ak-input" id="motif-{{ c.pk }}" name="motif" maxlength="200" aria-describedby="aide-motif-{{ c.pk }}"><span class="ak-champ__aide" id="aide-motif-{{ c.pk }}">Obligatoire pour un refus : le commercial le transmettra au client.</span></div>
+  <div class="ak-barre-actions">
+    <button class="ak-btn ak-btn--primaire ak-btn--or" type="submit" name="accorde" value="1">Accorder le dépassement</button>
+    <button class="ak-btn ak-btn--secondaire" type="submit" name="accorde" value="0">Refuser</button>
+  </div>
+</form>

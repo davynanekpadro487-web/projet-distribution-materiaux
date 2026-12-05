@@ -1,0 +1,42 @@
+@startuml seq-commande
+!include style.puml
+title Séquence - Passer et valider une commande
+autonumber
+actor Commercial as C
+boundary "IHM Commande" as UI
+control "ServiceCommande" as SC
+entity "Stock" as ST
+entity "Client" as CL
+database "BD" as DB
+
+C -> UI : saisir la commande (client, produits, quantités, mode de paiement)
+UI -> SC : validerCommande(cmd)
+SC -> ST : vérifierDisponibilité(lignes)
+alt stock insuffisant (RG-04)
+  ST --> SC : indisponible
+  SC --> UI : refus (stock insuffisant)
+else stock disponible
+  ST --> SC : disponible
+  SC -> CL : vérifierCompte()
+  alt compte client non validé
+    CL --> SC : compte en attente de validation
+    SC --> UI : refus (compte non validé)
+  else compte validé
+    CL --> SC : compte valide
+    opt paiement différé (RG-15)
+      SC -> CL : vérifierPlafond(encours + total)
+      CL --> SC : dans le plafond / dépassement
+    end
+    alt plafond dépassé
+      SC -> DB : enregistrer(cmd, statut = En attente, accord requis)
+      SC --> UI : blocage - accord du gérant requis
+    else plafond respecté ou paiement à la livraison
+      SC -> ST : réserver(lignes)
+      SC -> DB : enregistrer(cmd, statut = Validée)
+      SC --> UI : commande validée
+    end
+    SC -> DB : journaliser(action)
+  end
+end
+UI --> C : résultat
+@enduml

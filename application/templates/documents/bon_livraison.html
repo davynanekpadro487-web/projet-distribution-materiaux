@@ -1,0 +1,21 @@
+{% extends "documents/_base.html" %}
+{% block titre %}Bon de livraison {{ livraison.commande.numero }}{% endblock %}
+{% block entete_droite %}<h1>Bon de livraison</h1><p class="petit">Commande <span class="code">{{ livraison.commande.numero }}</span> · {{ livraison.date|date:"l j F Y"|capfirst }}</p><span class="statut">{{ livraison.get_statut_display }}</span>{% endblock %}
+{% block corps %}
+<div class="blocs">
+  <div><h2>Client</h2><b>{{ livraison.commande.client.nom_raison }}</b><br>{{ livraison.commande.client.contact }}<br>{{ livraison.commande.adresse_livraison }}</div>
+  {% if livraison.remise_au_depot %}<div><h2>Remise au dépôt</h2>Commande emportée par le client au dépôt{% if livraison.chargee_le %}<br>Préparée le {{ livraison.chargee_le|date:"d/m à H:i" }}{% endif %}</div>
+  {% else %}<div><h2>Transport</h2>Camion <span class="code">{{ livraison.camion.immatriculation }}</span><br>Chauffeur : {{ livraison.chauffeur.nom }}{% if livraison.chargee_le %}<br>Chargé le {{ livraison.chargee_le|date:"d/m à H:i" }}{% endif %}</div>{% endif %}
+</div>
+<table>
+  <thead><tr><th>Produit</th><th class="droite">Chargé</th><th class="droite">Livré</th><th class="droite">Écart</th><th>Motif</th></tr></thead>
+  <tbody>
+    {% for l in lignes %}<tr><td><span class="code">{{ l.ligne_commande.produit.code }}</span> · {{ l.ligne_commande.produit.designation }}</td><td class="droite num">{{ l.qte_chargee|milliers }}</td><td class="droite num">{% if l.qte_livree is not None %}{{ l.qte_livree|milliers }}{% else %}…{% endif %}</td><td class="droite num">{% if l.ecart %}{{ l.ecart|milliers }}{% else %}—{% endif %}</td><td>{{ l.motif_ecart }}</td></tr>{% endfor %}
+  </tbody>
+</table>
+<div class="signature">
+  <div><span class="petit">{% if livraison.remise_au_depot %}Remis à{% else %}Réceptionné par{% endif %}</span><br><b>{{ livraison.nom_receptionnaire|default:" " }}</b>{% if livraison.confirmee_le %}<br><span class="petit">le {{ livraison.confirmee_le|date:"d/m/Y à H:i" }}</span>{% endif %}</div>
+  <div><span class="petit">Signature</span><br>{% if signature %}<img src="{{ signature }}" alt="Signature du réceptionnaire">{% endif %}</div>
+</div>
+<p class="note">Une casse en transport est un écart de livraison, sans nouvelle sortie de stock (RG-06). Les unités refusées reviennent en stock (RG-13).</p>
+{% endblock %}

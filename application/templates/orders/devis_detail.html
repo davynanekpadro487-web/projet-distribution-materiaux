@@ -1,0 +1,90 @@
+{% extends "base_interne.html" %}
+{% block titre_page %}{{ devis.numero }}{% endblock %}
+{% block contenu %}
+{% with ind=indications %}
+<nav aria-label="Fil d'Ariane"><p class="ak-fil"><a href="{% url 'orders:devis' %}">Devis</a> / <span class="ak-code">{{ devis.numero }}</span></p></nav>
+<div class="ak-tete-page">
+  <div>
+    <div class="ak-titre-statut"><h1 class="display ak-code">{{ devis.numero }}</h1>
+      {% if devis.statut == "TRANSFORME" %}<span class="ak-badge ak-badge--livree">Transformé en {{ devis.commande.numero }}</span>{% elif valable %}<span class="ak-badge ak-badge--validee">Valable jusqu'au {{ devis.date_validite|date:"d/m" }} · encore {{ ind.jours_restants }} jour{{ ind.jours_restants|pluralize }}</span>{% else %}<span class="ak-badge ak-badge--cloturee">Expiré le {{ devis.date_validite|date:"d/m" }}</span>{% endif %}</div>
+    <p class="ak-sous">{{ devis.client.nom_raison }}{% if devis.client.adresse_livraison %} · {{ devis.client.adresse_livraison }}{% endif %} · émis le {{ devis.date|date:"l j F" }}</p>
+  </div>
+  <a class="ak-btn ak-btn--secondaire" href="{% url 'orders:devis_pdf' devis.numero %}">Télécharger le PDF</a>
+</div>
+<div class="ak-deux-colonnes">
+  <div class="ak-principal">
+    <section class="ak-carte u-p-24-0-0" aria-labelledby="titre-lignes">
+      <div class="ak-carte__tete u-p-0-24"><h2 id="titre-lignes" class="ak-carte__titre">Lignes du devis</h2><span class="ak-petit">Ordre de calcul : catalogue, palier, remise du client (RG-21)</span></div>
+      <div class="ak-tableau-defile"><table class="ak-tableau ak-tableau--serre">
+        <thead><tr><th scope="col">Produit</th><th scope="col" class="ak-droite">Quantité</th><th scope="col" class="ak-droite">Catalogue</th><th scope="col" class="ak-droite">Palier</th><th scope="col" class="ak-droite">Remise {{ devis.client.remise|floatformat:"-2" }} %</th><th scope="col" class="ak-droite">Appliqué</th><th scope="col" class="ak-droite">Montant (FCFA)</th></tr></thead>
+        <tbody>
+          {% for x in lignes %}{% with l=x.l %}
+          <tr><td><span class="ak-code">{{ l.produit.code }}</span></td>
+            <td class="ak-droite">{{ l.quantite|milliers }} {% if l.produit.unite == "M2" %}m²{% else %}pièces{% endif %}<br><span class="ak-sec">{{ x.palettes }} palette{{ x.palettes|pluralize }}</span></td>
+            <td class="ak-droite">{{ l.prix_unitaire|milliers }}</td>
+            <td class="ak-droite">{% if x.palier %}{{ l.prix_palier|milliers }}<br><span class="ak-sec">dès {{ l.produit.paliers.first.qte_min|milliers }}</span>{% else %}—<br><span class="ak-sec">non atteint</span>{% endif %}</td>
+            <td class="ak-droite">{% if x.baisse_remise %}{{ x.baisse_remise|milliers }}{% else %}—{% endif %}</td>
+            <td class="ak-droite"><b>{{ l.prix|milliers }}</b></td>
+            <td class="ak-droite"><b>{{ l.montant|milliers }}</b></td></tr>
+          {% endwith %}{% endfor %}
+        </tbody>
+      </table></div>
+      <dl class="ak-dl u-p-e4-e6">
+        <dt>Au prix catalogue</dt><dd class="ak-num">{{ catalogue|milliers }}</dd>
+        <dt>Paliers</dt><dd class="ak-num">{{ paliers|milliers }}</dd>
+        <dt>Remise client {{ devis.client.remise|floatformat:"-2" }} %</dt><dd class="ak-num">{{ remise|milliers }}</dd>
+      </dl>
+      <div class="ak-total-ligne"><span>Total du devis</span><span class="ak-num">{{ devis.total|fcfa }}</span></div>
+    </section>
+    <section class="ak-carte" aria-labelledby="titre-conditions">
+      <h2 id="titre-conditions" class="ak-carte__titre u-mb-e4">Conditions du devis</h2>
+      <dl class="ak-dl">
+        <dt>Validité</dt><dd>jusqu'au {{ devis.date_validite|date:"l j F" }}</dd>
+        <dt>Prix</dt><dd>Garantis jusqu'à cette date, même si le catalogue change (RG-20)</dd>
+        <dt>Volume</dt><dd>{{ palettes }} palette{{ palettes|pluralize }}{% if palettes > 12 %} : deux camions ou deux tours{% endif %}</dd>
+        <dt>Paiement</dt><dd>Choisi au moment de la commande</dd>
+      </dl>
+    </section>
+    <section class="ak-carte" aria-labelledby="titre-historique">
+      <h2 id="titre-historique" class="ak-carte__titre u-mb-e3">Historique</h2>
+      <ul class="ak-chronologie">{% for h in historique %}<li class="u-cols-88-1fr"><span class="ak-num">{{ h.date|date:"d/m H:i" }}</span><span>{{ h.get_action_display }}{% if h.utilisateur %} · {{ h.utilisateur.nom_affiche }}{% endif %}{% if h.detail %}<br><span class="ak-sec">{{ h.detail }}</span>{% endif %}</span></li>{% empty %}<li><span></span><span class="ak-petit">Aucun événement.</span></li>{% endfor %}</ul>
+    </section>
+  </div>
+  <div class="ak-cote">
+    {% if devis.statut != "TRANSFORME" %}
+    <section class="ak-carte{% if valable %} ak-carte--surveiller{% endif %}" aria-labelledby="titre-avant">
+      {% if valable %}<span class="ak-surveiller">Avant de transformer</span>{% endif %}
+      <h2 id="titre-avant" class="ak-carte__titre">{% if valable %}Indications du jour{% else %}Devis expiré{% endif %}</h2>
+      {% if valable %}
+      <p class="ak-carte__sous">Les vrais contrôles ont lieu à la validation de la commande. Un devis ne réserve rien (RG-03).</p>
+      {% for s in ind.stock %}<div class="ak-controle {% if s.l.quantite <= s.disponible %}ak-controle--ok{% else %}ak-controle--ko{% endif %}"><span class="ak-controle__icone"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true">{% if s.l.quantite <= s.disponible %}<path d="M5 12.5l4.5 4.5L19 7.5"></path>{% else %}<path d="M12 8v5"></path><path d="M12 16v.01"></path>{% endif %}</svg></span><div><p class="ak-controle__titre"><span class="ak-code">{{ s.l.produit.code }}</span> · {{ s.l.quantite|milliers }} demandées</p><p class="ak-petit">{{ s.disponible|milliers }} disponibles{% if s.attente %} ; {% for n in s.commandes %}{{ n }}{% if not forloop.last %}{% if forloop.revcounter == 2 %} et {% else %}, {% endif %}{% endif %}{% endfor %}, en attente, en demandent déjà {{ s.attente|milliers }}{% endif %}.</p></div></div>{% endfor %}
+      <div class="ak-controle {% if ind.credit.depasse %}ak-controle--ko{% else %}ak-controle--ok{% endif %}"><span class="ak-controle__icone"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true">{% if ind.credit.depasse %}<path d="M12 8v5"></path><path d="M12 16v.01"></path>{% else %}<path d="M5 12.5l4.5 4.5L19 7.5"></path>{% endif %}</svg></span><div><p class="ak-controle__titre">En paiement différé{% if ind.credit.depasse %}, accord requis{% endif %}</p><p class="ak-petit">{% if devis.client.paiement_differe_autorise %}L'encours passerait de {{ ind.credit.encours|fcfa }} à {{ ind.credit.apres|fcfa }}, pour un plafond de {{ ind.credit.plafond|fcfa }}{% if ind.credit.depasse %} : accord du gérant (RG-15){% endif %}.{% else %}Client non autorisé au paiement différé.{% endif %} Aucun contrôle en paiement à la livraison.</p></div></div>
+      {% if commercial %}
+      <form class="ak-formulaire u-mt-e4" method="post" action="{% url 'orders:devis_transformer' devis.numero %}">{% csrf_token %}
+        {% include "_champ.html" with champ=form_transformation.mode_reception %}
+        {% include "_champ.html" with champ=form_transformation.mode_reglement %}
+        {% include "_champ.html" with champ=form_transformation.date_souhaitee %}
+        <button class="ak-btn ak-btn--primaire ak-btn--or" type="submit">Transformer en commande</button>
+        <p class="ak-petit u-m-0">La commande garde les prix du devis.</p>
+      </form>
+      {% endif %}
+      {% else %}
+      <p class="ak-carte__sous u-mb-e4">Il ne peut plus être transformé : rééditez-le au prix courant (RG-20).{% if reeditions %} Déjà réédité : {% for n in reeditions %}<a class="ak-code" href="{% url 'orders:devis_detail' n %}">{{ n }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}.{% endif %}</p>
+      {% if commercial %}<form method="post" action="{% url 'orders:devis_reediter' devis.numero %}">{% csrf_token %}<input type="hidden" name="reeditions_vues" value="{{ reeditions|length }}"><button class="ak-btn ak-btn--secondaire" type="submit">{% if reeditions %}Rééditer à nouveau{% else %}Rééditer au prix courant{% endif %}</button></form>{% endif %}
+      {% endif %}
+    </section>
+    {% endif %}
+    <section class="ak-carte" aria-labelledby="titre-client">
+      <div class="ak-carte__tete"><h2 id="titre-client" class="ak-carte__titre">Client</h2>{% if commercial %}<a href="{% url 'clients:fiche' devis.client.pk %}">Fiche client</a>{% endif %}</div>
+      <p class="u-m-0 u-fw-600">{{ devis.client.nom_raison }}</p>
+      <p class="ak-petit u-m-2-0-e3">{{ devis.client.get_type_display }}{% if devis.client.contact %} · contact {{ devis.client.contact }}{% endif %}</p>
+      <dl class="ak-dl"><dt>Remise client</dt><dd>{{ devis.client.remise|floatformat:"-2" }} %</dd>{% if devis.client.paiement_differe_autorise %}<dt>Plafond</dt><dd>{{ devis.client.plafond_credit|fcfa }}</dd><dt>Encours</dt><dd>{{ client_encours|fcfa }}{% if client_retard %} <span class="ak-badge ak-badge--{% if client_retard >= 15 %}retard-fort{% else %}retard{% endif %}">{{ client_retard }} jours de retard</span><br><span class="ak-sec">dont {{ client_echu|fcfa }} échus</span>{% endif %}</dd>{% endif %}</dl>
+    </section>
+    <section class="ak-carte" aria-labelledby="titre-autres">
+      <h2 id="titre-autres" class="ak-carte__titre u-mb-e3">Autres devis</h2>
+      <ul class="ak-liste-simple">{% for d in autres %}<li class="u-fd-column u-ai-stretch u-gap-2"><div class="ak-ligne-entre"><span><a class="ak-code" href="{% url 'orders:devis_detail' d.numero %}">{{ d.numero }}</a> · {{ d.client.nom_raison }}</span><b class="ak-num">{{ d.total|milliers }}</b></div><span class="ak-petit">{% if d.statut == "TRANSFORME" %}Transformé en {{ d.commande.numero }}{% elif d.statut_du_jour == "EXPIRE" %}Expiré le {{ d.date_validite|date:"d/m" }}{% else %}Valable jusqu'au {{ d.date_validite|date:"d/m" }}{% endif %}</span></li>{% endfor %}</ul>
+    </section>
+  </div>
+</div>
+{% endwith %}
+{% endblock %}

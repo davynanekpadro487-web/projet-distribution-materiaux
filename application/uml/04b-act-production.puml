@@ -1,0 +1,20 @@
+@startuml act-production
+!include style.puml
+title Activité - Production et gestion de la casse
+
+|Magasinier|
+start
+:Enregistrer une production\n(quantité produite);
+if (unités cassées ?) then (oui)
+  :Déclarer la casse de production;
+  :Entrer les unités conformes en stock;
+else (non)
+  :Entrer toute la production en stock;
+endif
+:Mettre à jour le stock du produit;
+if (stock disponible sous le seuil ?) then (oui)
+  :Émettre une alerte au gérant;
+else (non)
+endif
+stop
+@enduml

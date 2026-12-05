@@ -1,0 +1,27 @@
+{% load static %}<!doctype html>
+{# Erreur du serveur (audit B7). Gabarit autonome, rendu sans contexte : il ne dépend ni de la base ni de la session. #}
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" href="data:,">
+<title>Erreur du serveur · AYKAN</title>
+<link rel="stylesheet" href="{% static 'aykan/tokens.css' %}">
+<link rel="stylesheet" href="{% static 'aykan/aykan.css' %}">
+<link rel="stylesheet" href="{% static 'aykan/app.css' %}">
+<link rel="stylesheet" href="{% static 'aykan/utilitaires.css' %}">
+</head>
+<body class="ak">
+<main class="ak-connexion">
+  <div class="ak-carte ak-connexion__carte">
+    <div class="ak-connexion__marque"><b>AYKAN</b><i></i></div>
+    <div>
+      <h1>Erreur du serveur</h1>
+      <p class="ak-petit">L'opération n'a pas abouti et rien n'a été enregistré. Réessayez dans un instant&#8239;; si l'erreur revient, prévenez l'administrateur, qui la retrouve dans le journal des erreurs.</p>
+    </div>
+    <a class="ak-btn ak-btn--primaire ak-connexion__envoi" href="/accueil/">Revenir à mon espace</a>
+  </div>
+</main>
+</body>
+</html>

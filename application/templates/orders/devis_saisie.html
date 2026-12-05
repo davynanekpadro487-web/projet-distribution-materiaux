@@ -1,0 +1,31 @@
+{% extends "base_interne.html" %}
+{% load static %}
+{% block titre_page %}Établir un devis{% endblock %}
+{% block contenu %}
+<div class="ak-tete-page">
+  <div><p class="ak-fil"><a href="{% url 'orders:devis' %}">Devis</a></p><h1 class="display">Établir un devis</h1>
+  <p class="ak-sous">Au prix courant, avec les paliers et la remise du client (RG-21). Un devis ne réserve pas de stock (RG-03).</p></div>
+</div>
+<form method="post" novalidate hx-post="{% url 'orders:apercu' %}" hx-trigger="change, keyup changed delay:400ms" hx-target="#apercu" hx-select="#apercu" hx-swap="outerHTML">
+  {% csrf_token %}
+  <input type="hidden" name="mode_reglement" value="A_LA_LIVRAISON">
+  {% include "_erreurs_formulaire.html" %}
+  <div class="ak-deux-colonnes">
+    <section class="ak-carte ak-formulaire ak-principal" aria-labelledby="titre-lignes">
+      {% include "_champ.html" with champ=form.client %}
+      <h2 id="titre-lignes" class="ak-carte__titre">Produits</h2>
+      {{ formset.management_form }}
+      <div id="lignes" class="ak-formulaire">{% for f in formset %}<div class="ak-ligne-saisie" data-ligne>{% include "_champ.html" with champ=f.produit %}{% include "_champ.html" with champ=f.quantite %}</div>{% endfor %}</div>
+      <template id="modele-ligne"><div class="ak-ligne-saisie" data-ligne>{% with f=formset.empty_form %}{% include "_champ.html" with champ=f.produit %}{% include "_champ.html" with champ=f.quantite %}{% endwith %}</div></template>
+      <button class="ak-btn ak-btn--discret u-as-flex-start" type="button" data-ajouter-ligne><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Ajouter un produit</button>
+    </section>
+    <div class="ak-cote">
+      <section class="ak-carte"><h2 class="ak-carte__titre u-mb-e3">Prix</h2>{% include "orders/_apercu.html" %}</section>
+      <div class="ak-pied-formulaire"><a class="ak-btn ak-btn--discret" href="{% url 'orders:devis' %}">Annuler</a><button class="ak-btn ak-btn--primaire" type="submit">Établir le devis</button></div>
+    </div>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}{{ block.super }}
+<script src="{% static 'aykan/js/lignes.js' %}" defer></script>
+{% endblock %}

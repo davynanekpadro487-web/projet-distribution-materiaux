@@ -1,0 +1,20 @@
+{% extends "page_simple.html" %}
+{% block titre_page %}Changer mon mot de passe{% endblock %}
+{% block carte %}
+<div>
+  <h1>{% if oblige %}Choisissez votre mot de passe{% else %}Changer mon mot de passe{% endif %}</h1>
+  <p class="ak-petit u-m-e2-0-0">{% if oblige %}Vous utilisez un mot de passe provisoire. Choisissez-en un que vous seul connaissez.{% else %}Connecté en tant que {{ user.username }}.{% endif %}</p>
+</div>
+<form class="ak-formulaire" method="post" novalidate>
+  {% csrf_token %}
+  {% include "_erreurs_formulaire.html" %}
+  {% include "_champ.html" with champ=form.old_password %}
+  {% include "_champ.html" with champ=form.new_password1 %}
+  {% include "_champ.html" with champ=form.new_password2 %}
+  <button class="ak-btn ak-btn--primaire ak-connexion__envoi" type="submit">Enregistrer le mot de passe</button>
+</form>
+<div class="ak-connexion__pied ak-barre-actions u-jc-space-between">
+  {% if not oblige %}<a href="{% url 'accounts:accueil' %}">Revenir à mon espace</a>{% else %}<span></span>{% endif %}
+  <form method="post" action="{% url 'accounts:deconnexion' %}" class="u-m-0">{% csrf_token %}<button class="ak-lien-bouton" type="submit">Se déconnecter</button></form>
+</div>
+{% endblock %}

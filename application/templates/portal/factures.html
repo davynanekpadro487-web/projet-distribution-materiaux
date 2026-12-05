@@ -1,0 +1,27 @@
+{% extends "base_portail.html" %}
+{% block titre_page %}Mes factures{% endblock %}
+{% block contenu %}
+<div><h1>Mes factures</h1><p class="ak-petit u-m-e1-0-0">{{ client.nom_raison }} · {% if client.paiement_differe_autorise %}paiement différé à {{ client.delai_paiement_jours }} jours{% else %}paiement à la livraison{% endif %}</p></div>
+<section class="ak-carte{% if en_retard %} ak-carte--surveiller{% endif %} u-p-e4 u-d-flex u-fd-column u-gap-e1" aria-label="Solde">
+  <span class="ak-petit">Reste à régler</span>
+  <p class="ak-somme">{{ reste_total|fcfa }}</p>
+  {% if en_retard %}{% with x=en_retard|last %}<span class="ak-petit u-c-danger-texte">En retard : l'échéance{% if en_retard|length > 1 %} la plus ancienne{% endif %} était le {{ x.f.echeance|date:"l j F" }}.</span>{% endwith %}{% endif %}
+  {% if a_venir %}<p class="ak-petit u-m-e2-0-0">À venir : {{ a_venir|fcfa }} de commandes en cours, facturées à leur livraison.</p>{% endif %}
+</section>
+{% for x in lignes %}{% with f=x.f %}
+<section class="ak-carte u-p-e4 u-d-flex u-fd-column u-gap-e2" aria-labelledby="f-{{ f.pk }}">
+  <div class="ak-ligne-entre"><h2 id="f-{{ f.pk }}" class="ak-section-titre ak-code">{{ f.numero }}</h2><span class="ak-badge ak-badge--{% if f.statut == 'PAYEE' %}livree{% else %}attente{% endif %}">{{ f.get_statut_display }}</span></div>
+  <p class="ak-petit u-m-0">{% if f.commande %}Commande <span class="ak-code ak-code--leger">{{ f.commande.numero }}</span>{% else %}Facture émise le {{ f.date|date:"d/m/Y" }}{% endif %}{% if f.echeance %} · échéance {{ f.echeance|date:"d/m" }}{% endif %}{% if x.retard %} <span class="ak-badge ak-badge--{% if x.retard >= 15 %}retard-fort{% else %}retard{% endif %}">{{ x.retard }} jour{{ x.retard|pluralize }} de retard</span>{% endif %}</p>
+  <div class="ak-ligne-entre ak-petit"><span>Montant de la facture</span><span class="ak-num">{{ f.montant|milliers }}</span></div>
+  {% if x.regle %}<div class="ak-ligne-entre ak-petit"><span>Déjà réglé</span><span class="ak-num">{{ x.regle|milliers }}</span></div>{% endif %}
+  {% if x.reste %}<div class="ak-ligne-entre"><b>Reste à régler</b><b class="ak-num">{{ x.reste|fcfa }}</b></div>{% endif %}
+  <div class="ak-barre-actions"><a class="ak-btn ak-btn--secondaire" href="{% url 'payments:facture_pdf' f.numero %}">Télécharger le PDF</a><a href="{% url 'payments:facture' f.numero %}">Voir</a></div>
+</section>
+{% endwith %}{% empty %}
+<section class="ak-carte ak-vide"><p class="ak-vide__titre">Aucune facture pour l'instant</p><p class="ak-petit">Une facture est émise à la livraison de chaque commande.</p></section>
+{% endfor %}
+<section class="ak-carte u-p-e4" aria-labelledby="regler">
+  <h2 id="regler" class="ak-section-titre">Comment régler</h2>
+  <p class="ak-petit u-m-e2-0">Le portail ne prend aucun paiement en ligne. Réglez par Wave ou Orange Money avec le numéro de facture en motif, ou en espèces au bureau d'AYKAN. {{ commercial.nom_affiche|default:"Votre commercial" }} enregistre votre paiement, puis la facture se met à jour ici.</p>
+</section>
+{% endblock %}

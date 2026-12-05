@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Créances</title>
+<link rel="stylesheet" href="../../design/tokens.css">
+<link rel="stylesheet" href="../../design/aykan.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#2176b0}a:hover{color:#1a5c8c}
+.l2-titre{margin:0;font:700 24px/32px var(--font-sans);color:#152733}
+.l2-sous{margin:4px 0 0;font:400 14px/20px var(--font-sans);color:#5b6b78}
+.l2-h2{margin:0;font:600 18px/24px var(--font-sans);color:#152733}
+.l2-petit{font:400 13px/18px var(--font-sans);color:#5b6b78}
+.l2-kpi{padding:16px 20px;display:flex;flex-direction:column;gap:4px}
+.l2-kpi b{font:700 28px/36px var(--font-sans);color:#152733}
+.l2-grille{display:grid;gap:16px}
+.l2-ligne{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.l3-nw{white-space:nowrap}
+</style>
+</helmet>
+<div class="ak" style="display: flex; flex-wrap: wrap; min-height: 980px; background: #f7fafd">
+  <nav class="ak-lateral" aria-label="Navigation principale" style="flex: 1 1 248px; box-sizing: border-box"><div class="ak-marque"><span class="ak-marque__nom">AYKAN</span><span class="ak-marque__filet"></span><span class="ak-marque__sous">Espace commercial</span></div><div><p class="ak-menu__titre">Ventes</p><ul class="ak-menu"><li><a href="Commandes.html"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16.5" rx="2"></rect><path d="M9 3h6v3H9z"></path><path d="M9 11h6M9 15h4"></path></svg>Commandes<span class="ak-menu__compte">3</span></a></li><li><a href="#"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6M9 17h6"></path></svg>Devis</a></li><li><a href="#"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"></path><path d="M18 14.6a6.5 6.5 0 0 1 3.5 5.4"></path></svg>Clients</a></li></ul></div><div><p class="ak-menu__titre">Opérations</p><ul class="ak-menu"><li><a href="Planification.html"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h11v9.5H3z"></path><path d="M14 9.5h4l3 3.5v3h-7"></path><circle cx="7" cy="17.5" r="1.75"></circle><circle cx="17" cy="17.5" r="1.75"></circle></svg>Livraisons<span class="ak-menu__compte">2</span></a></li><li><a href="#"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M3 10h18"></path><path d="M15.5 14.5h2"></path></svg>Encaissements<span class="ak-menu__compte">1</span></a></li><li><a href="Creances.html" aria-current="page"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5.5"></circle><path d="M15.5 9.3a5.5 5.5 0 1 1-6.2 6.2"></path></svg>Créances<span class="ak-menu__compte">3</span></a></li></ul></div></nav>
+  <div style="flex: 999 1 900px; min-width: 0; display: flex; flex-direction: column">
+    <header class="ak-entete" style="flex-wrap: wrap; height: auto; min-height: 64px; padding: 12px 32px">
+      <div class="ak-recherche"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.3-4.3"></path></svg><input class="ak-input" aria-label="Rechercher" placeholder="Commande, client, produit, plaque…"><kbd class="ak-raccourci">Ctrl K</kbd></div>
+      <div class="ak-utilisateur"><span class="ak-avatar">MK</span><span>Marie Kouassi<br><span style="color: #5b6b78">Commerciale</span></span></div>
+    </header>
+    <main style="padding: 24px 32px 40px; display: flex; flex-direction: column; gap: 24px">
+<div class="l2-ligne" style="flex-wrap: wrap">
+  <div><h1 class="l2-titre">Créances</h1><p class="l2-sous">Jeudi 5 novembre 2026 · 3 sociétés en retard de paiement</p></div>
+  <button class="ak-btn ak-btn--secondaire" type="button">Exporter la liste de relance</button>
+</div>
+<div class="l2-grille" style="grid-template-columns: repeat(4, minmax(0, 1fr))">
+  <div class="ak-carte l2-kpi"><span class="l2-petit">Échu</span><b class="ak-num">2 450 000</b><span class="l2-petit">FCFA · 3 sociétés</span></div>
+  <div class="ak-carte l2-kpi"><span class="l2-petit">À échoir</span><b class="ak-num">918 800</b><span class="l2-petit">FCFA · 2 sociétés, dès le 18/11</span></div>
+  <div class="ak-carte l2-kpi"><span class="l2-petit">Encours total</span><b class="ak-num">3 368 800</b><span class="l2-petit">FCFA</span></div>
+  <div class="ak-carte ak-carte--surveiller l2-kpi"><span class="l2-petit">Plus ancien retard</span><b class="ak-num">24 jours</b><span class="l2-petit">Promotion Riviera Sud</span></div>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start">
+  <section class="ak-carte" style="padding: 20px 24px; display: flex; flex-direction: column; gap: 12px">
+    <h2 class="l2-h2">Liste de relance</h2>
+    <div class="ak-tableau-cadre"><table class="ak-tableau"><thead><tr><th>Société et facture</th><th class="ak-droite">Reste dû (FCFA)</th><th>Échéance</th><th>Retard</th><th>Relance</th></tr></thead><tbody><tr style="background: #f0f7fc"><td><b>Promotion Riviera Sud</b><br><span class="ak-code l2-petit">FAC-0087</span><br><span class="ak-badge ak-badge--annulee">Impayée</span></td><td class="ak-droite ak-num"><b>1 300 000</b></td><td class="ak-num">12/10</td><td><span class="ak-badge ak-badge--retard-fort">24 jours</span></td><td class="l2-petit">28/10 · WhatsApp</td></tr><tr><td><b>Kouadio Bâtiment</b><br><span class="ak-code l2-petit">FAC-0091</span><br><span class="ak-badge ak-badge--attente">Partiellement payée</span></td><td class="ak-droite ak-num"><b>750 000</b></td><td class="ak-num">20/10</td><td><span class="ak-badge ak-badge--retard-fort">16 jours</span></td><td class="l2-petit">30/10 · appel</td></tr><tr><td><b>Groupe Lagune BTP</b><br><span class="ak-code l2-petit">FAC-0094</span><br><span class="ak-badge ak-badge--annulee">Impayée</span></td><td class="ak-droite ak-num"><b>400 000</b></td><td class="ak-num">28/10</td><td><span class="ak-badge ak-badge--retard">8 jours</span></td><td class="l2-petit">Aucune</td></tr><tr><td><b>Ébène Construction</b><br><span class="ak-code l2-petit">FAC-0098</span><br><span class="ak-badge ak-badge--annulee">Impayée</span></td><td class="ak-droite ak-num"><b>650 000</b></td><td class="ak-num">18/11</td><td><span class="l2-petit">dans 13 jours</span></td><td class="l2-petit">—</td></tr><tr><td><b>Promotion Riviera Sud</b><br><span class="ak-code l2-petit">FAC-0100</span><br><span class="ak-badge ak-badge--annulee">Impayée</span></td><td class="ak-droite ak-num"><b>268 800</b></td><td class="ak-num">05/12</td><td><span class="l2-petit">dans 30 jours</span></td><td class="l2-petit">—</td></tr></tbody></table></div>
+    <p class="l2-petit" style="margin: 0">Triée par retard. Badge orange : moins de 15 jours ; rouge : 15 jours et plus. Une facture est émise à la livraison qui solde la commande, à 30 jours en paiement différé (<span class="l3-nw">RG-23</span>). Kouadio Bâtiment a réglé 250 000 sur 1 000 000 le 22/10.</p>
+  </section>
+  <section class="ak-carte" style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
+    <div><h2 class="l2-h2">Promotion Riviera Sud</h2><p class="l2-petit" style="margin: 4px 0 0">Société · encours 1 568 800 FCFA, plafond 3 000 000 FCFA · contact : M. Bamba, <span class="l3-nw">07 01 22 33 44</span></p></div>
+    <div style="padding: 12px 16px; border-radius: 10px; background: #fbe4e4; color: #992f2f; font: 600 14px/20px var(--font-sans)">1 300 000 FCFA dus depuis le 12 octobre</div>
+    <div style="display: flex; flex-direction: column; gap: 10px" class="l2-petit">
+      <span><b style="color: #152733">12/09</b> · Livraison <span class="l3-nw">CMD-0004</span>, facture <span class="l3-nw">FAC-0087</span> à 30 jours</span>
+      <span><b style="color: #152733">28/10</b> · Relance WhatsApp, sans réponse</span>
+      <span><b style="color: #152733">02/11</b> · Appel : paiement promis pour le samedi 7 novembre</span>
+      <span><b style="color: #152733">05/11</b> · Livraison <span class="l3-nw">CMD-0011</span>, facture <span class="l3-nw">FAC-0100</span> de 268 800 FCFA, échéance 05/12</span>
+    </div>
+    <p style="margin: 0; font: 400 14px/20px var(--font-sans)"><b>Prochaine action :</b> vérifier le paiement promis samedi ; sinon, prévenir le gérant.</p>
+    <button class="ak-btn ak-btn--primaire" type="button"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Enregistrer un paiement</button>
+    <button class="ak-btn ak-btn--secondaire" type="button">Relancer par WhatsApp</button>
+  </section>
+</div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

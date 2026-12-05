@@ -1,0 +1,199 @@
+/* Inter, police variable 100-900, auto-hébergée (licence OFL, fonts/LICENSE-Inter-OFL.txt) : aucun appel externe, disponible hors ligne. */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/inter-latin-wght-normal.woff2") format("woff2"); }
+/* AYKAN Gestion — composants (classes ak-*). Toutes les valeurs viennent de tokens.css. */
+
+.ak, .ak *, .ak *::before, .ak *::after { box-sizing: border-box; }
+.ak { font-family: var(--font-sans); font-size: 16px; line-height: 24px; color: var(--texte); -webkit-font-smoothing: antialiased; }
+.ak-apercu { padding: var(--space-6); background: var(--fond); }
+.ak-num { font-variant-numeric: tabular-nums; }
+.ak-code { font-weight: 600; font-variant-numeric: tabular-nums; font-feature-settings: "cv05" 1, "cv08" 1, "zero" 1; white-space: nowrap; }
+.ak :focus-visible { outline: 2px solid var(--ciel-600); outline-offset: 2px; }
+.ak-ico { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.ak-ico--sm { width: 16px; height: 16px; }
+.ak-pile { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.ak-col { display: flex; flex-direction: column; gap: var(--space-4); }
+.ak-legende-apercu { font: 500 12px/16px var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; color: var(--texte-2); margin: 0 0 var(--space-2); }
+
+/* ---------- Bouton ---------- */
+.ak-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); height: var(--hauteur-champ); padding: 0 var(--space-4); border: 1px solid transparent; border-radius: var(--radius-sm); font: 600 14px/20px var(--font-sans); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color .12s ease, border-color .12s ease; }
+.ak-btn--primaire { background: var(--ciel-600); color: var(--blanc); }
+.ak-btn--primaire:hover { background: var(--ciel-700); }
+.ak-btn--secondaire { background: var(--blanc); color: var(--ciel-600); border-color: var(--ciel-600); }
+.ak-btn--secondaire:hover { background: var(--ciel-50); }
+.ak-btn--discret { background: transparent; color: var(--ciel-600); padding: 0 var(--space-3); }
+.ak-btn--discret:hover { background: var(--ciel-50); }
+.ak-btn--danger { background: var(--danger); color: var(--blanc); }
+.ak-btn--danger:hover { background: var(--danger-texte); }
+.ak-btn:disabled, .ak-btn[aria-disabled="true"] { background: var(--fond); color: var(--texte-off); border-color: var(--bordure); cursor: not-allowed; }
+.ak-btn--terrain { height: var(--hauteur-terrain); width: 100%; padding: 0 var(--space-6); font-size: 16px; line-height: 24px; }
+.ak-btn--or::after { content: ""; position: absolute; inset: -4px; border-radius: var(--radius-md); padding: 2px; background: var(--metal-or); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; pointer-events: none; }
+.ak-spinner { width: 16px; height: 16px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: ak-tourne .8s linear infinite; }
+@keyframes ak-tourne { to { transform: rotate(360deg); } }
+
+/* ---------- Champ ---------- */
+.ak-champ { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ak-champ__libelle { font: 600 14px/20px var(--font-sans); color: var(--texte); }
+.ak-requis { color: var(--danger-texte); margin-left: 2px; }
+.ak-input, .ak-select { height: var(--hauteur-champ); width: 100%; padding: 0 var(--space-3); border: 1px solid var(--bordure-champ); border-radius: var(--radius-sm); background-color: var(--blanc); font: 400 16px/24px var(--font-sans); color: var(--texte); }
+.ak-input::placeholder { color: var(--texte-2); }
+.ak-input:hover, .ak-select:hover { border-color: var(--texte-2); }
+.ak-input:focus, .ak-select:focus { outline: 2px solid var(--ciel-600); outline-offset: 1px; border-color: var(--ciel-600); }
+.ak-input:disabled, .ak-select:disabled { background-color: var(--fond); color: var(--texte-off); border-color: var(--bordure); }
+.ak-saisie { position: relative; }
+.ak-saisie .ak-input { padding-right: 64px; text-align: right; font-variant-numeric: tabular-nums; }
+.ak-saisie__unite { position: absolute; right: var(--space-3); top: 50%; transform: translateY(-50%); font: 500 14px/20px var(--font-sans); color: var(--texte-2); pointer-events: none; }
+.ak-champ__aide { font: 400 14px/20px var(--font-sans); color: var(--texte-2); }
+.ak-champ--erreur .ak-input { border-color: var(--danger); box-shadow: inset 0 0 0 1px var(--danger); }
+.ak-champ__erreur { display: flex; align-items: center; gap: 6px; font: 500 14px/20px var(--font-sans); color: var(--danger-texte); }
+.ak-select { appearance: none; -webkit-appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b6b78' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 16px; }
+
+/* ---------- Sélecteurs ---------- */
+.ak-case { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--cible-tactile); font: 400 16px/24px var(--font-sans); cursor: pointer; }
+.ak-case input { width: 20px; height: 20px; margin: 0; accent-color: var(--ciel-600); }
+.ak-interrupteur { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--cible-tactile); font: 400 16px/24px var(--font-sans); cursor: pointer; }
+.ak-interrupteur input { appearance: none; -webkit-appearance: none; position: relative; width: 40px; height: 24px; margin: 0; border-radius: var(--radius-pill); background: var(--bordure-champ); cursor: pointer; transition: background-color .15s ease; }
+.ak-interrupteur input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--blanc); transition: transform .15s ease; }
+.ak-interrupteur input:checked { background: var(--ciel-600); }
+.ak-interrupteur input:checked::after { transform: translateX(16px); }
+.ak-segment { display: inline-flex; padding: 3px; gap: 2px; background: var(--fond); border: 1px solid var(--bordure-champ); border-radius: var(--radius-sm); }
+.ak-segment button { height: 32px; padding: 0 var(--space-3); border: 0; border-radius: 4px; background: transparent; font: 500 14px/20px var(--font-sans); color: var(--texte-2); cursor: pointer; }
+.ak-segment button[aria-pressed="true"] { background: var(--blanc); color: var(--texte); font-weight: 600; box-shadow: var(--ombre-1); }
+
+/* ---------- Tableau ---------- */
+.ak-tableau-cadre { background: var(--blanc); border: 1px solid var(--bordure); border-radius: var(--radius-md); overflow: hidden; }
+.ak-tableau { width: 100%; border-collapse: collapse; font: 400 14px/20px var(--font-sans); color: var(--texte); }
+.ak-tableau th { text-align: left; padding: 10px var(--space-4); background: var(--fond); border-bottom: 1px solid var(--bordure); font: 500 12px/16px var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; color: var(--texte-2); white-space: nowrap; }
+.ak-tableau td { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--bordure); vertical-align: middle; }
+.ak-tableau tbody tr:last-child td { border-bottom: 0; }
+.ak-tableau tbody tr:hover { background: var(--ciel-50); }
+.ak-tableau .ak-droite { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ak-tableau .ak-code { color: var(--texte); }
+.ak-tableau .ak-sec { color: var(--texte-2); }
+.ak-tri { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; cursor: pointer; }
+
+/* ---------- Carte ---------- */
+.ak-carte { position: relative; background: var(--blanc); border: 1px solid var(--bordure); border-radius: var(--radius-md); box-shadow: var(--ombre-1); padding: var(--space-6); }
+.ak-carte__tete { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); }
+.ak-carte__titre { margin: 0; font: 600 20px/28px var(--font-sans); }
+.ak-carte--surveiller { border-top-color: transparent; }
+.ak-carte--surveiller::before { content: ""; position: absolute; top: -1px; left: -1px; right: -1px; height: var(--filet-or); border-radius: var(--radius-md) var(--radius-md) 0 0; background: var(--metal-or); }
+.ak-surveiller { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/16px var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; color: var(--or-800); }
+.ak-kpi { display: flex; flex-direction: column; gap: var(--space-2); }
+.ak-kpi__libelle { font: 500 14px/20px var(--font-sans); color: var(--texte-2); }
+.ak-kpi__valeur { font: 700 36px/40px var(--font-sans); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--texte); }
+.ak-kpi__unite { margin-left: 4px; font: 600 16px/24px var(--font-sans); letter-spacing: 0; color: var(--texte-2); }
+.ak-tendance { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; font: 500 14px/20px var(--font-sans); font-variant-numeric: tabular-nums; }
+.ak-tendance--hausse { color: var(--succes); }
+.ak-tendance--baisse { color: var(--danger-texte); }
+.ak-tendance span { color: var(--texte-2); }
+
+/* ---------- Badge de statut ---------- */
+.ak-badge { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px 0 8px; border-radius: var(--radius-pill); font: 600 12px/16px var(--font-sans); white-space: nowrap; }
+.ak-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.ak-badge--attente { color: var(--attente-texte); background: var(--attente-fond); }
+.ak-badge--validee { color: var(--validee-texte); background: var(--validee-fond); }
+.ak-badge--preparation { color: var(--preparation-texte); background: var(--preparation-fond); }
+.ak-badge--livraison { color: var(--livraison-texte); background: var(--livraison-fond); }
+.ak-badge--livree { color: var(--succes); background: var(--succes-fond); }
+.ak-badge--annulee { color: var(--danger-texte); background: var(--danger-fond); }
+.ak-badge--cloturee { color: var(--texte-2); background: var(--rail); }
+/* Retard d'une créance : à ne pas confondre avec un statut. Moins de 15 jours = --retard, 15 jours et plus = --retard-fort. */
+.ak-badge--retard { color: var(--attente-texte); background: var(--attente-fond); }
+.ak-badge--retard-fort { color: var(--danger-texte); background: var(--danger-fond); }
+
+/* ---------- Jauge de stock ---------- */
+.ak-jauge { display: flex; flex-direction: column; gap: var(--space-2); min-width: 180px; }
+.ak-jauge__barre { position: relative; height: 12px; }
+.ak-jauge__piste { display: flex; height: 100%; overflow: hidden; border-radius: var(--radius-pill); background: var(--rail); }
+.ak-jauge__dispo { background: var(--succes); }
+.ak-jauge__reserve { background: repeating-linear-gradient(135deg, var(--ciel-600) 0 2px, var(--ciel-100) 2px 6px); }
+.ak-jauge--critique .ak-jauge__dispo { background: var(--danger); }
+.ak-jauge__seuil { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--texte); }
+.ak-jauge__legende { display: flex; flex-wrap: wrap; gap: 4px var(--space-4); font: 400 14px/20px var(--font-sans); font-variant-numeric: tabular-nums; color: var(--texte-2); }
+.ak-jauge__legende b { font-weight: 600; color: var(--texte); }
+.ak-pastille { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; vertical-align: -1px; }
+.ak-pastille--dispo { background: var(--succes); }
+.ak-pastille--critique { background: var(--danger); }
+.ak-pastille--reserve { background: repeating-linear-gradient(135deg, var(--ciel-600) 0 2px, var(--ciel-100) 2px 5px); }
+.ak-pastille--seuil { width: 2px; height: 12px; border-radius: 1px; background: var(--texte); vertical-align: -2px; margin-right: 8px; }
+
+/* ---------- Étapes ---------- */
+.ak-etapes { display: flex; margin: 0; padding: 0; list-style: none; }
+.ak-etapes li { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); text-align: center; font: 500 14px/20px var(--font-sans); color: var(--texte-2); }
+.ak-etapes li::before { content: ""; position: absolute; top: 11px; left: calc(-50% + 16px); right: calc(50% + 16px); height: 2px; border-radius: 1px; background: var(--bordure); }
+.ak-etapes li:first-child::before { display: none; }
+.ak-etapes__rond { position: relative; z-index: 1; display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid var(--bordure-champ); border-radius: 50%; background: var(--blanc); color: var(--blanc); }
+.ak-etapes__date { font: 400 12px/16px var(--font-sans); font-variant-numeric: tabular-nums; color: var(--texte-2); }
+.ak-etapes .fait, .ak-etapes .actuel { color: var(--texte); }
+.ak-etapes .fait::before, .ak-etapes .actuel::before { background: var(--ciel-600); }
+.ak-etapes .fait .ak-etapes__rond { border-color: var(--ciel-600); background: var(--ciel-600); }
+.ak-etapes .actuel { font-weight: 700; }
+.ak-etapes .actuel .ak-etapes__rond { border-color: var(--ciel-600); box-shadow: 0 0 0 4px var(--ciel-100); }
+.ak-etapes .actuel .ak-etapes__rond::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ciel-600); }
+.ak-etapes .bloque .ak-etapes__rond { border-color: var(--danger); }
+
+/* ---------- Alerte ---------- */
+.ak-alerte { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-md); }
+.ak-alerte > .ak-ico { margin-top: 2px; }
+.ak-alerte__corps { flex: 1; min-width: 0; }
+.ak-alerte__titre { margin: 0; font: 600 16px/24px var(--font-sans); color: var(--texte); }
+.ak-alerte__texte { margin: 2px 0 0; font: 400 14px/20px var(--font-sans); color: var(--texte); }
+.ak-alerte .ak-btn { flex: none; }
+.ak-alerte--info { background: var(--ciel-50); }
+.ak-alerte--info > .ak-ico { color: var(--ciel-600); }
+.ak-alerte--attention { background: var(--attente-fond); }
+.ak-alerte--attention > .ak-ico { color: var(--attente-texte); }
+.ak-alerte--succes { background: var(--succes-fond); }
+.ak-alerte--succes > .ak-ico { color: var(--succes); }
+.ak-alerte--danger { background: var(--danger-fond); }
+.ak-alerte--danger > .ak-ico { color: var(--danger-texte); }
+
+/* ---------- Modale ---------- */
+.ak-voile { display: grid; place-items: center; padding: var(--space-8); background: rgba(21, 39, 51, 0.48); }
+.ak-modale { width: min(480px, 100%); background: var(--blanc); border-radius: var(--radius-md); box-shadow: var(--ombre-3); }
+.ak-modale__tete { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); padding: var(--space-6) var(--space-6) 0; }
+.ak-modale__titre { margin: 0; font: 600 20px/28px var(--font-sans); }
+.ak-modale__corps { padding: var(--space-4) var(--space-6); font: 400 16px/24px var(--font-sans); }
+.ak-modale__pied { display: flex; justify-content: flex-end; gap: var(--space-3); padding: var(--space-2) var(--space-6) var(--space-6); }
+.ak-fermer { display: grid; place-items: center; width: 40px; height: 40px; margin: -8px -8px 0 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--texte-2); cursor: pointer; }
+.ak-fermer:hover { background: var(--fond); color: var(--texte); }
+
+/* ---------- Navigation ---------- */
+.ak-lateral { display: flex; flex-direction: column; gap: var(--space-8); width: 248px; padding: var(--space-6) var(--space-3); background: var(--ciel-700); color: var(--blanc); }
+.ak-marque { display: flex; flex-direction: column; gap: 6px; padding: 0 var(--space-3); }
+.ak-marque__nom { font: 700 22px/28px var(--font-sans); letter-spacing: 0.08em; color: var(--blanc); }
+.ak-marque__filet { width: 40px; height: var(--filet-or); border-radius: 2px; background: var(--metal-or); }
+.ak-marque__sous { font: 500 12px/16px var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; color: rgba(255, 255, 255, 0.82); }
+.ak-menu { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.ak-menu a { position: relative; display: flex; align-items: center; gap: var(--space-3); height: var(--cible-tactile); padding: 0 var(--space-3); border-radius: var(--radius-sm); font: 500 15px/20px var(--font-sans); color: rgba(255, 255, 255, 0.88); text-decoration: none; }
+.ak-menu a:hover { background: rgba(255, 255, 255, 0.08); color: var(--blanc); }
+.ak-menu a[aria-current="page"] { background: rgba(10, 30, 48, 0.34); color: var(--blanc); font-weight: 600; }
+.ak-menu a[aria-current="page"] .ak-ico { color: var(--or-200); }
+.ak-menu a[aria-current="page"]::after { content: ""; position: absolute; right: var(--space-3); top: 50%; width: 8px; height: 14px; margin-top: -7px; border-radius: 2px; background: var(--metal-or); }
+.ak-menu__compte { margin-left: auto; min-width: 24px; height: 20px; padding: 0 6px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.16); font: 600 12px/20px var(--font-sans); text-align: center; font-variant-numeric: tabular-nums; color: var(--blanc); }
+.ak-menu a[aria-current="page"] .ak-menu__compte { margin-right: 20px; }
+.ak-menu__titre { margin: 0 0 var(--space-2); padding: 0 var(--space-3); font: 500 12px/16px var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; color: rgba(255, 255, 255, 0.82); }
+.ak-entete { display: flex; align-items: center; gap: var(--space-4); height: var(--space-16); padding: 0 var(--space-8); background: var(--blanc); border-bottom: 1px solid var(--bordure); }
+.ak-recherche { position: relative; flex: 1; max-width: 420px; }
+.ak-recherche .ak-input { padding-left: 40px; background-color: var(--fond); }
+.ak-recherche .ak-ico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--texte-2); }
+.ak-raccourci { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); padding: 0 6px; border: 1px solid var(--bordure-champ); border-radius: 4px; font: 500 12px/18px var(--font-sans); color: var(--texte-2); background: var(--blanc); }
+.ak-utilisateur { display: flex; align-items: center; gap: var(--space-3); margin-left: auto; font: 500 14px/20px var(--font-sans); }
+.ak-avatar { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--ciel-100); color: var(--ciel-700); font: 700 14px/20px var(--font-sans); }
+.ak-barre-bas { display: flex; padding: 0 var(--space-2); background: var(--blanc); border-top: 1px solid var(--bordure); }
+.ak-barre-bas a { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: var(--space-16); font: 500 12px/16px var(--font-sans); color: var(--texte-2); text-decoration: none; }
+.ak-barre-bas a[aria-current="page"] { color: var(--ciel-600); font-weight: 600; }
+.ak-barre-bas a[aria-current="page"]::before { content: ""; position: absolute; top: 0; left: 30%; right: 30%; height: var(--filet-or); border-radius: 0 0 2px 2px; background: var(--metal-or); }
+
+/* ---------- Indicateur réseau ---------- */
+.ak-reseau { display: inline-flex; align-items: center; gap: var(--space-2); height: 32px; padding: 0 var(--space-3); border-radius: var(--radius-pill); font: 600 14px/20px var(--font-sans); white-space: nowrap; }
+.ak-reseau--hors-ligne { background: var(--attente-fond); color: var(--attente-texte); }
+.ak-reseau--sync { background: var(--ciel-100); color: var(--ciel-700); }
+.ak-reseau--ok { background: var(--succes-fond); color: var(--succes); }
+.ak-reseau__compte { display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: var(--radius-pill); background: var(--attente-texte); color: var(--blanc); font: 700 12px/16px var(--font-sans); font-variant-numeric: tabular-nums; }
+.ak-reseau--sync .ak-ico { animation: ak-tourne 1.2s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ak-spinner, .ak-reseau--sync .ak-ico { animation-duration: 3s; }
+  .ak-btn, .ak-interrupteur input, .ak-interrupteur input::after { transition: none; }
+}

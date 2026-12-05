@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Comptes et rôles — espace administration</title>
+<link rel="stylesheet" href="../../design/tokens.css">
+<link rel="stylesheet" href="../../design/aykan.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#2176b0}a:hover{color:#1a5c8c}
+.l3-nw{white-space:nowrap}
+.l3-sous{margin:4px 0 0;font:400 14px/20px var(--font-sans);color:#5b6b78}
+.l3-petit{font:400 14px/20px var(--font-sans);color:#5b6b78}
+.l3-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.l3-membre{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.l3-membre .ak-avatar{width:32px;height:32px;font-size:13px}
+.l3-role{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:#e6eef4;font:500 13px/16px var(--font-sans);color:#152733;white-space:nowrap}
+.l3-etat{display:inline-flex;align-items:center;gap:6px;font:500 14px/20px var(--font-sans);color:#152733;white-space:nowrap}
+.l3-etat::before{content:"";width:8px;height:8px;border-radius:50%;background:#1c6b46}
+.l3-etat--off{color:#5b6b78}
+.l3-etat--off::before{background:#9aa8b2}
+.l3-choix{display:flex;gap:12px;align-items:flex-start;padding:9px 12px;border:1px solid #dce6ee;border-radius:6px;cursor:pointer}
+.l3-choix input{flex:none;width:20px;height:20px;margin:0;accent-color:#2176b0}
+.l3-choix b{display:block;font:600 15px/20px var(--font-sans);color:#152733}
+.l3-choix span{display:block;font:400 13px/18px var(--font-sans);color:#5b6b78}
+.l3-choix--actif{border-color:#2176b0;box-shadow:inset 0 0 0 1px #2176b0;background:#f0f7fc}
+.l3-oui{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#dcf2e8;color:#1c6b46;vertical-align:middle}
+.l3-non{color:#5b6b78}
+.l3-matrice td,.l3-matrice th{text-align:center}
+.l3-matrice td:first-child,.l3-matrice th:first-child,.l3-matrice td:nth-child(2),.l3-matrice th:nth-child(2){text-align:left}
+</style>
+</helmet>
+<div class="ak" style="display: flex; flex-wrap: wrap; min-height: 1790px; background: #f7fafd">
+  <nav class="ak-lateral" aria-label="Navigation principale" style="flex: 1 1 248px; box-sizing: border-box">
+    <div class="ak-marque"><span class="ak-marque__nom">AYKAN</span><span class="ak-marque__filet"></span><span class="ak-marque__sous">Espace administration</span></div>
+    <div>
+      <p class="ak-menu__titre">Administration</p>
+      <ul class="ak-menu">
+        <li><a href="Comptes-roles.html" aria-current="page"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"></path><path d="M18 14.6a6.5 6.5 0 0 1 3.5 5.4"></path></svg>Comptes et rôles</a></li>
+        <li><a href="Catalogue-prix.html"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"></path><path d="M3 8l9 5 9-5"></path><path d="M12 13v8"></path></svg>Catalogue et prix</a></li>
+        <li><a href="#"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M3 10h18"></path><path d="M15.5 14.5h2"></path></svg>Clients et crédit</a></li>
+        <li><a href="#"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h11v9.5H3z"></path><path d="M14 9.5h4l3 3.5v3h-7"></path><circle cx="7" cy="17.5" r="1.75"></circle><circle cx="17" cy="17.5" r="1.75"></circle></svg>Camions</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ak-menu__titre">Paramètres</p>
+      <ul class="ak-menu">
+        <li><a href="#"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path><circle cx="15" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></svg>Seuils et alertes</a></li>
+        <li><a href="#"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg>Journal des actions</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <header class="ak-entete" style="flex-wrap: wrap; height: auto; min-height: 64px; padding: 12px 32px">
+      <div class="ak-recherche">
+        <svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.3-4.3"></path></svg>
+        <input class="ak-input" aria-label="Rechercher" placeholder="Compte, produit, client, plaque…">
+        <kbd class="ak-raccourci">Ctrl K</kbd>
+      </div>
+      <div class="ak-utilisateur"><span class="ak-avatar">AC</span><span>Awa Coulibaly<br><span style="color: #5b6b78">Administratrice</span></span></div>
+    </header>
+    <main style="width: 100%; max-width: 1200px; box-sizing: border-box; padding: 32px; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div>
+          <h1 class="display" style="margin: 0; color: #152733">Comptes et rôles</h1>
+          <p class="l3-sous">Équipe AYKAN · 6 comptes actifs, 1 désactivé · un seul rôle par compte</p>
+        </div>
+        <a class="ak-btn ak-btn--primaire" href="#"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nouveau compte</a>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+        <div style="flex: 2 1 740px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+            <div class="ak-segment" role="group" aria-label="Type de compte">
+              <button aria-pressed="true">Équipe <span class="ak-num" style="color: #5b6b78">7</span></button>
+              <button aria-pressed="false">Clients du portail <span class="ak-num">5</span></button>
+            </div>
+            <select class="ak-select" aria-label="Rôle" style="width: 180px"><option>Tous les rôles</option></select>
+          </div>
+          <div class="ak-tableau-cadre" style="overflow-x: auto">
+            <table class="ak-tableau">
+              <thead><tr><th>Membre</th><th>Rôle</th><th>Connexion</th><th>État</th><th><span class="l3-sr">Action</span></th></tr></thead>
+              <tbody>
+                <tr><td><div class="l3-membre"><span class="ak-avatar">SA</span><div><b>Serge Aka</b><br><span class="ak-code ak-sec" style="font-weight: 500">s.aka</span></div></div></td><td><span class="l3-role">Gérant</span></td><td class="ak-num l3-nw">Aujourd'hui 10:40</td><td><span class="l3-etat">Actif</span></td><td><a href="#">Modifier</a></td></tr>
+                <tr><td><div class="l3-membre"><span class="ak-avatar">AC</span><div><b>Awa Coulibaly</b><br><span class="ak-code ak-sec" style="font-weight: 500">a.coulibaly</span><span class="ak-sec"> · vous</span></div></div></td><td><span class="l3-role">Administratrice</span></td><td>En ligne</td><td><span class="l3-etat">Actif</span></td><td><a href="#">Modifier</a></td></tr>
+                <tr><td><div class="l3-membre"><span class="ak-avatar">MK</span><div><b>Marie Kouassi</b><br><span class="ak-code ak-sec" style="font-weight: 500">m.kouassi</span></div></div></td><td><span class="l3-role">Commerciale</span></td><td class="ak-num l3-nw">Aujourd'hui 08:12</td><td><span class="l3-etat">Actif</span></td><td><a href="#">Modifier</a></td></tr>
+                <tr><td><div class="l3-membre"><span class="ak-avatar">PN</span><div><b>Paul N'Guessan</b><br><span class="ak-code ak-sec" style="font-weight: 500">p.nguessan</span></div></div></td><td><span class="l3-role">Magasinier</span></td><td class="ak-num l3-nw">Aujourd'hui 06:20</td><td><span class="l3-etat">Actif</span></td><td><a href="#">Modifier</a></td></tr>
+                <tr><td><div class="l3-membre"><span class="ak-avatar">KI</span><div><b>Koné Ibrahim</b><br><span class="ak-code ak-sec" style="font-weight: 500">i.kone</span></div></div></td><td><span class="l3-role">Chauffeur</span> <span class="ak-code ak-sec" style="font-weight: 500">AB-1234-CI</span></td><td class="ak-num l3-nw">Aujourd'hui 06:55</td><td><span class="l3-etat">Actif</span></td><td><a href="#">Modifier</a></td></tr>
+                <tr><td><div class="l3-membre"><span class="ak-avatar">TM</span><div><b>Traoré Moussa</b><br><span class="ak-code ak-sec" style="font-weight: 500">m.traore</span></div></div></td><td><span class="l3-role">Chauffeur</span> <span class="ak-code ak-sec" style="font-weight: 500">AB-5678-CI</span></td><td class="ak-num l3-nw">Hier 17:30</td><td><span class="l3-etat">Actif</span></td><td><a href="#">Modifier</a></td></tr>
+                <tr style="background: #f7fafd"><td><div class="l3-membre"><span class="ak-avatar" style="background: #e6eef4; color: #5b6b78">KY</span><div><b style="color: #5b6b78">Kouamé Yao</b><br><span class="ak-code ak-sec" style="font-weight: 500">y.kouame</span></div></div></td><td><span class="l3-role">Chauffeur</span></td><td class="ak-num ak-sec">29/09</td><td><span class="l3-etat l3-etat--off">Désactivé</span><br><span class="ak-sec ak-num" style="padding-left: 14px">le 30/09</span></td><td><a href="#">Réactiver</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="l3-petit" style="margin: 0">Un compte n'est jamais supprimé&nbsp;: on le désactive. Les livraisons et encaissements de Kouamé Yao restent dans l'historique (<span class="l3-nw">RG-07, NF-09</span>).</p>
+          <section class="ak-carte" style="padding: 16px 20px; display: flex; gap: 16px; align-items: flex-start" aria-labelledby="portail">
+            <span style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: #f0f7fc; color: #2176b0; display: grid; place-items: center"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"></circle><path d="M3.5 20a6.5 6.5 0 0 1 11.5-4.2"></path><path d="M16 19.5l2 2 4-4.5"></path></svg></span>
+            <div style="flex: 1; min-width: 0">
+              <h2 id="portail" style="margin: 0; font: 600 16px/24px var(--font-sans)">Compte client en attente&nbsp;: SCI Les Palmiers</h2>
+              <p class="l3-petit" style="margin: 2px 0 0">Créé aujourd'hui à 09:31 depuis le lien envoyé par Marie Kouassi. C'est elle qui le valide avant la première commande (<span class="l3-nw">F-04, RG-18</span>). Vous fixez ensuite le plafond et, pour une société, l'accès au paiement différé (<span class="l3-nw">RG-15</span>).</p>
+            </div>
+            <a class="ak-btn ak-btn--discret" href="#" style="flex: none">Comptes clients</a>
+          </section>
+        </div>
+
+        <section class="ak-carte" style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px; padding: 20px 24px 24px" aria-labelledby="nouveau">
+          <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+            <div><h2 id="nouveau" class="ak-carte__titre">Nouveau compte</h2><p class="l3-petit" style="margin: 2px 0 0">Membre de l'équipe (<span class="l3-nw">F-02, F-03</span>). La création est inscrite au journal (<span class="l3-nw">F-05</span>).</p></div>
+            <button class="ak-fermer" type="button" aria-label="Fermer" style="margin: -8px 0 0 0"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"></path></svg></button>
+          </div>
+          <div class="ak-champ"><label class="ak-champ__libelle" for="n-nom">Prénom et nom<span class="ak-requis" aria-hidden="true">*</span></label><input class="ak-input" id="n-nom" value="Adjoua Kra"></div>
+          <div class="ak-champ"><label class="ak-champ__libelle" for="n-id">Identifiant<span class="ak-requis" aria-hidden="true">*</span></label><input class="ak-input ak-code" id="n-id" value="a.kra" style="font-weight: 500"><span class="ak-champ__aide">Proposé à partir du nom ; sert à se connecter (<span class="l3-nw">F-01</span>).</span></div>
+          <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
+            <legend class="ak-champ__libelle" style="padding: 0; margin-bottom: 6px">Rôle<span class="ak-requis" aria-hidden="true">*</span></legend>
+            <label class="l3-choix"><input type="radio" name="role"><div><b>Gérant</b><span>Tableau de bord, accords de crédit</span></div></label>
+            <label class="l3-choix"><input type="radio" name="role"><div><b>Administrateur</b><span>Comptes, catalogue, prix, plafonds</span></div></label>
+            <label class="l3-choix"><input type="radio" name="role"><div><b>Commercial</b><span>Commandes, devis, encaissements</span></div></label>
+            <label class="l3-choix l3-choix--actif"><input type="radio" name="role" checked=""><div><b>Magasinier</b><span>Stock, production, casse, inventaires</span></div></label>
+            <label class="l3-choix"><input type="radio" name="role"><div><b>Chauffeur</b><span>Tournée, livraisons, encaissements</span></div></label>
+          </fieldset>
+          <p class="l3-petit" style="margin: -4px 0 0">Un magasinier ne valide pas de commande et ne confirme pas d'encaissement (<span class="l3-nw">RG-09</span>).</p>
+          <div class="ak-alerte ak-alerte--info" style="padding: 12px">
+            <svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path></svg>
+            <p class="ak-alerte__texte" style="margin: 0">Mot de passe provisoire à remettre en main propre, à changer à la première connexion.</p>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 8px; padding-top: 4px"><a class="ak-btn ak-btn--discret" href="#">Annuler</a><a class="ak-btn ak-btn--primaire" href="#">Créer le compte</a></div>
+        </section>
+      </div>
+
+      <section class="ak-carte" style="padding: 24px 0 0" aria-labelledby="droits">
+        <div style="padding: 0 24px 16px">
+          <h2 id="droits" class="ak-carte__titre">Qui peut faire quoi</h2>
+          <p class="l3-petit" style="margin: 2px 0 0">Actions sensibles réservées à un rôle (<span class="l3-nw">RG-22</span>). Le serveur vérifie le rôle à chaque action&nbsp;: un lien direct ne le contourne pas (<span class="l3-nw">NF-01</span>).</p>
+        </div>
+        <div style="overflow-x: auto">
+          <table class="ak-tableau l3-matrice">
+            <thead><tr><th>Action</th><th>Règle</th><th>Gérant</th><th>Administrateur</th><th>Commercial</th><th>Magasinier</th><th>Chauffeur</th></tr></thead>
+            <tbody>
+              <tr><td>Valider ou refuser une commande</td><td class="ak-sec"><span class="l3-nw">F-23</span></td><td><span class="l3-non" aria-label="Non">—</span></td><td><span class="l3-non" aria-label="Non">—</span></td><td><span class="l3-oui"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 2.5"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span class="l3-sr">Oui</span></span></td><td><span class="l3-non" aria-label="Non">—</span></td><td><span class="l3-non" aria-label="Non">—</span></td></tr>
+              <tr><td>Accorder un dépassement de plafond</td><td class="ak-sec"><span class="l3-nw">RG-15</span></td><td><span class="l3-oui"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 2.5"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span class="l3-sr">Oui</span></span></td><td><span class="l3-non" aria-label="Non">—</span></td><td><span class="l3-non" aria-label="Non">—</span></td><td><span class="l3-non" aria-label="Non">—</span></td><td><span class="l3-non" aria-label="Non">—</span></td></tr>
+              <tr><td>Fixer un plafond, autoriser le paiement différé</td><td class="ak-sec"><span class="l3-nw">RG-15</span></td><td><span class="l3-non" aria-label="Non">—</span></td><td><span class="l3-oui"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 2.5"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span class="l3-sr">Oui</span></span></td><td><span class="l3-non" aria-label="Non">—</span></td><td><span class="l3-non" aria-label="Non">—</span></td><td><span class="l3-non" aria-label="Non">—</span></td></tr>
+              <tr><td>Valider un compte client</td><td class="ak-sec"><span class="l3-nw">RG-18</span></td><td><span class="l3-non" aria-label="Non">—</span></td><td><span class="l3-non" aria-label="Non">—</span></td><td><span class="l3-oui"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 2.5"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span class="l3-sr">Oui</span></span></td><td><span class="l3-non" aria-label="Non">—</span></td><td><span class="l3-non" aria-label="Non">—</span></td></tr>
+              <tr><td>Enregistrer production, casse, sortie de stock, inventaire</td><td class="ak-sec"><span class="l3-nw">RG-09</span></td><td><span class="l3-non" aria-label="Non">—</span></td><td><span class="l3-non" aria-label="Non">—</span></td><td><span class="l3-non" aria-label="Non">—</span></td><td><span class="l3-oui"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 2.5"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span class="l3-sr">Oui</span></span></td><td><span class="l3-non" aria-label="Non">—</span></td></tr>
+              <tr><td>Enregistrer un encaissement à la livraison</td><td class="ak-sec"><span class="l3-nw">F-42</span></td><td><span class="l3-non" aria-label="Non">—</span></td><td><span class="l3-non" aria-label="Non">—</span></td><td><span class="l3-non" aria-label="Non">—</span></td><td><span class="l3-non" aria-label="Non">—</span></td><td><span class="l3-oui"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 2.5"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span class="l3-sr">Oui</span></span></td></tr>
+              <tr><td>Confirmer la remise des fonds</td><td class="ak-sec"><span class="l3-nw">RG-16</span></td><td><span class="l3-non" aria-label="Non">—</span></td><td><span class="l3-non" aria-label="Non">—</span></td><td><span class="l3-oui"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 2.5"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span class="l3-sr">Oui</span></span></td><td><span class="l3-non" aria-label="Non">—</span></td><td><span class="l3-non" aria-label="Non">—</span></td></tr>
+              <tr><td>Gérer les comptes, le catalogue, les prix et les seuils</td><td class="ak-sec"><span class="l3-nw">F-02, F-07</span></td><td><span class="l3-non" aria-label="Non">—</span></td><td><span class="l3-oui"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 2.5"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span class="l3-sr">Oui</span></span></td><td><span class="l3-non" aria-label="Non">—</span></td><td><span class="l3-non" aria-label="Non">—</span></td><td><span class="l3-non" aria-label="Non">—</span></td></tr>
+              <tr><td>Consulter le journal des actions</td><td class="ak-sec"><span class="l3-nw">F-05</span></td><td><span class="l3-oui"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 2.5"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span class="l3-sr">Oui</span></span></td><td><span class="l3-oui"><svg class="ak-ico ak-ico--sm" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 2.5"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span class="l3-sr">Oui</span></span></td><td><span class="l3-non" aria-label="Non">—</span></td><td><span class="l3-non" aria-label="Non">—</span></td><td><span class="l3-non" aria-label="Non">—</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="l3-petit" style="margin: 0; padding: 14px 24px; border-top: 1px solid #dce6ee; background: #f7fafd; border-radius: 0 0 10px 10px">Séparation des tâches (<span class="l3-nw">RG-09</span>)&nbsp;: celui qui saisit ne confirme pas. Le chauffeur enregistre l'encaissement, la commerciale confirme la remise des fonds ; le magasinier sort le stock, la commerciale valide la commande.</p>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1790}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

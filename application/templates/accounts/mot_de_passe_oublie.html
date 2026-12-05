@@ -1,0 +1,9 @@
+{% extends "page_simple.html" %}
+{% block titre_page %}Mot de passe oublié{% endblock %}
+{% block carte %}
+<div>
+  <h1>Mot de passe oublié</h1>
+  <p class="ak-petit u-m-e2-0-0">Membre de l'équipe : demandez un mot de passe provisoire à l'administrateur. Client : demandez-le à votre commercial. Vous le changerez à la connexion.</p>
+</div>
+<a class="ak-btn ak-btn--secondaire ak-connexion__envoi" href="{% url 'accounts:connexion' %}">Revenir à la connexion</a>
+{% endblock %}

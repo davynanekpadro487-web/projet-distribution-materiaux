@@ -1,0 +1,44 @@
+@startuml seq-livraison
+!include style.puml
+title Séquence - Sortie, livraison hors ligne et encaissement
+autonumber
+actor Magasinier as M
+actor Chauffeur as Ch
+boundary "IHM terrain (PWA)" as UI
+entity "File hors ligne\n(IndexedDB)" as FQ
+control "ServiceLivraison" as SL
+control "ServicePaiement" as SP
+entity "Stock" as ST
+database "BD" as DB
+
+M -> UI : enregistrer la sortie au chargement (lignes chargées)
+UI -> SL : enregistrerSortie(cmd, lignes)
+SL -> ST : sortie(lignes)
+note right of ST : MouvementStock type = SORTIE
+SL -> DB : commande.statut = En livraison
+SL --> UI : sortie enregistrée
+== Livraison sur site ==
+Ch -> UI : saisir qtés livrées par ligne, réceptionnaire, signature
+opt écart constaté (casse en transport, RG-06)
+  UI -> UI : écart = qté chargée - qté livrée, motif
+  note right of UI : écart de livraison,\naucun nouveau mouvement de stock
+end
+Ch -> UI : saisir l'encaissement (montant ajusté, canal, référence)
+UI -> FQ : mettre en file(livraison, encaissement, uuidClient)
+alt réseau absent
+  FQ --> UI : en attente de synchronisation
+  ... retour du réseau ...
+end
+FQ -> SL : synchroniser(livraison, encaissement, uuidClient)
+alt uuidClient déjà reçu
+  SL --> FQ : déjà traité (idempotence)
+else nouvel envoi
+  SL -> DB : livraison + lignes (statut = Livrée), commande.statut = Livrée
+  SL -> SP : enregistrerEncaissement(montant, canal, référence)
+  SP -> DB : Encaissement (confirmé = faux)
+  SL -> DB : journaliser(action)
+  SL --> FQ : accusé de réception
+end
+FQ --> UI : livraison confirmée
+UI --> Ch : résultat
+@enduml

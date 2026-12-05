@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>{% block titre %}{% endblock %} · AYKAN</title>
+<link rel="stylesheet" href="aykan/tokens.css">
+<link rel="stylesheet" href="aykan/documents.css">
+</head>
+<body>
+{% filter typo_fr %}
+<div class="entete">
+  <div class="marque"><b>AYKAN</b><i></i><span>AYKAN SARL-U · briques et pavés · Abidjan</span></div>
+  <div class="droite">{% block entete_droite %}{% endblock %}</div>
+</div>
+{% block corps %}{% endblock %}
+{% endfilter %}
+</body>
+</html>

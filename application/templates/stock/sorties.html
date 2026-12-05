@@ -1,0 +1,75 @@
+{% extends "base_interne.html" %}
+{% block titre_page %}Sorties{% endblock %}
+{% block contenu %}
+<div class="ak-coque__titre">
+  <h1 class="display">Sorties au chargement</h1>
+  <p class="ak-petit">Chaque sortie est rattachée à une commande validée et ne dépasse jamais la quantité commandée (RG-10).</p>
+</div>
+<div class="ak-deux-colonnes">
+  <div class="ak-principal">
+  <section class="ak-tableau-cadre" aria-labelledby="titre-a-charger">
+    <h2 id="titre-a-charger" class="ak-section-titre u-p-e3-e4 u-bb-1-solid-bordure">Commandes à charger <span class="ak-sec ak-num">{{ a_charger|length }}</span></h2>
+    <div class="ak-tableau-defile">
+      <table class="ak-tableau">
+        <thead><tr><th scope="col">N°</th><th scope="col">Client</th><th scope="col">Livraison</th><th scope="col">Statut</th><th scope="col"><span class="ak-cache">Action</span></th></tr></thead>
+        <tbody>
+          {% for c in a_charger %}
+          <tr{% if commande and commande.pk == c.pk %} class="ak-ligne-active"{% endif %}>
+            <td><span class="ak-code">{{ c.numero }}</span></td>
+            <td>{{ c.client.nom_raison }}</td>
+            <td>{% with l=c.tour_affiche %}{% if l %}{{ l.date|date:"D j/m"|capfirst }}{% if l.heure_prevue %} vers {{ l.heure_prevue|time:"H:i" }}{% endif %} · <span class="ak-code ak-code--leger">{{ l.camion.immatriculation }}</span>{% else %}<span class="ak-sec">à planifier</span>{% endif %}{% endwith %}</td>
+            <td><span class="ak-badge ak-badge--{{ c.statut|classe_statut }}">{{ c.get_statut_display }}</span></td>
+            <td>{% if commande and commande.pk == c.pk %}<b class="u-c-ciel-700">En cours</b>{% else %}<a href="?commande={{ c.numero }}" data-a-garder>Charger</a>{% endif %}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="5">Aucune commande validée à charger.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  {% if retraits %}
+  <section class="ak-tableau-cadre" aria-labelledby="titre-retraits">
+    <h2 id="titre-retraits" class="ak-section-titre u-p-e3-e4 u-bb-1-solid-bordure">À remettre au client <span class="ak-sec ak-num">{{ retraits|length }}</span></h2>
+    <div class="ak-tableau-defile">
+      <table class="ak-tableau">
+        <thead><tr><th scope="col">N°</th><th scope="col">Client</th><th scope="col">Produits</th><th scope="col"><span class="ak-cache">Action</span></th></tr></thead>
+        <tbody>
+          {% for c in retraits %}
+          <tr>
+            <td><span class="ak-code">{{ c.numero }}</span></td>
+            <td>{{ c.client.nom_raison }}</td>
+            <td>{% for l in c.lignes.all %}{{ l.quantite|milliers }}{% if l.produit.unite == "M2" %} m²{% endif %} {{ l.produit.code }}{% if not forloop.last %} + {% endif %}{% endfor %}</td>
+            <td><a href="{% url 'deliveries:remise' c.numero %}">Remettre</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="ak-petit u-p-e3-e4 u-m-0">Retraits au dépôt entièrement sortis du stock : remis contre signature, ils sont facturés (RG-12, RG-23).</p>
+  </section>
+  {% endif %}
+  </div>
+  {% if commande %}
+  <section class="ak-carte ak-cote" aria-labelledby="titre-sortie">
+    <h2 id="titre-sortie" class="ak-carte__titre">Sortie <span class="ak-code">{{ commande.numero }}</span></h2>
+    <p class="ak-carte__sous u-mb-e4">{{ commande.client.nom_raison }} · {{ commande.adresse_livraison|default:"retrait au dépôt" }}</p>
+    {% if plusieurs_tours %}<p class="ak-petit">Livraison en plusieurs tours : chargez celui du {{ tour.date|date:"l j"|lower }} sur <span class="ak-code ak-code--leger">{{ tour.camion.immatriculation }}</span> (Q41).</p>{% endif %}
+    {% if erreur %}<div class="ak-alerte ak-alerte--danger" role="alert"><div class="ak-alerte__corps"><p class="ak-alerte__texte">{{ erreur }}</p></div></div>{% endif %}
+    <form class="ak-formulaire" method="post" novalidate data-hors-ligne="{% url 'api:sortie' %}" data-serialiseur="sortie"
+          data-libelle="Sortie {{ commande.numero }}" data-retour="{% url 'stock:sorties' %}">
+      {% csrf_token %}<input type="hidden" name="commande" value="{{ commande.numero }}">
+      {% for x in lignes %}{% with l=x.ligne %}
+      <div class="ak-champ">
+        <label class="ak-champ__libelle" for="ligne-{{ l.pk }}"><span class="ak-code">{{ l.produit.code }}</span> · {{ l.produit.designation }}</label>
+        <div class="ak-saisie"><input class="ak-input" id="ligne-{{ l.pk }}" name="ligne-{{ l.pk }}" value="{{ x.saisi }}" inputmode="numeric" aria-describedby="aide-{{ l.pk }}"><span class="ak-saisie__unite">{% if l.produit.unite == "M2" %}m²{% else %}pièces{% endif %}</span></div>
+        <span class="ak-champ__aide" id="aide-{{ l.pk }}">Commandé {{ l.quantite|milliers }}{% if x.sorti %}, déjà chargé {{ x.sorti|milliers }}{% endif %} · reste {{ x.reste|milliers }}{% if plusieurs_tours %} · ce tour {{ x.tour|milliers }}{% endif %} · en stock {{ x.physique|milliers }}</span>
+      </div>
+      {% endwith %}{% endfor %}
+      <p class="ak-petit u-m-0">Tout charger fait passer la commande « En livraison » ; un chargement partiel la laisse « En préparation », le reste toujours réservé.</p>
+      <div class="ak-pied-formulaire"><a class="ak-btn ak-btn--discret" href="{% url 'stock:sorties' %}">Annuler</a><button class="ak-btn ak-btn--primaire" type="submit">Enregistrer la sortie</button></div>
+    </form>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

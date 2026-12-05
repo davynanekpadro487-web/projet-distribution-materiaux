@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load static %}
+{% block corps %}
+<div class="ak-terrain">
+  <header class="ak-terrain__tete">
+    <div>
+      <h1>{% block titre_terrain %}{{ ecran.titre }}{% endblock %}</h1>
+      <p class="ak-petit">{% block sous_titre_terrain %}{{ aujourdhui|date:"l j F"|capfirst }}{% if user.chauffeur.camion %} · <span class="ak-code ak-code--leger">{{ user.chauffeur.camion.immatriculation }}</span>{% endif %}{% endblock %}</p>
+    </div>
+    {% include "_reseau.html" %}
+  </header>
+  <main id="contenu" class="ak-terrain__principal">
+    {% include "_refus.html" %}
+    {% filter typo_fr %}{% include "_messages.html" %}{% block contenu %}{% endblock %}{% endfilter %}
+  </main>
+  <nav class="ak-barre-bas" aria-label="{{ menu.sous_titre }}">
+    {% for entree in menu.barre_bas %}<a href="{{ entree.url }}"{% if entree.actif %} aria-current="page"{% endif %}>{% include "_icone.html" with icone=entree.icone %}{{ entree.libelle }}</a>
+    {% endfor %}
+  </nav>
+</div>
+{% endblock %}
+{% block scripts %}{% endblock %}

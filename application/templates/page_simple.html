@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block corps %}
+<main class="ak-connexion">
+  <div class="ak-carte ak-connexion__carte">
+    <div class="ak-connexion__marque"><b>AYKAN</b><i></i></div>
+    {% filter typo_fr %}{% block carte %}{% endblock %}{% endfilter %}
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base_portail.html" %}
+{% block titre_page %}Mon compte{% endblock %}
+{% block contenu %}
+<h1>Mon compte</h1>
+{% include "portal/_attente.html" %}
+<section class="ak-carte u-p-e4" aria-labelledby="coordonnees">
+  <h2 id="coordonnees" class="ak-section-titre u-mb-e3">Mes coordonnées</h2>
+  {% if form %}
+  <form class="ak-formulaire" method="post" novalidate>
+    {% csrf_token %}
+    {% include "_erreurs_formulaire.html" %}
+    {% include "_champ.html" with champ=form.contact %}
+    {% include "_champ.html" with champ=form.adresse_livraison %}
+    <div class="ak-pied-formulaire"><a class="ak-btn ak-btn--discret" href="{% url 'portal:compte' %}">Annuler</a><button class="ak-btn ak-btn--primaire" type="submit">Enregistrer</button></div>
+  </form>
+  {% else %}
+  <dl class="ak-dl">
+    <dt>Client</dt><dd>{{ client.nom_raison }} · {{ client.get_type_display|lower }}</dd>
+    <dt>Identifiant</dt><dd><span class="ak-code ak-code--leger">{{ user.username }}</span></dd>
+    <dt>Contact</dt><dd>{{ client.contact|default:"—" }}</dd>
+    <dt>Adresse de livraison</dt><dd>{{ client.adresse_livraison|default:"—" }}</dd>
+    <dt>Paiement</dt><dd>{% if client.paiement_differe_autorise %}différé à {{ client.delai_paiement_jours }} jours possible{% else %}à la livraison{% endif %}</dd>
+  </dl>
+  {% if client %}<a class="ak-btn ak-btn--secondaire u-mt-e3" href="?modifier=1">Modifier mon contact et mon adresse</a>{% endif %}
+  <p class="ak-petit u-m-e3-0-0">Pour changer le nom du compte ou livrer à une autre adresse, écrivez à {{ commercial.nom_affiche|default:"votre commercial" }}. Une commande peut aussi porter une adresse de chantier différente.</p>
+  {% endif %}
+</section>
+<section class="ak-carte u-p-e4" aria-labelledby="donnees">
+  <h2 id="donnees" class="ak-section-titre">Vos données personnelles</h2>
+  <p class="ak-petit u-m-e2-0-0">Nous gardons votre nom, vos contacts et vos adresses de livraison, pour préparer, livrer et facturer vos commandes, pendant 5 ans. Vous corrigez vous-même votre contact et votre adresse ci-dessus ; pour consulter le reste ou tout faire supprimer, demandez à votre commercial. Responsable : le gérant d'AYKAN SARL-U (<span class="ak-nw">loi n° 2013-450</span>).{% if client.consentement_le %} Accord donné le {{ client.consentement_le|date:"d/m/Y" }}.{% endif %}</p>
+</section>
+<a class="ak-btn ak-btn--secondaire ak-btn--terrain" href="{% url 'accounts:changer_mdp' %}">Changer mon mot de passe</a>
+<form method="post" action="{% url 'accounts:deconnexion' %}">{% csrf_token %}<button class="ak-btn ak-btn--secondaire ak-btn--terrain" type="submit">Se déconnecter</button></form>
+{% endblock %}

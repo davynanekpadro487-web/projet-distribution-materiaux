@@ -1,0 +1,83 @@
+{% extends "base_interne.html" %}
+{% block titre_page %}Encaissements{% endblock %}
+{% block contenu %}
+<div class="ak-coque__titre">
+  <h1 class="display">Encaissements</h1>
+  <p class="ak-petit">Rapprochement quotidien : l'argent déclaré par chaque chauffeur et ce qui est remis au bureau (F-43, RG-16).</p>
+</div>
+<div class="ak-grille-kpi">
+  <div class="ak-carte ak-kpi-petit"><span class="ak-petit">À confirmer</span><b>{{ total_a_confirmer|milliers }}</b><span class="ak-petit">FCFA · {{ groupes|length }} chauffeur{{ groupes|length|pluralize }}</span></div>
+  <div class="ak-carte ak-kpi-petit"><span class="ak-petit">Confirmé aujourd'hui</span><b>{{ total_confirme|milliers }}</b><span class="ak-petit">FCFA</span></div>
+  <div class="ak-carte ak-kpi-petit{% if ecarts %} ak-carte--surveiller{% endif %}">{% if ecarts %}<span class="ak-surveiller">À surveiller</span>{% endif %}<span class="ak-petit">Écarts ouverts</span><b>{{ ecarts|length }}</b><span class="ak-petit">examinés par le gérant</span></div>
+</div>
+{% if en_retard %}<div class="ak-alerte ak-alerte--danger" role="status"><div class="ak-alerte__corps"><p class="ak-alerte__texte">{{ en_retard|length }} encaissement{{ en_retard|length|pluralize }} d'un jour précédent n'{% if en_retard|length > 1 %}ont{% else %}a{% endif %} pas été confirmé{{ en_retard|length|pluralize }} : la confirmation se fait le jour même (RG-16).</p></div></div>{% endif %}
+{% if non_encaissees %}
+<section class="ak-tableau-cadre" aria-labelledby="titre-non-encaissees">
+  <div class="u-p-e3-e4 u-bb-1-solid-bordure">
+    <h2 id="titre-non-encaissees" class="ak-section-titre">Livrées, non encaissées</h2>
+    <p class="ak-petit u-m-0">Payables à la livraison, rien n'a été encaissé. Le chauffeur peut encore les encaisser pendant 7 jours ; si le client n'a pas payé, passez le dû en créance pour le relancer (RG-17).</p>
+  </div>
+  <div class="ak-tableau-defile">
+    <table class="ak-tableau">
+      <thead><tr><th scope="col">Commande</th><th scope="col">Chauffeur</th><th scope="col">Livrée le</th><th scope="col" class="ak-droite">Dû (FCFA)</th>{% if commercial %}<th scope="col"><span class="ak-cache">Action</span></th>{% endif %}</tr></thead>
+      <tbody>
+        {% for n in non_encaissees %}
+        <tr>
+          <td><a class="ak-code" href="{% url 'orders:detail' n.livraison.commande.numero %}">{{ n.livraison.commande.numero }}</a><br><span class="ak-sec">{{ n.livraison.commande.client.nom_raison }}</span></td>
+          <td>{{ n.livraison.chauffeur.nom|default:"Sans chauffeur" }}</td>
+          <td class="ak-num">{{ n.livraison.confirmee_le|date:"d/m" }}</td>
+          <td class="ak-droite"><b>{{ n.du|milliers }}</b></td>
+          {% if commercial %}<td><form method="post" action="{% url 'payments:passer_en_creance' n.livraison.uuid_client %}" class="u-m-0">{% csrf_token %}<button class="ak-btn ak-btn--secondaire" type="submit">Passer en créance</button></form></td>{% endif %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+{% for g in groupes %}
+<section class="ak-tableau-cadre" aria-labelledby="chauffeur-{{ forloop.counter }}">
+  <div class="ak-ligne-entre u-p-e3-e4 u-bb-1-solid-bordure">
+    <h2 id="chauffeur-{{ forloop.counter }}" class="ak-section-titre">{{ g.chauffeur.nom|default:"Sans chauffeur" }}</h2>
+    <span class="ak-petit">Déclaré {{ g.total|fcfa }} · dont espèces {{ g.especes|fcfa }}</span>
+  </div>
+  <div class="ak-tableau-defile">
+    <table class="ak-tableau">
+      <thead><tr><th scope="col">Commande</th><th scope="col">Moyen</th><th scope="col" class="ak-droite">Déclaré (FCFA)</th><th scope="col">{% if commercial %}Remis au bureau ou vérifié sur le compte{% else %}État{% endif %}</th></tr></thead>
+      <tbody>
+        {% for e in g.lignes %}
+        <tr>
+          <td><a class="ak-code" href="{% url 'orders:detail' e.livraison.commande.numero %}">{{ e.livraison.commande.numero }}</a><br><span class="ak-sec">{{ e.livraison.commande.client.nom_raison }} · {{ e.date|date:"d/m H:i" }}</span></td>
+          <td>{{ e.get_canal_display }}{% if e.reference %}<br><span class="ak-code ak-code--leger ak-sec">{{ e.reference }}</span>{% endif %}</td>
+          <td class="ak-droite"><b>{{ e.montant|milliers }}</b></td>
+          <td>{% if commercial %}
+            <form method="post" class="ak-barre-actions u-m-0">{% csrf_token %}<input type="hidden" name="encaissement" value="{{ e.pk }}">
+              <div class="ak-saisie u-w-170"><label class="ak-cache" for="remis-{{ e.pk }}">Montant remis pour {{ e.livraison.commande.numero }}</label><input class="ak-input" id="remis-{{ e.pk }}" name="remis" value="{{ e.montant|milliers }}" inputmode="numeric"><span class="ak-saisie__unite">FCFA</span></div>
+              <button class="ak-btn ak-btn--primaire" type="submit">Confirmer</button>
+            </form>{% else %}<span class="ak-etat ak-etat--attente">À confirmer</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% empty %}
+<section class="ak-carte ak-vide"><p class="ak-vide__titre">Tout est rapproché</p><p class="ak-petit">Les encaissements des chauffeurs apparaissent ici dès qu'ils sont enregistrés.</p></section>
+{% endfor %}
+{% if ecarts %}
+<section class="ak-tableau-cadre" aria-labelledby="titre-ecarts">
+  <h2 id="titre-ecarts" class="ak-section-titre u-p-e3-e4 u-bb-1-solid-bordure">Écarts ouverts</h2>
+  <table class="ak-tableau"><tbody>
+    {% for e in ecarts %}<tr><td><span class="ak-code">{{ e.livraison.commande.numero }}</span></td><td>{{ e.chauffeur.nom }}</td><td>{{ e.montant|fcfa }} déclarés, {{ e.montant_remis|fcfa }} remis</td><td class="ak-num">{{ e.confirme_le|date:"d/m" }}</td></tr>{% endfor %}
+  </tbody></table>
+</section>
+{% endif %}
+{% if confirmes %}
+<section class="ak-tableau-cadre" aria-labelledby="titre-confirmes">
+  <h2 id="titre-confirmes" class="ak-section-titre u-p-e3-e4 u-bb-1-solid-bordure">Confirmés aujourd'hui</h2>
+  <table class="ak-tableau"><tbody>
+    {% for e in confirmes %}<tr><td><span class="ak-code">{{ e.livraison.commande.numero }}</span></td><td>{{ e.chauffeur.nom }}</td><td>{{ e.get_canal_display }}</td><td class="ak-droite">{{ e.montant|milliers }}</td><td class="ak-num">{{ e.confirme_le|time:"H:i" }}</td></tr>{% endfor %}
+  </tbody></table>
+</section>
+{% endif %}
+{% endblock %}

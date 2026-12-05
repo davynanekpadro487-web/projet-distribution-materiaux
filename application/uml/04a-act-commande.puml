@@ -1,0 +1,29 @@
+@startuml act-commande
+!include style.puml
+title Activité - Processus principal commande vers encaissement
+
+|Client / Commercial|
+start
+:Passer ou saisir la commande;
+|Commercial|
+:Valider la commande;
+if (stock disponible et plafond respecté ?) then (oui)
+  :Réserver le stock;
+  :Planifier la livraison (camion, chauffeur);
+  |Magasinier|
+  :Enregistrer la sortie au chargement;
+  |Chauffeur|
+  :Livrer et faire confirmer (preuve);
+  if (livraison acceptée ?) then (oui)
+    :Enregistrer l'encaissement;
+  else (refus / retour)
+    :Enregistrer le retour\n(stock + casse transport);
+  endif
+  |Commercial|
+  :Confirmer le rapprochement;
+  stop
+else (non)
+  :Refuser ou demander\nl'accord du gérant;
+  stop
+endif
+@enduml

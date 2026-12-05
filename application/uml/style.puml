@@ -1,0 +1,38 @@
+' Style AYKAN — bleu ciel / or / blanc
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam ArrowColor #2176B0
+skinparam actorBorderColor #1A5C8C
+skinparam actorBackgroundColor #F0F7FC
+skinparam usecase {
+  BackgroundColor #F0F7FC
+  BorderColor #2176B0
+  FontColor #152733
+}
+skinparam package {
+  BackgroundColor #FBFDFE
+  BorderColor #8AC4E8
+  FontColor #1A5C8C
+}
+skinparam class {
+  BackgroundColor #F7FAFD
+  BorderColor #2176B0
+  ArrowColor #2176B0
+  FontColor #152733
+}
+skinparam sequence {
+  ArrowColor #2176B0
+  LifeLineBorderColor #8AC4E8
+  LifeLineBackgroundColor #F0F7FC
+  ParticipantBorderColor #2176B0
+  ParticipantBackgroundColor #F0F7FC
+}
+skinparam activity {
+  BackgroundColor #F0F7FC
+  BorderColor #2176B0
+  FontColor #152733
+  DiamondBackgroundColor #FBF1D8
+  DiamondBorderColor #C9A227
+}

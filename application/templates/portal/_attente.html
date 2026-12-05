@@ -1,0 +1,6 @@
+{% if client and not client.compte_valide %}
+<div class="ak-alerte ak-alerte--info" role="status">
+  <svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+  <div class="ak-alerte__corps"><p class="ak-alerte__titre">Votre compte attend sa validation</p><p class="ak-alerte__texte">{% if commercial %}{{ commercial.nom_affiche }}, votre {{ commercial.intitule_affiche|lower }},{% else %}Votre commercial{% endif %} le valide avant votre première commande. Vous pouvez déjà préparer votre panier.</p></div>
+</div>
+{% endif %}

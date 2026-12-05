@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Portail client — ma commande</title>
+<link rel="stylesheet" href="../../design/tokens.css">
+<link rel="stylesheet" href="../../design/aykan.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#2176b0}a:hover{color:#1a5c8c}
+.l3-nw{white-space:nowrap}
+.l3-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.l3-petit{font:400 14px/20px var(--font-sans);color:#5b6b78}
+.l3p-tete{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#ffffff;border-bottom:1px solid #dce6ee}
+.l3p-marque{display:flex;flex-direction:column;gap:4px}
+.l3p-marque b{font:700 18px/22px var(--font-sans);letter-spacing:.08em;color:#152733}
+.l3p-marque i{width:32px;height:3px;border-radius:2px;background:var(--metal-or)}
+.l3p-compte{display:flex;align-items:center;gap:8px;font:600 14px/20px var(--font-sans);color:#152733;text-decoration:none}
+.l3p-compte .ak-avatar{width:32px;height:32px;font-size:12px}
+.l3p-titre{margin:0;font:700 22px/28px var(--font-sans);color:#152733}
+.l3p-h2{margin:0;font:600 18px/24px var(--font-sans);color:#152733}
+.l3p-ligne{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.l3p-choix{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid #dce6ee;border-radius:6px;background:#ffffff;cursor:pointer}
+.l3p-choix input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:#2176b0}
+.l3p-choix b{display:block;font:600 16px/22px var(--font-sans);color:#152733}
+.l3p-choix span{display:block;font:400 14px/20px var(--font-sans);color:#5b6b78}
+.l3p-choix--actif{border-color:#2176b0;box-shadow:inset 0 0 0 1px #2176b0;background:#f0f7fc}
+.l3p-nav-compte{position:absolute;top:8px;left:calc(50% + 4px);min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#2176b0;color:#ffffff;font:700 12px/18px var(--font-sans);text-align:center}
+</style>
+</helmet>
+<div class="ak" style="min-height: 1620px; display: flex; flex-direction: column; background: #f7fafd">
+  <header class="l3p-tete">
+    <div class="l3p-marque"><b>AYKAN</b><i></i></div>
+    <a class="l3p-compte" href="#"><span class="ak-avatar">KB</span>Kouadio Bâtiment</a>
+  </header>
+  <main style="flex: 1; width: 100%; max-width: 640px; margin: 0 auto; box-sizing: border-box; padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 16px">
+    <a href="Portail-Catalogue.html" style="display: inline-flex; align-items: center; gap: 4px; min-height: 44px; align-self: flex-start; font: 600 14px/20px var(--font-sans); text-decoration: none"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg>Continuer mes achats</a>
+    <div style="margin-top: -12px">
+      <h1 class="l3p-titre">Ma commande</h1>
+      <p class="l3-petit" style="margin: 4px 0 0">Vérifiez puis envoyez. Rien n'est payé en ligne.</p>
+    </div>
+
+    <section class="ak-carte" style="padding: 16px; display: flex; flex-direction: column; gap: 14px" aria-labelledby="produits">
+      <div class="l3p-ligne"><h2 id="produits" class="l3p-h2">Produits</h2><a href="Portail-Catalogue.html" style="font: 600 14px/20px var(--font-sans)">Modifier</a></div>
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <div class="l3p-ligne"><b style="font: 600 16px/22px var(--font-sans)">Brique creuse de 20</b><b class="ak-num">240 000</b></div>
+        <span class="l3-petit">600&nbsp;pièces × 400&nbsp;FCFA · 1&nbsp;palette</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 2px; padding-top: 14px; border-top: 1px solid #dce6ee">
+        <div class="l3p-ligne"><b style="font: 600 16px/22px var(--font-sans)">Brique pleine</b><b class="ak-num">180 000</b></div>
+        <span class="l3-petit">400&nbsp;pièces × 450&nbsp;FCFA · 1&nbsp;palette</span>
+      </div>
+      <div class="l3p-ligne" style="padding-top: 14px; border-top: 2px solid #152733"><span style="font: 600 16px/24px var(--font-sans)">Total</span><b class="ak-num" style="font: 700 22px/28px var(--font-sans)">420 000&nbsp;FCFA</b></div>
+    </section>
+
+    <section class="ak-carte" style="padding: 16px; display: flex; flex-direction: column; gap: 16px" aria-labelledby="reception">
+      <h2 id="reception" class="l3p-h2">Réception</h2>
+      <div class="ak-segment" role="group" aria-label="Mode de réception" style="display: flex"><button type="button" aria-pressed="true" style="flex: 1; height: 44px">Livraison</button><button type="button" aria-pressed="false" style="flex: 1; height: 44px">Retrait au dépôt</button></div>
+      <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
+        <legend class="ak-champ__libelle" style="padding: 0; margin-bottom: 6px">Adresse de livraison</legend>
+        <label class="l3p-choix l3p-choix--actif"><input type="radio" name="adresse" checked=""><div><b>Chantier Angré Château</b><span>Villa 14 · déjà utilisée pour <span class="ak-code" style="color: #5b6b78">CMD-0010</span></span></div></label>
+        <label class="l3p-choix"><input type="radio" name="adresse"><div><b>Siège</b><span>Cocody, Riviera 2</span></div></label>
+        <a href="#" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; align-self: flex-start; font: 600 14px/20px var(--font-sans); text-decoration: none"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Ajouter une adresse</a>
+      </fieldset>
+      <div class="ak-champ"><label class="ak-champ__libelle" for="m-date">Date souhaitée</label><select class="ak-select" id="m-date" style="height: 48px"><option>Mardi 10 novembre</option></select></div>
+      <div class="ak-segment" role="group" aria-label="Moment de la journée" style="display: flex; margin-top: -8px"><button type="button" aria-pressed="true" style="flex: 1; height: 44px">Matin</button><button type="button" aria-pressed="false" style="flex: 1; height: 44px">Après-midi</button></div>
+      <div class="ak-champ"><label class="ak-champ__libelle" for="m-contact">Contact sur place</label><input class="ak-input" id="m-contact" value="Jean-Marc Kouadio" style="height: 48px"><span class="ak-champ__aide">AYKAN confirme la date en planifiant la livraison.</span></div>
+    </section>
+
+    <section class="ak-carte" style="padding: 16px; display: flex; flex-direction: column; gap: 12px" aria-labelledby="paiement">
+      <h2 id="paiement" class="l3p-h2">Paiement</h2>
+      <label class="l3p-choix l3p-choix--actif"><input type="radio" name="paiement" checked=""><div><b>À la livraison</b><span>Espèces, Wave ou Orange Money, remis au chauffeur.</span></div></label>
+      <label class="l3p-choix"><input type="radio" name="paiement"><div><b>Différé à 30&nbsp;jours</b><span>Votre société y a droit. La commande est alors vérifiée avec votre plafond de crédit avant validation.</span></div></label>
+    </section>
+
+    <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 4px">
+      <a class="ak-btn ak-btn--primaire ak-btn--terrain ak-btn--or" href="Portail-Suivi.html">Envoyer ma commande</a>
+      <p class="l3-petit" style="margin: 0; text-align: center">Marie Kouassi vérifie le stock et valide votre commande. Vous suivez chaque étape dans « Suivi ».</p>
+    </div>
+  </main>
+  <nav class="ak-barre-bas" aria-label="Navigation client" style="position: sticky; bottom: 0">
+    <a href="Portail-Catalogue.html"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></svg>Catalogue</a>
+    <a href="Portail-Commande.html" aria-current="page"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 10.5h10.8L21 7.5H7"></path><circle cx="9.5" cy="19" r="1.5"></circle><circle cx="17" cy="19" r="1.5"></circle></svg>Ma commande<span class="l3p-nav-compte" aria-label="2 produits">2</span></a>
+    <a href="Portail-Suivi.html"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h11v9.5H3z"></path><path d="M14 9.5h4l3 3.5v3h-7"></path><circle cx="7" cy="17.5" r="1.75"></circle><circle cx="17" cy="17.5" r="1.75"></circle></svg>Suivi</a>
+    <a href="Portail-Factures.html"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg>Factures</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1620}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

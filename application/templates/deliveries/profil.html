@@ -1,0 +1,15 @@
+{% extends "base_terrain.html" %}
+{% block titre_page %}Profil{% endblock %}
+{% block titre_terrain %}Profil{% endblock %}
+{% block contenu %}
+<section class="ak-carte u-p-e4">
+  <dl class="ak-dl">
+    <dt>Nom</dt><dd>{{ chauffeur.nom }}</dd>
+    <dt>Identifiant</dt><dd><span class="ak-code ak-code--leger">{{ user.username }}</span></dd>
+    <dt>Camion</dt><dd>{% if chauffeur.camion %}<span class="ak-code ak-code--leger">{{ chauffeur.camion.immatriculation }}</span> · {{ chauffeur.camion.capacite }} palettes{% else %}—{% endif %}</dd>
+    <dt>Téléphone</dt><dd>{{ chauffeur.contact|default:user.telephone|default:"—" }}</dd>
+  </dl>
+</section>
+<a class="ak-btn ak-btn--secondaire ak-btn--terrain" href="{% url 'accounts:changer_mdp' %}">Changer mon mot de passe</a>
+<form method="post" action="{% url 'accounts:deconnexion' %}">{% csrf_token %}<button class="ak-btn ak-btn--secondaire ak-btn--terrain" type="submit">Se déconnecter</button></form>
+{% endblock %}

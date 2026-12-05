@@ -1,0 +1,27 @@
+{% extends "base_portail.html" %}
+{% block titre_page %}Suivi{% endblock %}
+{% block contenu %}
+{% if envoyee %}
+<div class="ak-alerte ak-alerte--succes" role="status"><svg class="ak-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8.5 12.5 2.5 2.5 4.5-5"></path></svg><div class="ak-alerte__corps"><p class="ak-alerte__titre">Commande envoyée</p><p class="ak-alerte__texte"><span class="ak-code">{{ envoyee }}</span> est arrivée chez AYKAN. {{ commercial.nom_affiche|default:"Votre commercial" }} la vérifie : chaque étape s'affichera ici.</p></div></div>
+{% endif %}
+<div><h1>Suivi de mes commandes</h1><p class="ak-petit u-m-e1-0-0">{{ cartes|length }} en cours · {{ livrees|length }} livrée{{ livrees|length|pluralize }}</p></div>
+{% for x in cartes %}{% with c=x.c l=x.livraison %}
+<section class="ak-carte u-p-e4 u-d-flex u-fd-column u-gap-e3" aria-labelledby="c-{{ c.pk }}">
+  <div class="ak-ligne-entre"><h2 id="c-{{ c.pk }}" class="ak-section-titre ak-code">{{ c.numero }}</h2><span class="ak-badge ak-badge--{{ c.statut|classe_statut }}">{{ c.get_statut_display }}</span></div>
+  {% if l and c.statut != "EN_ATTENTE" %}<div class="ak-bilan"><b>{% if l.statut == "EN_COURS" %}En route avec {{ l.chauffeur.nom }}{% else %}Livraison prévue le {{ l.date|date:"l j F" }}{% if l.heure_prevue %} vers {{ l.heure_prevue|time:"H:i" }}{% endif %}{% endif %}</b><span class="ak-petit">{{ c.adresse_livraison }}</span>{% if x.partie_livree %}<span class="ak-petit">Une partie est déjà livrée ; le reste suit avec ce tour.</span>{% endif %}</div>{% endif %}
+  <p class="ak-petit u-m-0 u-c-texte">{% for ll in c.lignes.all %}{{ ll.quantite|milliers }}{% if ll.produit.unite == "M2" %} m²{% endif %} {{ ll.produit.designation|lower }}{% if not forloop.last %}, {% endif %}{% endfor %} · <b>{{ c.total|fcfa }}</b> · {% if c.mode_reglement == "DIFFERE" %}paiement différé à {{ client.delai_paiement_jours }} jours{% elif c.mode_reception == "RETRAIT" %}à régler au retrait{% else %}à la livraison{% endif %}</p>
+  <div class="ak-progression" role="img" aria-label="Étape {{ x.rang }} sur 5">{% for e in x.etapes %}<i class="{% if e.etat %}fait{% endif %}"></i>{% endfor %}</div>
+  <p class="ak-petit u-m-0">Étape {{ x.rang }} sur 5 : {% if c.statut == "EN_ATTENTE" %}vérification par AYKAN{% elif c.statut == "VALIDEE" %}validée, vos produits sont mis de côté{% elif c.statut == "EN_PREPARATION" %}préparation et chargement au dépôt{% else %}en route{% endif %}</p>
+  {% if c.date_souhaitee and c.statut == "EN_ATTENTE" %}<p class="ak-petit u-m-0">Date souhaitée : {{ c.date_souhaitee|date:"l j F" }}{% if c.precision_souhaitee %}, {{ c.precision_souhaitee }}{% endif %}. AYKAN vous confirme la date en planifiant la livraison.</p>{% endif %}
+</section>
+{% endwith %}{% empty %}
+<section class="ak-carte ak-vide"><p class="ak-vide__titre">Aucune commande en cours</p><a class="ak-btn ak-btn--secondaire u-as-flex-start" href="{% url 'portal:catalogue' %}">Commander</a></section>
+{% endfor %}
+{% if livrees %}
+<h2 class="ak-section-titre">Livrées</h2>
+<ul class="ak-liste-simple">
+  {% for x in livrees %}<li><span><span class="ak-code">{{ x.c.numero }}</span> <span class="ak-badge ak-badge--livree">Livrée</span><br><span class="ak-petit">{{ x.c.date|date:"F Y"|capfirst }} · {{ x.c.total|fcfa }}{% if x.facture %} · facture <a href="{% url 'payments:facture' x.facture.numero %}">{{ x.facture.numero }}</a>{% endif %}</span></span></li>{% endfor %}
+</ul>
+{% endif %}
+<p class="ak-petit u-m-0">Une question sur une commande ? Contactez {{ commercial.nom_affiche|default:"votre commercial" }}{% if commercial.telephone %} au {{ commercial.telephone }}{% endif %}.</p>
+{% endblock %}

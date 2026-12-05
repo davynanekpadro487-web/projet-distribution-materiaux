@@ -1,0 +1,25 @@
+@startuml act-creance
+!include style.puml
+title Activité - Traitement d'une créance
+
+|Système|
+start
+:Livraison d'une société\n(paiement différé);
+:Créer la facture (Impayée)\net la créance;
+repeat
+  if (échéance dépassée ?) then (oui)
+    :Marquer la créance échue;
+    |Commercial|
+    :Relancer la société;
+  else (non)
+  endif
+  |Société|
+  :Payer (total ou partiel);
+  |Commercial|
+  :Enregistrer le paiement;
+  :Mettre à jour la facture\net l'encours;
+repeat while (solde restant ?) is (oui) not (non)
+|Système|
+:Clôturer la créance (Payée);
+stop
+@enduml
