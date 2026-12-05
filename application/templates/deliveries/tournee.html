@@ -1,7 +1,8 @@
 {% extends "base_terrain.html" %}
-{% block titre_page %}Tournée du jour<a href="{% url 'deliveries:encaissements' %}" data-a-garder hidden>Encaissements</a>
-{% endblock %}
+{% block titre_page %}Tournée du jour{% endblock %}
 {% block contenu %}
+{# Lien caché : la page Encaissements est mise en cache avec la tournée, pour le hors ligne (NF-06). #}
+<a href="{% url 'deliveries:encaissements' %}" data-a-garder hidden>Encaissements</a>
 <div class="ak-carte ak-resume-tournee">
   <div><b>{{ cartes|length }}</b><br><span class="ak-petit">livraison{{ cartes|length|pluralize }}</span></div>
   <div><b>{{ nb_livrees }}</b><br><span class="ak-petit">livrée{{ nb_livrees|pluralize }}</span></div>

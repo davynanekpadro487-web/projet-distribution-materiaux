@@ -94,7 +94,7 @@ Document généré par `python manage.py tracabilite` à partir du cahier des ch
 | NF-03 | Ergonomie | Écrans en français, peu de champs, libellés concrets (design system AYKAN) | 0 |
 | NF-04 | Compatibilité | Pages fluides de 390 à 1 440 px ; terrain et portail pensés pour le mobile | 10 |
 | NF-05 | Performance | Pages mesurées entre 5 et 35 ms sur le jeu de démonstration, PDF en 180 ms | 10 |
-| NF-06 | Réseau faible | Service worker, file IndexedDB, API idempotente par uuid_client, repli sur la file si le serveur ne répond pas, essais dans Chrome, Safari et Android | 57 |
+| NF-06 | Réseau faible | Service worker, file IndexedDB, API idempotente par uuid_client, repli sur la file si le serveur ne répond pas, essais dans Chrome, Safari et Android | 58 |
 | NF-07 | Disponibilité | Dépend de l'hébergement (hors du code) | 2 |
 | NF-08 | Sauvegarde | python manage.py sauvegarder / restaurer, planification launchd ou cron, restauration essayée | 3 |
 | NF-09 | Traçabilité | Rien ne s'efface : mouvements, encaissements, factures et journal inaltérables (RG-07) | 7 |

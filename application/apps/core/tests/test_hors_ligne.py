@@ -186,6 +186,16 @@ def test_formulaires_du_terrain_branches_sur_l_api(demo):
     assert "data-reseau" in contenu and "hors-ligne.js" in contenu
 
 
+def test_nf06_tournee_met_en_cache_les_encaissements_par_un_vrai_lien(demo):
+    """Le lien caché vers les Encaissements est dans la page, pas dans le titre de l'onglet (NF-06)."""
+    client = Client()
+    client.force_login(get_user_model().objects.get(username="i.kone"))
+    contenu = client.get(reverse("deliveries:tournee")).content.decode()
+    assert "<title>Tournée du jour · AYKAN</title>" in contenu
+    principal = contenu.split('<main id="contenu"', 1)[1]
+    assert f'<a href="{reverse("deliveries:encaissements")}" data-a-garder hidden>' in principal
+
+
 def test_nf06_etat_donne_l_heure_du_serveur_pour_recaler_le_telephone(demo):
     """La saisie hors ligne est datée à l'heure du serveur, même si le téléphone n'est pas à l'heure."""
     from datetime import datetime

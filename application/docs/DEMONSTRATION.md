@@ -26,11 +26,12 @@ L'horloge de démonstration démarre à 10:42 au lancement du serveur, puis avan
 3. Ouvrir Chrome sur `http://localhost:8000` (le service worker n'est actif qu'en HTTPS ou sur `localhost`) :
    - une fenêtre « bureau » en 1 440 px ;
    - une fenêtre « terrain » en 390 px (outils de développement, mode appareil), pour le chauffeur, le magasinier et le portail.
+   - ou un onglet par rôle, connecté une fois pour toutes : `http://gerant.localhost:8000`, `http://commerciale.localhost:8000`, `http://chauffeur.localhost:8000`, `http://client.localhost:8000`… Chaque nom garde sa propre session, car les cookies dépendent du nom et non du port ; Chrome traite ces noms comme `localhost`, et le service worker y fonctionne. On passe d'un rôle à l'autre sans se déconnecter.
    - ou un vrai téléphone, sur le même Wi-Fi : lancer `python manage.py servir_https` au lieu de `runserver` (voir le README, « Essayer sur un vrai téléphone »), puis ouvrir l'adresse `https://…:8443` affichée, sur le téléphone comme dans la fenêtre bureau. Le téléphone doit avoir installé l'autorité locale la veille ; à 11:05, on coupe le réseau en mode avion.
 4. Dans la fenêtre terrain, se connecter en `i.kone` et ouvrir la **Tournée du jour** une première fois, réseau actif : le service worker garde la tournée et les pages de confirmation pour la coupure de 11:05.
-5. Lancer la suite de tests juste avant, pour montrer qu'elle passe si on vous le demande : `pytest` (environ 660 tests en deux minutes).
+5. La veille, lancer toute la suite de tests : `pytest` (900 tests, environ six minutes). Pendant la démonstration, si on vous le demande, lancer seulement le test qui rejoue toute cette journée et vérifie ses chiffres, en quelques secondes : `pytest apps/dashboard/tests/test_scenario_demonstration.py`.
 
-Tous les comptes ont le mot de passe `DEMO_PASSWORD`. Il suffit de se déconnecter et de se reconnecter avec l'identifiant suivant ; chaque rôle arrive sur son propre écran.
+Tous les comptes ont le mot de passe `DEMO_PASSWORD`. Il suffit de se déconnecter et de se reconnecter avec l'identifiant suivant, ou d'ouvrir chaque rôle dans son onglet (point 3) ; chaque rôle arrive sur son propre écran.
 
 | Qui | Identifiant | Fenêtre |
 | --- | --- | --- |

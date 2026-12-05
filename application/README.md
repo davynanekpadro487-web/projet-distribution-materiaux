@@ -240,7 +240,7 @@ Le détail, l'essai dans le vrai Safari d'iOS (simulateur de Xcode) et la liste 
 - [Essais sur téléphones et navigateurs](docs/ESSAIS-APPAREILS.md) : appareils simulés, vrai Safari d'iOS, défauts trouvés, ce qui reste à essayer sur un vrai téléphone.
 - [Traçabilité](docs/TRACABILITE.md) : chaque règle, besoin et exigence du cahier des charges, avec ses écrans et ses tests. À régénérer après une modification : `python manage.py tracabilite`.
 - [Architecture technique](docs/ARCHITECTURE.md) : les 10 applications, les services, le modèle de données et ses écarts avec l'UML, le hors ligne et son API, la sécurité, l'exploitation.
-- [Tests et qualité](docs/TESTS-QUALITE.md) : ce que vérifient les 899 tests et les essais dans les navigateurs, comment les lancer, les contrôles de qualité.
+- [Tests et qualité](docs/TESTS-QUALITE.md) : ce que vérifient les 900 tests et les essais dans les navigateurs, comment les lancer, les contrôles de qualité.
 - [Conventions de développement](docs/CONVENTIONS.md) : langue, sources de référence, pile, architecture, design, typographie, sécurité et méthode de travail.
 
 ## Modélisation

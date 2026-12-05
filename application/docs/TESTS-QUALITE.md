@@ -6,7 +6,7 @@ Ce document dit comment l'application est vérifiée : ce que couvrent les tests
 
 | Mesure | Valeur |
 | --- | --- |
-| Tests automatiques (`pytest`) | 899, tous verts |
+| Tests automatiques (`pytest`) | 900, tous verts |
 | Couverture du code des applications | 93 % |
 | Couverture des services (logique métier) | 94 % (objectif du plan : 80 %) |
 | Essais de bout en bout dans de vrais moteurs de navigateur | 35 : 26 passent, 9 sautés faute de Firefox sur le poste |
@@ -17,7 +17,7 @@ Tests par application :
 
 | App | Tests | App | Tests |
 | --- | --- | --- | --- |
-| `core` | 578 | `orders` | 43 |
+| `core` | 579 | `orders` | 43 |
 | `deliveries` | 65 | `payments` | 42 |
 | `accounts` | 57 | `stock` | 30 |
 | `catalog` | 25 | `clients` | 24 |
