@@ -59,6 +59,26 @@
   - Terrain, sur téléphone : [Tournée du jour](maquettes/Tournee.png) · [Confirmer la livraison CMD-0012](maquettes/Livraison-CMD-0012.png) · [Encaissements](maquettes/Encaissement.png) · [Inventaire](maquettes/Inventaire.png)
   - Portail client, sur téléphone : [Créer mon compte](maquettes/Portail-Compte.png) · [Catalogue](maquettes/Portail-Catalogue.png) · [Ma commande](maquettes/Portail-Commande.png) · [Suivi de mes commandes](maquettes/Portail-Suivi.png) · [Mes factures](maquettes/Portail-Factures.png)
 
+## 💻 Application
+
+- [x] [Application AYKAN Gestion](application/) — Django 5.2, PostgreSQL 16 et HTMX : espace interne, terrain utilisable hors ligne et portail client
+  - [Installation, comptes de démonstration et commandes utiles](application/README.md)
+  - [Plan du dossier](application/LISEZMOI.md) — où se trouve quoi
+  - 10 applications Django dans [`application/apps/`](application/apps/), 899 tests automatiques, 93 % du code couvert
+  - Jeu de démonstration : l'état du jeudi 5 novembre 2026 à 10:42, chargé par `python manage.py seed_demo`
+
+## 📚 Documentation
+
+- [x] Référentiel
+  - [Cahier des charges](application/docs/01-cahier-des-charges.md) · [PRD](application/docs/02-prd.md) · [Plan de développement](application/docs/03-plan-developpement.md) · [Design UI/UX](application/docs/04-design-ui-ux.md)
+- [x] Technique
+  - [Architecture technique](application/docs/ARCHITECTURE.md) — applications, services, modèle de données et écarts avec le diagramme de classes, hors ligne, sécurité, exploitation
+  - [Tests et qualité](application/docs/TESTS-QUALITE.md) — stratégie de tests, essais dans les navigateurs, contrôles de qualité
+  - [Conventions de développement](application/docs/CONVENTIONS.md) — langue, sources de référence, pile, design, typographie, méthode de travail
+  - [Traçabilité](application/docs/TRACABILITE.md) — chaque règle, besoin et exigence du cahier des charges, avec ses écrans et ses tests
+- [x] Utilisation
+  - [Guide d'utilisation par rôle](application/docs/GUIDE-UTILISATION.md) · [Scénario de démonstration](application/docs/DEMONSTRATION.md) · [Essais sur téléphones et navigateurs](application/docs/ESSAIS-APPAREILS.md)
+
 ---
 
 ## 👩‍💻 Auteur
